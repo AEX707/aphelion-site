@@ -521,11 +521,9 @@ window.AEX_I18N["ja"] = {
  "For travel agencies · Tokyo first, all of Japan next": "旅行会社向け · まず東京から、そして日本全国へ",
  "Sell Japan with local partners you can trust.": "信頼できる現地パートナーと、日本を販売。",
  "Verified experiences at net prices. Build day-by-day programs and book them in one payment.": "認証済みの体験をネット料金で。日ごとのプログラムを組み、まとめて一度のお支払いで予約できます。",
- "List your experiences for travel agencies worldwide. We create the listings, you set the prices.": "世界中の旅行会社に向けて、御社の体験を掲載しませんか。掲載ページは当社が作成し、料金は御社が決めます。",
  "Apply now": "今すぐ申し込む",
  "A new sales channel, with no upfront cost": "初期費用なしの新しい販売チャネル",
  "Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.": "Aphelionは、海外の旅行会社が日本のプログラムを組み、現地の体験を予約できるB2Bマーケットプレイスです。日本のツアー会社、工房、体験事業者の皆さまにご参加いただけます。",
- "We create your listings for you — you check them and set your prices": "掲載ページは当社が作成し、御社は内容を確認して料金を設定するだけ",
  "15% commission inside your price — you receive 85%": "手数料15%は料金に含まれ、御社のお受取りは85%",
  "You confirm or decline each booking within 48 hours": "1件ごとの予約を48時間以内に承認またはお断り",
  "Monthly payouts by bank transfer, at our cost": "毎月の銀行振込でお支払い（振込手数料は当社負担）",
@@ -539,7 +537,12 @@ window.AEX_I18N["ja"] = {
  "Payout": "お支払い",
  "Create your partner account — about 2 minutes.": "パートナーアカウントを作成（約2分）。",
  "Our team checks your company and your experiences.": "当社チームが御社と体験内容を確認します。",
- "We prepare the listings. Nothing goes live without your approval.": "掲載ページは当社が準備します。御社の承認なしに公開されることはありません。",
  "Agencies send a booking request. You confirm within 48 hours.": "旅行会社から予約リクエストが届き、48時間以内にご承認いただきます。",
- "We pay you once a month for completed experiences.": "実施済みの体験分を月に一度お支払いします。"
+ "We pay you once a month for completed experiences.": "実施済みの体験分を月に一度お支払いします。",
+ "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "世界中の旅行会社に向けて、御社の体験を掲載しませんか。掲載内容は御社専用の管理画面で管理でき、最初の掲載ページ作成は当社がお手伝いします。",
+ "Add and update your experiences in your own dashboard — free help with your first listings": "体験の追加・更新は御社専用の管理画面で — 最初の掲載は無料でサポート",
+ "Add experiences": "体験を追加",
+ "Add your tours in your dashboard. We help you with the first listings for free.": "管理画面からツアーを追加します。最初の掲載は当社が無料でお手伝いします。",
+ "Go live": "掲載開始",
+ "After review, your listing appears in the catalogue.": "審査後、カタログに掲載されます。"
 };

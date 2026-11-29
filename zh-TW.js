@@ -366,11 +366,9 @@ window.AEX_I18N["zh-TW"] = {
  "For travel agencies · Tokyo first, all of Japan next": "面向旅行社 · 先從東京開始，再到全日本",
  "Sell Japan with local partners you can trust.": "與值得信賴的當地夥伴一起銷售日本。",
  "Verified experiences at net prices. Build day-by-day programs and book them in one payment.": "經過認證的體驗，淨價供應。組合按日行程，一次付款完成預訂。",
- "List your experiences for travel agencies worldwide. We create the listings, you set the prices.": "向全球旅行社展示您的體驗項目。頁面由我們製作，價格由您決定。",
  "Apply now": "立即申請",
  "A new sales channel, with no upfront cost": "零前期費用的新銷售管道",
  "Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.": "Aphelion 是一個 B2B 平台，海外旅行社在這裡規劃日本行程並預訂當地體驗。日本的旅遊公司、手作工房和體驗業者皆可加入。",
- "We create your listings for you — you check them and set your prices": "頁面由我們為您製作——您只需確認並設定價格",
  "15% commission inside your price — you receive 85%": "15% 佣金已含在您的價格中——您實收 85%",
  "You confirm or decline each booking within 48 hours": "每筆預訂您可在 48 小時內確認或婉拒",
  "Monthly payouts by bank transfer, at our cost": "每月銀行轉帳結算，手續費由我們負擔",
@@ -386,7 +384,12 @@ window.AEX_I18N["zh-TW"] = {
  "Payout": "結算",
  "Create your partner account — about 2 minutes.": "建立合作夥伴帳戶——約 2 分鐘。",
  "Our team checks your company and your experiences.": "我們的團隊審核您的公司與體驗項目。",
- "We prepare the listings. Nothing goes live without your approval.": "頁面由我們準備，未經您同意不會上線。",
  "Agencies send a booking request. You confirm within 48 hours.": "旅行社送出預訂請求，您在 48 小時內確認。",
- "We pay you once a month for completed experiences.": "我們每月結算一次已完成的體驗。"
+ "We pay you once a month for completed experiences.": "我們每月結算一次已完成的體驗。",
+ "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "向全球旅行社展示您的體驗項目。在您專屬的後台管理，首批頁面由我們協助建立。",
+ "Add and update your experiences in your own dashboard — free help with your first listings": "在專屬後台新增與更新體驗——首批頁面免費協助",
+ "Add experiences": "新增體驗",
+ "Add your tours in your dashboard. We help you with the first listings for free.": "在後台新增您的行程，首批頁面我們免費協助。",
+ "Go live": "上架",
+ "After review, your listing appears in the catalogue.": "審核通過後，您的項目將出現在目錄中。"
 };

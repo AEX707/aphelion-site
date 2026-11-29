@@ -366,11 +366,9 @@ window.AEX_I18N["ko"] = {
  "For travel agencies · Tokyo first, all of Japan next": "여행사를 위한 · 도쿄부터, 그다음 일본 전역",
  "Sell Japan with local partners you can trust.": "믿을 수 있는 현지 파트너와 함께 일본을 판매하세요.",
  "Verified experiences at net prices. Build day-by-day programs and book them in one payment.": "검증된 체험을 넷 요금으로. 일자별 프로그램을 만들고 한 번의 결제로 예약하세요.",
- "List your experiences for travel agencies worldwide. We create the listings, you set the prices.": "전 세계 여행사에 귀사의 체험을 소개하세요. 상품 페이지는 저희가 만들고, 가격은 귀사가 정합니다.",
  "Apply now": "지금 신청하기",
  "A new sales channel, with no upfront cost": "초기 비용 없는 새로운 판매 채널",
  "Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.": "Aphelion은 해외 여행사가 일본 프로그램을 구성하고 현지 체험을 예약하는 B2B 마켓플레이스입니다. 일본의 투어 회사, 공방, 체험 업체가 참여할 수 있습니다.",
- "We create your listings for you — you check them and set your prices": "상품 페이지는 저희가 만들고, 귀사는 확인 후 가격만 정하면 됩니다",
  "15% commission inside your price — you receive 85%": "수수료 15%는 가격에 포함 — 귀사는 85%를 받습니다",
  "You confirm or decline each booking within 48 hours": "모든 예약은 48시간 이내에 확정 또는 거절",
  "Monthly payouts by bank transfer, at our cost": "매월 계좌이체로 정산, 송금 수수료는 저희 부담",
@@ -386,7 +384,12 @@ window.AEX_I18N["ko"] = {
  "Payout": "정산",
  "Create your partner account — about 2 minutes.": "파트너 계정을 만드세요 — 약 2분.",
  "Our team checks your company and your experiences.": "저희 팀이 귀사와 체험 내용을 확인합니다.",
- "We prepare the listings. Nothing goes live without your approval.": "상품 페이지는 저희가 준비합니다. 귀사의 승인 없이는 게시되지 않습니다.",
  "Agencies send a booking request. You confirm within 48 hours.": "여행사가 예약 요청을 보내면 48시간 이내에 확정합니다.",
- "We pay you once a month for completed experiences.": "진행된 체험에 대해 매월 한 번 정산합니다."
+ "We pay you once a month for completed experiences.": "진행된 체험에 대해 매월 한 번 정산합니다.",
+ "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "전 세계 여행사에 귀사의 체험을 소개하세요. 전용 관리 화면에서 직접 관리하고, 첫 상품 등록은 저희가 도와드립니다.",
+ "Add and update your experiences in your own dashboard — free help with your first listings": "전용 관리 화면에서 체험을 추가·수정 — 첫 상품 등록은 무료 지원",
+ "Add experiences": "체험 등록",
+ "Add your tours in your dashboard. We help you with the first listings for free.": "관리 화면에서 투어를 등록하세요. 첫 상품 등록은 무료로 도와드립니다.",
+ "Go live": "게시",
+ "After review, your listing appears in the catalogue.": "심사 후 카탈로그에 게시됩니다."
 };

@@ -366,11 +366,9 @@ window.AEX_I18N["de"] = {
  "For travel agencies · Tokyo first, all of Japan next": "Für Reisebüros · Zuerst Tokio, dann ganz Japan",
  "Sell Japan with local partners you can trust.": "Verkaufen Sie Japan mit lokalen Partnern, denen Sie vertrauen können.",
  "Verified experiences at net prices. Build day-by-day programs and book them in one payment.": "Geprüfte Erlebnisse zu Nettopreisen. Stellen Sie Tagesprogramme zusammen und buchen Sie alles mit einer Zahlung.",
- "List your experiences for travel agencies worldwide. We create the listings, you set the prices.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an. Wir erstellen die Angebote, Sie bestimmen die Preise.",
  "Apply now": "Jetzt bewerben",
  "A new sales channel, with no upfront cost": "Ein neuer Vertriebskanal ohne Vorabkosten",
  "Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.": "Aphelion ist ein B2B-Marktplatz, auf dem ausländische Reiseagenturen Japan-Programme zusammenstellen und lokale Erlebnisse buchen. Tourveranstalter, Werkstätten und Erlebnisanbieter in Japan können mitmachen.",
- "We create your listings for you — you check them and set your prices": "Wir erstellen Ihre Angebote — Sie prüfen sie und legen Ihre Preise fest",
  "15% commission inside your price — you receive 85%": "15 % Provision im Preis enthalten — Sie erhalten 85 %",
  "You confirm or decline each booking within 48 hours": "Sie bestätigen oder lehnen jede Buchung innerhalb von 48 Stunden ab",
  "Monthly payouts by bank transfer, at our cost": "Monatliche Auszahlung per Überweisung, Gebühren übernehmen wir",
@@ -386,7 +384,12 @@ window.AEX_I18N["de"] = {
  "Payout": "Auszahlung",
  "Create your partner account — about 2 minutes.": "Partnerkonto erstellen — etwa 2 Minuten.",
  "Our team checks your company and your experiences.": "Unser Team prüft Ihr Unternehmen und Ihre Erlebnisse.",
- "We prepare the listings. Nothing goes live without your approval.": "Wir bereiten die Angebote vor. Nichts geht ohne Ihre Freigabe online.",
  "Agencies send a booking request. You confirm within 48 hours.": "Agenturen senden eine Buchungsanfrage. Sie bestätigen innerhalb von 48 Stunden.",
- "We pay you once a month for completed experiences.": "Wir zahlen einmal im Monat für durchgeführte Erlebnisse."
+ "We pay you once a month for completed experiences.": "Wir zahlen einmal im Monat für durchgeführte Erlebnisse.",
+ "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an. Verwalten Sie sie in Ihrem eigenen Dashboard — wir helfen bei den ersten Angeboten.",
+ "Add and update your experiences in your own dashboard — free help with your first listings": "Erlebnisse im eigenen Dashboard hinzufügen und aktualisieren — kostenlose Hilfe bei den ersten Angeboten",
+ "Add experiences": "Erlebnisse hinzufügen",
+ "Add your tours in your dashboard. We help you with the first listings for free.": "Fügen Sie Ihre Touren im Dashboard hinzu. Bei den ersten Angeboten helfen wir kostenlos.",
+ "Go live": "Online gehen",
+ "After review, your listing appears in the catalogue.": "Nach der Prüfung erscheint Ihr Angebot im Katalog."
 };

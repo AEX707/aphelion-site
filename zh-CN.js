@@ -366,11 +366,9 @@ window.AEX_I18N["zh-CN"] = {
  "For travel agencies · Tokyo first, all of Japan next": "面向旅行社 · 先从东京开始，再到全日本",
  "Sell Japan with local partners you can trust.": "与值得信赖的当地伙伴一起销售日本。",
  "Verified experiences at net prices. Build day-by-day programs and book them in one payment.": "经过认证的体验，净价供应。组合按日行程，一次付款完成预订。",
- "List your experiences for travel agencies worldwide. We create the listings, you set the prices.": "向全球旅行社展示您的体验项目。页面由我们制作，价格由您决定。",
  "Apply now": "立即申请",
  "A new sales channel, with no upfront cost": "零前期费用的新销售渠道",
  "Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.": "Aphelion 是一个 B2B 平台，海外旅行社在这里组建日本行程并预订当地体验。日本的旅游公司、手工作坊和体验服务商均可加入。",
- "We create your listings for you — you check them and set your prices": "页面由我们为您制作——您只需确认并设定价格",
  "15% commission inside your price — you receive 85%": "15% 佣金已含在您的价格中——您实收 85%",
  "You confirm or decline each booking within 48 hours": "每笔预订您可在 48 小时内确认或拒绝",
  "Monthly payouts by bank transfer, at our cost": "每月银行转账结算，手续费由我们承担",
@@ -386,7 +384,12 @@ window.AEX_I18N["zh-CN"] = {
  "Payout": "结算",
  "Create your partner account — about 2 minutes.": "创建合作伙伴账户——约 2 分钟。",
  "Our team checks your company and your experiences.": "我们的团队审核您的公司和体验项目。",
- "We prepare the listings. Nothing goes live without your approval.": "页面由我们准备，未经您同意不会上线。",
  "Agencies send a booking request. You confirm within 48 hours.": "旅行社发送预订请求，您在 48 小时内确认。",
- "We pay you once a month for completed experiences.": "我们每月结算一次已完成的体验。"
+ "We pay you once a month for completed experiences.": "我们每月结算一次已完成的体验。",
+ "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "向全球旅行社展示您的体验项目。在您专属的后台管理，首批页面由我们协助创建。",
+ "Add and update your experiences in your own dashboard — free help with your first listings": "在专属后台添加和更新体验——首批页面免费协助",
+ "Add experiences": "添加体验",
+ "Add your tours in your dashboard. We help you with the first listings for free.": "在后台添加您的行程，首批页面我们免费协助。",
+ "Go live": "上线",
+ "After review, your listing appears in the catalogue.": "审核通过后，您的项目将出现在目录中。"
 };
