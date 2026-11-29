@@ -23,6 +23,19 @@
 .terms-modal-foot { display: flex; gap: 12px; justify-content: flex-end; padding: 14px 22px; border-top: 1px solid var(--border-soft); flex-wrap: wrap; }
 .terms-modal-foot .btn { min-width: 140px; }
 @media (max-width: 600px) { .terms-modal { padding: 0; } .terms-modal .modal-box { height: 100vh; height: 100dvh; border-radius: 0; } .terms-modal-foot .btn { flex: 1; } }
+.partner-apply-btn { margin-top: 22px; }
+.commission-example { border: 1px solid var(--border-soft); border-radius: 12px; padding: 16px 18px; margin: 0 0 30px; background: rgba(201,169,97,.08); }
+.ce-title { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 8px; }
+.ce-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
+.ce-total { border-top: 1px solid var(--border-soft); margin-top: 4px; padding-top: 10px; font-size: 16px; }
+.ce-total b { color: var(--gold); }
+.steps-title { font-size: 24px; margin: 0 0 12px; }
+.partner-steps { list-style: none; counter-reset: st; margin: 0 0 30px; padding: 0; }
+.partner-steps li { counter-increment: st; position: relative; padding: 0 0 16px 44px; }
+.partner-steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.partner-steps b { display: block; font-weight: 600; }
+.partner-steps span { display: block; color: var(--muted); font-size: 14px; }
+#applyForm { scroll-margin-top: 90px; }
 </style>
 </head>
 <body>
@@ -56,7 +69,8 @@
   <div class="container">
     <div class="eyebrow">Partnership</div>
     <h1>Become an Aphelion Partner</h1>
-    <p>Join our global network of travel agencies and tour operators, and offer your customers journeys beyond the horizon.</p>
+    <p>List your experiences for travel agencies worldwide. We create the listings, you set the prices.</p>
+    <a href="#applyForm" class="btn btn-primary partner-apply-btn">Apply now</a>
   </div>
 </section>
 
@@ -64,16 +78,32 @@
   <div class="container form-layout">
     <div>
       <div class="eyebrow">Why Partner With Us</div>
-      <h2>Grow your catalogue, effortlessly</h2>
-      <p>Aphelion Expeditions gives travel agencies and tour operators direct access to a curated network of experiences — plus your own dashboard to list and manage the tours you operate.</p>
+      <h2>A new sales channel, with no upfront cost</h2>
+      <p>Aphelion is a B2B marketplace where travel agencies abroad build Japan programs and book local experiences. Tour companies, workshops and experience providers in Japan can join.</p>
       <ul class="check-list">
-        <li>Access to our full tour catalogue</li>
-        <li>Dedicated partner support within 24 hours</li>
-        <li>Partner dashboard to list and manage your own tours</li>
-        <li>Transparent, partner-friendly pricing</li>
+        <li>We create your listings for you — you check them and set your prices</li>
+        <li>15% commission inside your price — you receive 85%</li>
+        <li>No listing, sign-up or monthly fees</li>
+        <li>You confirm or decline each booking within 48 hours</li>
+        <li>Monthly payouts by bank transfer, at our cost</li>
+        <li>Founding Partners: 15% fixed for 24 months and a badge on your profile</li>
       </ul>
+      <div class="commission-example">
+        <div class="ce-title">Example</div>
+        <div class="ce-row"><span>Your price per guest</span><b>¥10,000</b></div>
+        <div class="ce-row"><span>Aphelion commission (15%)</span><b>¥1,500</b></div>
+        <div class="ce-row ce-total"><span>You receive</span><b>¥8,500</b></div>
+      </div>
+      <h3 class="steps-title">How it works</h3>
+      <ol class="partner-steps">
+        <li><b>Apply</b><span>Create your partner account — about 2 minutes.</span></li>
+        <li><b>Review</b><span>Our team checks your company and your experiences.</span></li>
+        <li><b>Publish</b><span>We prepare the listings. Nothing goes live without your approval.</span></li>
+        <li><b>Bookings</b><span>Agencies send a booking request. You confirm within 48 hours.</span></li>
+        <li><b>Payout</b><span>We pay you once a month for completed experiences.</span></li>
+      </ol>
     </div>
-    <div class="form-card">
+    <div class="form-card" id="applyForm">
       <h3 id="formHeading">Partner Application</h3>
       <div id="inviteBanner" style="display:none; margin:0 0 18px; padding:14px 16px; border-radius:10px; background:rgba(201,169,97,.14); border:1px solid rgba(201,169,97,.5); font-size:14px; line-height:1.55;"></div>
       <div class="success-message" id="successMessage">Account created! Please check your inbox and click the confirmation link we sent you, then log in with your email and password. Your partnership will show as "pending" until our team reviews it.</div>
