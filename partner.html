@@ -36,6 +36,19 @@
 .partner-steps b { display: block; font-weight: 600; }
 .partner-steps span { display: block; color: var(--muted); font-size: 14px; }
 #applyForm { scroll-margin-top: 90px; }
+.example-link { display: inline-block; margin: -10px 0 30px; color: var(--gold); font-weight: 600; text-decoration: underline; }
+.partner-faq-section { padding: 10px 0 80px; }
+.partner-faq { max-width: 820px; }
+.partner-faq h2 { font-size: 36px; margin: 8px 0 22px; }
+.faq-item { border-top: 1px solid var(--border-soft); padding: 4px 0; }
+.faq-item:last-of-type { border-bottom: 1px solid var(--border-soft); }
+.faq-item summary { cursor: pointer; font-weight: 600; padding: 14px 28px 14px 0; list-style: none; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 20px; color: var(--gold); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { color: var(--muted); margin: 0 0 16px; line-height: 1.6; }
+.faq-more { margin-top: 20px; color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { .partner-faq h2 { font-size: 28px; } }
 </style>
 </head>
 <body>
@@ -103,6 +116,7 @@
         <li><b>Bookings</b><span>Agencies send a booking request. You confirm within 48 hours.</span></li>
         <li><b>Payout</b><span>We pay you once a month for completed experiences.</span></li>
       </ol>
+      <a href="tour.html?id=25" target="_blank" rel="noopener" class="example-link">See an example listing →</a>
     </div>
     <div class="form-card" id="applyForm">
       <h3 id="formHeading">Partner Application</h3>
@@ -164,6 +178,23 @@
     </div>
   </div>
 </div>
+
+<section class="partner-faq-section">
+  <div class="container partner-faq">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions from partners</h2>
+        <details class="faq-item"><summary>Who can join?</summary><p>Companies and workshops in Japan that offer experiences: tours, classes, crafts, food and culture. We list experiences without transport or overnight stays.</p></details>
+        <details class="faq-item"><summary>Do I need a travel agency license?</summary><p>If your experience does not include transport or accommodation, travel agency registration (旅行業) is generally not required. You only need the licenses your activity itself requires, for example a food business license.</p></details>
+        <details class="faq-item"><summary>How much does it cost?</summary><p>Nothing upfront. There are no listing, sign-up or monthly fees. Our 15% commission is already inside your price and is charged only on completed bookings.</p></details>
+        <details class="faq-item"><summary>Who sets the price?</summary><p>You do, in Japanese yen including tax. Please do not set it higher than the price you officially offer to travel agencies yourself.</p></details>
+        <details class="faq-item"><summary>How do bookings work? Can there be double bookings?</summary><p>Every booking is a request. You accept or decline it in your dashboard within 48 hours, so you only confirm dates you can deliver. No booking system connection is needed.</p></details>
+        <details class="faq-item"><summary>When and how do I get paid?</summary><p>Agencies pay us in advance. Bookings completed in one month are paid by bank transfer by the end of the following month. We pay the transfer fees.</p></details>
+        <details class="faq-item"><summary>What if an agency cancels?</summary><p>More than 72 hours before the start, the agency gets a full refund. Between 24 and 72 hours, you receive 50% of your payout. Less than 24 hours before, or a no-show, you receive 100%.</p></details>
+        <details class="faq-item"><summary>Can I leave the platform?</summary><p>Yes, at any time with 30 days' notice. Confirmed bookings are delivered and paid as normal.</p></details>
+        <details class="faq-item"><summary>Do I need to speak English?</summary><p>No. We translate your listings into 9 languages, and you can write to us in Japanese or English.</p></details>
+    <p class="faq-more">More questions? Write to <a href="mailto:partners@aphelionexpeditions.com">partners@aphelionexpeditions.com</a></p>
+  </div>
+</section>
 
 <footer>
   <div class="container">

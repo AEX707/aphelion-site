@@ -254,7 +254,7 @@
         tour.location && { icon: '📍', label: 'Location', value: tour.location }
       ].filter(Boolean);
       const agencyInfo = [
-        { label: 'Confirmation', value: 'Within 1 business day' },
+        { label: 'Confirmation', value: 'Within 48 hours' },
         tour.availability && { label: 'Availability', value: tour.availability },
         tour.booking_notice && { label: 'Book in advance', value: tour.booking_notice },
         tour.private_option && { label: 'Private groups', value: tour.private_option },
@@ -325,7 +325,7 @@
 
               <div class="td-block"><h2>For travel agencies</h2>
                 <ul class="td-list td-check">
-                  <li>Confirmation within 1 business day</li>
+                  <li>Confirmation within 48 hours</li>
                   <li>Can be sold under your own agency brand and included in your itineraries</li>
                   ${lines(T('agency_notes')).map(x => `<li>${esc(x)}</li>`).join('')}
                 </ul>
@@ -353,7 +353,7 @@
                 <a href="booking.html?id=${tour.id}" class="btn btn-primary td-book-btn" onclick="openBooking(event)">Request This Tour</a>
                 ${tripButtonHtml(tour)}
                 <ul class="td-assure">
-                  <li>Confirmation within 1 business day</li>
+                  <li>Confirmation within 48 hours</li>
                   <li>Free cancellation up to 72 hours before</li>
                   <li>Pay securely after confirmation</li>
                 </ul>
