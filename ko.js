@@ -401,7 +401,7 @@ window.AEX_I18N["ko"] = {
  "How much does it cost?": "비용이 드나요?",
  "Nothing upfront. There are no listing, sign-up or monthly fees. Our 15% commission is already inside your price and is charged only on completed bookings.": "초기 비용은 없습니다. 게시료, 가입비, 월 이용료도 없습니다. 수수료 15%는 가격에 포함되어 있으며 진행된 예약에만 적용됩니다.",
  "Who sets the price?": "가격은 누가 정하나요?",
- "You do, in Japanese yen including tax. Please do not set it higher than the price you officially offer to travel agencies yourself.": "귀사가 세금 포함 엔화로 정합니다. 여행사에 공식적으로 제시하는 가격보다 높게 설정하지 말아 주세요.",
+ "You do, in Japanese yen including tax. Set a price for agencies about 12% below your public price, for example ¥10,600 for a ¥12,000 tour. Our 15% is inside it, so you receive about 75% of your public price, as on large booking sites, and agencies can resell at your public price.": "귀사가 세금 포함 엔화로 정합니다. 여행사용 가격은 일반 판매가보다 약 12% 낮게 설정해 주세요(예: 12,000엔 투어라면 10,600엔). 수수료 15%가 포함되어 있어 귀사는 일반 판매가의 약 75%를 받으며 대형 예약 사이트와 비슷하고, 여행사는 일반 판매가로 재판매할 수 있습니다.",
  "How do bookings work? Can there be double bookings?": "예약은 어떻게 진행되나요? 중복 예약은 없나요?",
  "Every booking is a request. You accept or decline it in your dashboard within 48 hours, so you only confirm dates you can deliver. No booking system connection is needed.": "모든 예약은 요청 방식입니다. 관리 화면에서 48시간 이내에 수락 또는 거절하므로 가능한 날짜만 확정할 수 있습니다. 예약 시스템 연동은 필요 없습니다.",
  "When and how do I get paid?": "정산은 언제, 어떻게 되나요?",

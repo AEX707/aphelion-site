@@ -401,7 +401,7 @@ window.AEX_I18N["zh-CN"] = {
  "How much does it cost?": "需要付费吗？",
  "Nothing upfront. There are no listing, sign-up or monthly fees. Our 15% commission is already inside your price and is charged only on completed bookings.": "无需任何前期费用。没有上架费、注册费或月费。15%佣金已含在您的价格中，仅对已完成的预订收取。",
  "Who sets the price?": "价格由谁决定？",
- "You do, in Japanese yen including tax. Please do not set it higher than the price you officially offer to travel agencies yourself.": "由您以含税日元设定。请勿高于您正式向旅行社提供的价格。",
+ "You do, in Japanese yen including tax. Set a price for agencies about 12% below your public price, for example ¥10,600 for a ¥12,000 tour. Our 15% is inside it, so you receive about 75% of your public price, as on large booking sites, and agencies can resell at your public price.": "由您以含税日元设定。请将旅行社价格设定为比公开售价低约12%，例如12,000日元的行程设为10,600日元。我们的15%佣金已包含在内，您实收约为公开售价的75%，与大型预订网站相当，旅行社也能按公开售价转售。",
  "How do bookings work? Can there be double bookings?": "预订流程是怎样的？会出现重复预订吗？",
  "Every booking is a request. You accept or decline it in your dashboard within 48 hours, so you only confirm dates you can deliver. No booking system connection is needed.": "每笔预订都是请求。您在后台48小时内接受或拒绝，因此只会确认您能接待的日期。无需对接任何预订系统。",
  "When and how do I get paid?": "何时、如何结算？",
