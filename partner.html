@@ -110,7 +110,7 @@
     <div class="form-card" id="applyForm">
       <h3 id="formHeading">Partner Application</h3>
       <div id="inviteBanner" style="display:none; margin:0 0 18px; padding:14px 16px; border-radius:10px; background:rgba(201,169,97,.14); border:1px solid rgba(201,169,97,.5); font-size:14px; line-height:1.55;"></div>
-      <div class="success-message" id="successMessage">Account created! Please check your inbox and click the confirmation link we sent you, then log in with your email and password. Your partnership will show as "pending" until our team reviews it.</div>
+      <div class="success-message" id="successMessage">Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.</div>
       <div class="error-message" id="errorMessage"></div>
       <form id="partnerForm">
         <div class="form-group">
@@ -299,7 +299,7 @@
       if (!authData.user) throw new Error('Account created, but no user returned.');
 
       if (inviteToken) {
-        successMessage.textContent = 'Account created! Please check your inbox and click the confirmation link, then log in. Your prepared listings will be waiting in your dashboard — check them and click "Publish".';
+        successMessage.textContent = 'Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click "Publish".';
       }
       successMessage.style.display = 'block';
       form.reset();

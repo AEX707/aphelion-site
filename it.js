@@ -412,5 +412,7 @@ window.AEX_I18N["it"] = {
  "Yes, at any time with 30 days' notice. Confirmed bookings are delivered and paid as normal.": "Sì, in qualsiasi momento con 30 giorni di preavviso. Le prenotazioni confermate vengono svolte e pagate normalmente.",
  "Do I need to speak English?": "Devo parlare inglese?",
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "No. Traduciamo le tue schede in 9 lingue e puoi scriverci in giapponese o in inglese.",
- "More questions? Write to": "Altre domande? Scrivi a"
+ "More questions? Write to": "Altre domande? Scrivi a",
+ "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "Grazie! Il tuo account è stato creato. Il nostro team esaminerà la richiesta, di solito entro un giorno lavorativo, e riceverai un'e-mail di benvenuto dopo l'approvazione. Puoi già accedere con e-mail e password.",
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "Grazie! Il tuo account è stato creato. Puoi accedere ora con e-mail e password. Le schede preparate ti aspettano nella dashboard: controllale e clicca su «Pubblica»."
 };

@@ -412,5 +412,7 @@ window.AEX_I18N["ko"] = {
  "Yes, at any time with 30 days' notice. Confirmed bookings are delivered and paid as normal.": "네, 30일 전 통지로 언제든지 가능합니다. 확정된 예약은 정상적으로 진행·정산됩니다.",
  "Do I need to speak English?": "영어를 못해도 되나요?",
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "네. 게시 내용은 저희가 9개 언어로 번역하며, 연락은 일본어나 영어로 하시면 됩니다.",
- "More questions? Write to": "다른 질문이 있으신가요? 문의:"
+ "More questions? Write to": "다른 질문이 있으신가요? 문의:",
+ "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "감사합니다! 계정이 생성되었습니다. 저희 팀이 신청 내용을 확인한 후(보통 1영업일 이내) 승인되면 환영 이메일을 보내드립니다. 이메일과 비밀번호로 바로 로그인하실 수 있습니다.",
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "감사합니다! 계정이 생성되었습니다. 이메일과 비밀번호로 로그인하실 수 있습니다. 관리 화면에 준비된 상품 페이지를 확인하신 후 「게시」를 눌러 주세요."
 };

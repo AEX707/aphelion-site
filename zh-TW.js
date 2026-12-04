@@ -412,5 +412,7 @@ window.AEX_I18N["zh-TW"] = {
  "Yes, at any time with 30 days' notice. Confirmed bookings are delivered and paid as normal.": "可以，提前30天通知即可隨時退出。已確認的預訂照常進行並結算。",
  "Do I need to speak English?": "需要會說英語嗎？",
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "不需要。我們會將您的頁面翻譯成9種語言，您可以用日語或英語與我們聯繫。",
- "More questions? Write to": "還有其他問題？請來信至"
+ "More questions? Write to": "還有其他問題？請來信至",
+ "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "謝謝！您的帳戶已建立。我們的團隊將審核您的申請（通常在1個工作天內），核准後會寄送歡迎信給您。您現在即可使用電子郵件和密碼登入。",
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "謝謝！您的帳戶已建立。您現在可以使用電子郵件和密碼登入。已為您準備好的頁面在後台等待確認，請檢查後點擊「發布」。"
 };

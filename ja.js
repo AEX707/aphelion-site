@@ -565,5 +565,7 @@ window.AEX_I18N["ja"] = {
  "Yes, at any time with 30 days' notice. Confirmed bookings are delivered and paid as normal.": "はい、30日前のご連絡でいつでも退会できます。確定済みの予約は通常どおり実施・お支払いとなります。",
  "Do I need to speak English?": "英語が話せなくても大丈夫ですか？",
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "はい。掲載内容は当社が9言語に翻訳します。当社へのご連絡は日本語・英語どちらでも可能です。",
- "More questions? Write to": "その他のご質問は"
+ "More questions? Write to": "その他のご質問は",
+ "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "ありがとうございます。アカウントが作成されました。当社にて内容を確認のうえ（通常1営業日以内）、承認後にご案内のメールをお送りします。メールアドレスとパスワードで、すでにログインいただけます。",
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "ありがとうございます。アカウントが作成されました。メールアドレスとパスワードでログインいただけます。管理画面に掲載ページをご用意しておりますので、内容をご確認のうえ「公開」を押してください。"
 };
