@@ -1364,27 +1364,28 @@
     const name = esc(companyName || '');
     const dash = 'https://aphelionexpeditions.com/partner-dashboard.html';
     const li = 'margin:0 0 8px;';
+    const p = `font-size:14px; line-height:1.6; color:${AEX_MAIL.text};`;
     return mailLayout('PARTNER ACCOUNT', 'Aphelion Expeditionsへようこそ',
       `<p>${name} 様</p>
        <p>このたびはAphelion Expeditionsのパートナーとしてご登録いただき、誠にありがとうございます。アカウントの承認が完了いたしました。</p>`,
       `<p style="margin:18px 0 6px; font-weight:700; color:${AEX_MAIL.navy};">今後の流れ</p>
-       <ol style="padding-left:20px; margin:0 0 14px; font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">
-         <li style="${li}">最初の掲載ページは当社で作成いたします。準備ができ次第、確認用のリンクをお送りします。</li>
-         <li style="${li}">管理画面で内容をご確認のうえ、旅行会社向けの料金（一般販売価格より約12%低い価格）を入力し、「公開」を押してください。</li>
-         <li style="${li}">以降は管理画面から、体験の追加・更新をいつでも行っていただけます。</li>
+       <ol style="padding-left:20px; margin:0 0 14px; ${p}">
+         <li style="${li}">管理画面にログインし、体験を登録してください。</li>
+         <li style="${li}">料金は旅行会社向けの価格（一般販売価格より約12%低い価格）をご入力ください。</li>
+         <li style="${li}">当社で内容を確認後、カタログに掲載されます。</li>
        </ol>
-       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">ご不明な点やご要望がございましたら、このメールにご返信いただくか、お電話でお気軽にご連絡ください。英語でのご連絡も可能です。</p>
+       <p style="${p}">ご不明な点やご要望がございましたら、このメールにご返信ください。英語でのご連絡も可能です。</p>
        <p style="margin:18px 0 4px;">${mailButton(dash, '管理画面へ / OPEN DASHBOARD', true)}</p>
        <hr style="border:0; border-top:1px solid ${AEX_MAIL.line}; margin:24px 0;">
-       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">Dear ${name},</p>
-       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">Thank you for joining Aphelion Expeditions. Your partner account is now approved.</p>
-       <ol style="padding-left:20px; margin:0 0 14px; font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">
-         <li style="${li}">We will prepare your first listings and send you the links to review.</li>
-         <li style="${li}">Check the content in your dashboard, enter your price for agencies (about 12% below your public price) and click "Publish".</li>
-         <li style="${li}">After that, you can add and update your experiences in your dashboard at any time.</li>
+       <p style="${p}">Dear ${name},</p>
+       <p style="${p}">Thank you for joining Aphelion Expeditions. Your partner account is now approved.</p>
+       <ol style="padding-left:20px; margin:0 0 14px; ${p}">
+         <li style="${li}">Log in to your dashboard and add your experiences.</li>
+         <li style="${li}">Enter your price for agencies (about 12% below your public price).</li>
+         <li style="${li}">After a quick review by our team, your listings go live in the catalogue.</li>
        </ol>
-       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">If you have any questions, simply reply to this email or give us a call. We are here to help.</p>
-       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text}; margin-top:20px;">Alisher Shavkatovich<br>事業運営責任者 / Head of Operations<br>Aphelion Expeditions · TEL 070-9040-5716</p>`);
+       <p style="${p}">If you have any questions, simply reply to this email.</p>
+       <p style="${p} margin-top:20px;">Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
   }
 
   // ---------- Partner emails: tour approved / tour needs changes ----------
