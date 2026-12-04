@@ -960,10 +960,12 @@
       const withTours = new Set((await r.json()).map(t => String(t.partner_id)));
       const days = d => Math.floor((Date.now() - new Date(d)) / 864e5);
       _inactivePartners = partners.filter(p => p.status === 'approved' && !withTours.has(String(p.id)));
+      document.querySelectorAll('.inactive-tag').forEach(t => t.remove());
       _inactivePartners.forEach(p => {
         const el = document.querySelector(`.doc-badge[data-acc="${p.id}"]`);
         if (el && el.parentNode) {
           const tag = document.createElement('span');
+          tag.className = 'inactive-tag';
           tag.style.cssText = 'display:inline-block; margin:4px 0 0 0; font-size:12px; font-weight:700; color:#b45309;';
           tag.textContent = '○ No tours yet' + (p.created_at ? ' · ' + days(p.created_at) + ' days since sign-up' : '');
           el.parentNode.insertBefore(tag, el);
@@ -987,13 +989,19 @@
     if (!confirm('Send a reminder email to ' + _inactivePartners.length + ' partner(s) without tours?')) return;
     for (const p of _inactivePartners) {
       if (!p.email) continue;
-      const html = mailLayout('PARTNER ACCOUNT', 'Your first experience on Aphelion',
-        `<p>Dear ${esc(p.contact_person || p.company_name || 'partner')},</p>
-         <p>Your Aphelion Expeditions partner account is ready, but there are no experiences in it yet. Travel agencies are already building itineraries on the platform — add your first experience so they can find and book it.</p>
-         <p style="margin:18px 0;"><a href="https://aphelionexpeditions.com/partner-dashboard.html#tours" style="display:inline-block; background:${AEX_MAIL.navy}; color:#fff; text-decoration:none; padding:12px 22px; border-radius:24px; font-size:13px; font-weight:700; letter-spacing:1px;">ADD AN EXPERIENCE</a></p>
-         <p>It takes about 10 minutes. If you need help, simply reply to this email.</p>
-         <p>Kind regards,<br>Aphelion Expeditions</p>`, '');
-      await sendNotificationEmail(p.email, 'Aphelion Expeditions — add your first experience', html);
+      const nm = esc(p.company_name || p.contact_person || '');
+      const btn = `<p style="margin:18px 0;"><a href="https://aphelionexpeditions.com/partner-dashboard.html#tours" style="display:inline-block; background:${AEX_MAIL.navy}; color:#fff; text-decoration:none; padding:12px 22px; border-radius:24px; font-size:13px; font-weight:700; letter-spacing:1px;">体験を登録する / ADD AN EXPERIENCE</a></p>`;
+      const html = mailLayout('PARTNER ACCOUNT', '最初の体験のご登録について',
+        `<p>${nm} 様</p>
+         <p>Aphelion Expeditionsのパートナーアカウントはご利用いただける状態ですが、まだ体験が登録されていません。管理画面から最初の体験をご登録ください（所要時間は約10分です）。</p>
+         ${btn}
+         <p>ご不明な点がございましたら、このメールにご返信ください。英語でのご連絡も可能です。</p>
+         <hr style="border:0; border-top:1px solid ${AEX_MAIL.line}; margin:22px 0;">
+         <p>Dear ${nm},</p>
+         <p>Your Aphelion Expeditions partner account is ready, but there are no experiences in it yet. Please add your first experience in your dashboard — it takes about 10 minutes.</p>
+         <p>If you need any help, simply reply to this email.</p>
+         <p style="margin-top:20px;">Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`, '');
+      await sendNotificationEmail(p.email, '【Aphelion Expeditions】最初の体験のご登録 / Add your first experience', html);
     }
     showPartnerStatus('Reminder sent to ' + _inactivePartners.length + ' partner(s).', true);
   }
