@@ -1102,10 +1102,10 @@
 
       if (status === 'approved' || status === 'rejected') {
         const subject = status === 'approved'
-          ? 'Your Aphelion Expeditions partner account is approved'
+          ? '【Aphelion Expeditions】パートナー登録完了のお知らせ / Welcome to Aphelion Expeditions'
           : 'Update on your Aphelion Expeditions partner application';
         const html = status === 'approved'
-          ? `<p>Congratulations — <strong>${companyName}</strong> has been approved as an Aphelion Expeditions partner.</p><p>You can now log in to your dashboard and start adding tours.</p>`
+          ? partnerWelcomeMail(companyName)
           : `<p>We're sorry, but your partner application for <strong>${companyName}</strong> was not approved at this time.</p><p>Feel free to reach out if you'd like more information.</p>`;
         sendNotificationEmail(email, subject, html);
       }
@@ -1359,6 +1359,34 @@
   const AEX_MAIL = {
     navy: '#15213D', gold: '#C9A961', text: '#1F2937', muted: '#6B7280', line: '#E7E2D6', bg: '#F5F3EC'
   };
+  // ---------- Partner email: welcome (sent when the admin approves a partner) ----------
+  function partnerWelcomeMail(companyName) {
+    const name = esc(companyName || '');
+    const dash = 'https://aphelionexpeditions.com/partner-dashboard.html';
+    const li = 'margin:0 0 8px;';
+    return mailLayout('PARTNER ACCOUNT', 'Aphelion Expeditionsへようこそ',
+      `<p>${name} 様</p>
+       <p>このたびはAphelion Expeditionsのパートナーとしてご登録いただき、誠にありがとうございます。アカウントの承認が完了いたしました。</p>`,
+      `<p style="margin:18px 0 6px; font-weight:700; color:${AEX_MAIL.navy};">今後の流れ</p>
+       <ol style="padding-left:20px; margin:0 0 14px; font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">
+         <li style="${li}">最初の掲載ページは当社で作成いたします。準備ができ次第、確認用のリンクをお送りします。</li>
+         <li style="${li}">管理画面で内容をご確認のうえ、旅行会社向けの料金（一般販売価格より約12%低い価格）を入力し、「公開」を押してください。</li>
+         <li style="${li}">以降は管理画面から、体験の追加・更新をいつでも行っていただけます。</li>
+       </ol>
+       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">ご不明な点やご要望がございましたら、このメールにご返信いただくか、お電話でお気軽にご連絡ください。英語でのご連絡も可能です。</p>
+       <p style="margin:18px 0 4px;">${mailButton(dash, '管理画面へ / OPEN DASHBOARD', true)}</p>
+       <hr style="border:0; border-top:1px solid ${AEX_MAIL.line}; margin:24px 0;">
+       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">Dear ${name},</p>
+       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">Thank you for joining Aphelion Expeditions. Your partner account is now approved.</p>
+       <ol style="padding-left:20px; margin:0 0 14px; font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">
+         <li style="${li}">We will prepare your first listings and send you the links to review.</li>
+         <li style="${li}">Check the content in your dashboard, enter your price for agencies (about 12% below your public price) and click "Publish".</li>
+         <li style="${li}">After that, you can add and update your experiences in your dashboard at any time.</li>
+       </ol>
+       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text};">If you have any questions, simply reply to this email or give us a call. We are here to help.</p>
+       <p style="font-size:14px; line-height:1.6; color:${AEX_MAIL.text}; margin-top:20px;">Alisher Shavkatovich<br>事業運営責任者 / Head of Operations<br>Aphelion Expeditions · TEL 070-9040-5716</p>`);
+  }
+
   // ---------- Partner emails: tour approved / tour needs changes ----------
   const AEX_FORMATS = { half_day: 'Half-day', full_day: 'Full-day', evening: 'Evening', flexible: 'Flexible' };
   function mailButton(href, label, solid) {
@@ -1373,7 +1401,7 @@
       mailRow('Duration', esc(t.duration || '')),
       mailRow('Start time', esc(t.start_time ? String(t.start_time).slice(0, 5) : '')),
       mailRow('Price (agency)', t.price != null ? fmtYen(t.price) + ' / person' : ''),
-      mailRow('Your payout (90%)', t.price != null ? fmtYen(partnerPayout(t.price)) + ' / person' : ''),
+      mailRow('Your payout (85%)', t.price != null ? fmtYen(partnerPayout(t.price)) + ' / person' : ''),
       mailRow('Date', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))
     ].join('');
     return `<div style="margin:22px 0 6px; border:1px solid ${AEX_MAIL.line}; border-radius:12px; overflow:hidden;">
@@ -1557,7 +1585,7 @@
           mailRow('Guests', guests + (guests === 1 ? ' guest' : ' guests')) +
           mailRow('Agency', esc(agency)) +
           mailRow('Special requests', esc(b.details || '')) +
-          mailRow('Your payout', payout ? `${fmtYen(payout)}<div style="font-weight:400; font-size:12px; color:${AEX_MAIL.muted};">90% of ${fmtYen(total)} · paid at the end of the following month</div>` : '') +
+          mailRow('Your payout', payout ? `${fmtYen(payout)}<div style="font-weight:400; font-size:12px; color:${AEX_MAIL.muted};">85% of ${fmtYen(total)} · paid at the end of the following month</div>` : '') +
         '</table>' +
         mailSection('Next steps',
           `<p>Participants' names and the group leader's contact for the day will follow before the tour. Please contact us — not the agency directly — about any change, quoting <strong>${ref}</strong>.</p>`) +
