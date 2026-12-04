@@ -1104,8 +1104,12 @@
         const subject = status === 'approved'
           ? '【Aphelion Expeditions】パートナー登録完了のお知らせ / Welcome to Aphelion Expeditions'
           : 'Update on your Aphelion Expeditions partner application';
+        let founding = false;
+        if (status === 'approved') {
+          try { const pr = await fetchOne(`partners?id=eq.${id}&select=founding_partner`); founding = !!(pr && pr.founding_partner); } catch (e) {}
+        }
         const html = status === 'approved'
-          ? partnerWelcomeMail(companyName)
+          ? partnerWelcomeMail(companyName, founding)
           : `<p>We're sorry, but your partner application for <strong>${companyName}</strong> was not approved at this time.</p><p>Feel free to reach out if you'd like more information.</p>`;
         sendNotificationEmail(email, subject, html);
       }
@@ -1360,28 +1364,34 @@
     navy: '#15213D', gold: '#C9A961', text: '#1F2937', muted: '#6B7280', line: '#E7E2D6', bg: '#F5F3EC'
   };
   // ---------- Partner email: welcome (sent when the admin approves a partner) ----------
-  function partnerWelcomeMail(companyName) {
+  function partnerWelcomeMail(companyName, founding) {
     const name = esc(companyName || '');
     const dash = 'https://aphelionexpeditions.com/partner-dashboard.html';
     const li = 'margin:0 0 8px;';
     const p = `font-size:14px; line-height:1.6; color:${AEX_MAIL.text};`;
-    return mailLayout('PARTNER ACCOUNT', 'Aphelion Expeditionsへようこそ',
+    const fJa = founding
+      ? `<p>御社は、Aphelion Expeditionsの最初のパートナーの一社として、<b>ファウンディングパートナー</b>にご登録いただきました。心よりお祝い申し上げます。ファウンディングパートナーの皆さまには、今後さまざまな形で特典をご用意してまいります。</p>`
+      : '';
+    const fEn = founding
+      ? `<p style="${p}">Congratulations — as one of our very first partners, you join Aphelion Expeditions as a <b>Founding Partner</b>. This will be taken into account in special benefits for our Founding Partners in the future.</p>`
+      : '';
+    return mailLayout(founding ? 'FOUNDING PARTNER' : 'PARTNER ACCOUNT', 'Aphelion Expeditionsへようこそ',
       `<p>${name} 様</p>
-       <p>このたびはAphelion Expeditionsのパートナーとしてご登録いただき、誠にありがとうございます。アカウントの承認が完了いたしました。</p>`,
+       <p>このたびはAphelion Expeditionsのパートナーとしてご登録いただき、誠にありがとうございます。アカウントの承認が完了いたしました。</p>${fJa}`,
       `<p style="margin:18px 0 6px; font-weight:700; color:${AEX_MAIL.navy};">今後の流れ</p>
        <ol style="padding-left:20px; margin:0 0 14px; ${p}">
          <li style="${li}">管理画面にログインし、体験を登録してください。</li>
-         <li style="${li}">料金は旅行会社向けの価格（一般販売価格より約12%低い価格）をご入力ください。</li>
+         <li style="${li}">料金は、市場価格を上回らない水準での設定をおすすめしております。</li>
          <li style="${li}">当社で内容を確認後、カタログに掲載されます。</li>
        </ol>
        <p style="${p}">ご不明な点やご要望がございましたら、このメールにご返信ください。英語でのご連絡も可能です。</p>
        <p style="margin:18px 0 4px;">${mailButton(dash, '管理画面へ / OPEN DASHBOARD', true)}</p>
        <hr style="border:0; border-top:1px solid ${AEX_MAIL.line}; margin:24px 0;">
        <p style="${p}">Dear ${name},</p>
-       <p style="${p}">Thank you for joining Aphelion Expeditions. Your partner account is now approved.</p>
+       <p style="${p}">Thank you for joining Aphelion Expeditions. Your partner account is now approved.</p>${fEn}
        <ol style="padding-left:20px; margin:0 0 14px; ${p}">
-         <li style="${li}">Log in to your dashboard and add your experiences.</li>
-         <li style="${li}">Enter your price for agencies (about 12% below your public price).</li>
+         <li style="${li}">Log in to your dashboard and list your experiences.</li>
+         <li style="${li}">We recommend keeping your prices no higher than the market price.</li>
          <li style="${li}">After a quick review by our team, your listings go live in the catalogue.</li>
        </ol>
        <p style="${p}">If you have any questions, simply reply to this email.</p>
