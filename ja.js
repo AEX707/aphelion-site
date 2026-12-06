@@ -522,7 +522,6 @@ window.AEX_I18N["ja"] = {
  "15% commission inside your price — you receive 85%": "手数料15%は料金に含まれ、御社のお受取りは85%",
  "You confirm or decline each booking within 48 hours": "1件ごとの予約を48時間以内に承認またはお断り",
  "Monthly payouts by bank transfer, at our cost": "毎月の銀行振込でお支払い（振込手数料は当社負担）",
- "Founding Partners: 15% fixed for 24 months and a badge on your profile": "ファウンディングパートナー：手数料15%を24か月固定、プロフィールに専用バッジ",
  "Apply": "お申し込み",
  "Review": "審査",
  "Bookings": "予約",
@@ -563,9 +562,10 @@ window.AEX_I18N["ja"] = {
  "More questions? Write to": "その他のご質問は",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "ありがとうございます。アカウントが作成されました。当社にて内容を確認のうえ（通常1営業日以内）、承認後にご案内のメールをお送りします。メールアドレスとパスワードで、すでにログインいただけます。",
  "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "ありがとうございます。アカウントが作成されました。メールアドレスとパスワードでログインいただけます。管理画面に掲載ページをご用意しておりますので、内容をご確認のうえ「公開」を押してください。",
- "Help with your listings if you need it": "必要に応じて掲載ページ作成をサポート",
- "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "世界中の旅行会社に向けて、御社の体験を掲載し、専用の管理画面で管理できます。お困りの際は当社がサポートいたします。",
- "Add and update your experiences in your own dashboard — we help if you need it": "体験の追加・更新は御社専用の管理画面で — 必要に応じて当社がサポート",
- "Add your tours in your dashboard. If you need help, we are glad to assist.": "管理画面からツアーを追加します。お困りの際は当社がお手伝いします。",
- "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：必要に応じた掲載ページ作成のサポート、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。"
+ "Listings set up for you on request": "ご希望に応じて掲載ページを作成代行",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard.": "世界中の旅行会社に向けて御社の体験を掲載し、専用の管理画面で管理できます。",
+ "Add and update your experiences in your own dashboard": "体験の追加・更新は御社専用の管理画面で",
+ "Add your tours and photos in your dashboard.": "管理画面からツアーと写真を登録します。",
+ "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "ファウンディングパートナー：手数料15%を24か月固定、プロフィールに専用バッジ、ご希望に応じて掲載ページの作成代行",
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：ご希望に応じた掲載ページの作成代行、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。"
 };

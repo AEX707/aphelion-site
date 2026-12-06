@@ -368,7 +368,6 @@ window.AEX_I18N["zh-TW"] = {
  "15% commission inside your price — you receive 85%": "15% 佣金已含在您的價格中——您實收 85%",
  "You confirm or decline each booking within 48 hours": "每筆預訂您可在 48 小時內確認或婉拒",
  "Monthly payouts by bank transfer, at our cost": "每月銀行轉帳結算，手續費由我們負擔",
- "Founding Partners: 15% fixed for 24 months and a badge on your profile": "創始合作夥伴：15% 佣金鎖定 24 個月，並在個人頁面顯示專屬徽章",
  "You receive": "您實收",
  "Apply": "申請",
  "Review": "審核",
@@ -411,9 +410,10 @@ window.AEX_I18N["zh-TW"] = {
  "More questions? Write to": "還有其他問題？請來信至",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "謝謝！您的帳戶已建立。我們的團隊將審核您的申請（通常在1個工作天內），核准後會寄送歡迎信給您。您現在即可使用電子郵件和密碼登入。",
  "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "謝謝！您的帳戶已建立。您現在可以使用電子郵件和密碼登入。已為您準備好的頁面在後台等待確認，請檢查後點擊「發布」。",
- "Help with your listings if you need it": "如有需要，協助您製作頁面",
- "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "向全球旅行社展示您的體驗項目，並在您專屬的後台進行管理。如需協助，我們隨時為您提供支援。",
- "Add and update your experiences in your own dashboard — we help if you need it": "在專屬後台新增與更新體驗——如有需要，我們提供協助",
- "Add your tours in your dashboard. If you need help, we are glad to assist.": "在後台新增您的行程。如需協助，我們樂意幫忙。",
- "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "創始合作夥伴新權益：需要時協助製作頁面、創始合作夥伴徽章，以及24個月鎖定15%佣金。"
+ "Listings set up for you on request": "應要求代為製作頁面",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard.": "向全球旅行社展示您的體驗項目，並在您專屬的後台進行管理。",
+ "Add and update your experiences in your own dashboard": "在專屬後台新增與更新體驗",
+ "Add your tours and photos in your dashboard.": "在後台新增您的行程與照片。",
+ "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "創始合作夥伴：15%佣金鎖定24個月、個人頁面專屬徽章，並可應要求代為製作頁面",
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "創始合作夥伴新權益：應要求代為製作頁面、創始合作夥伴徽章，以及24個月鎖定15%佣金。"
 };

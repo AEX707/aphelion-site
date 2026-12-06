@@ -368,7 +368,6 @@ window.AEX_I18N["de"] = {
  "15% commission inside your price — you receive 85%": "15 % Provision im Preis enthalten — Sie erhalten 85 %",
  "You confirm or decline each booking within 48 hours": "Sie bestätigen oder lehnen jede Buchung innerhalb von 48 Stunden ab",
  "Monthly payouts by bank transfer, at our cost": "Monatliche Auszahlung per Überweisung, Gebühren übernehmen wir",
- "Founding Partners: 15% fixed for 24 months and a badge on your profile": "Founding Partners: 15 % fest für 24 Monate und ein Abzeichen im Profil",
  "You receive": "Sie erhalten",
  "Apply": "Bewerbung",
  "Review": "Prüfung",
@@ -411,9 +410,10 @@ window.AEX_I18N["de"] = {
  "More questions? Write to": "Weitere Fragen? Schreiben Sie an",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "Vielen Dank! Ihr Konto wurde erstellt. Unser Team prüft Ihre Anmeldung, in der Regel innerhalb eines Werktags, und Sie erhalten nach der Freigabe eine Willkommens-E-Mail. Sie können sich bereits mit E-Mail und Passwort anmelden.",
  "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "Vielen Dank! Ihr Konto wurde erstellt. Sie können sich jetzt mit E-Mail und Passwort anmelden. Ihre vorbereiteten Angebote warten im Dashboard — prüfen Sie sie und klicken Sie auf „Veröffentlichen“.",
- "Help with your listings if you need it": "Hilfe bei Ihren Angeboten, wenn Sie sie brauchen",
- "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an und verwalten Sie sie in Ihrem eigenen Dashboard. Wenn Sie Hilfe brauchen, sind wir für Sie da.",
- "Add and update your experiences in your own dashboard — we help if you need it": "Erlebnisse im eigenen Dashboard hinzufügen und aktualisieren — wir helfen, wenn nötig",
- "Add your tours in your dashboard. If you need help, we are glad to assist.": "Fügen Sie Ihre Touren im Dashboard hinzu. Wenn Sie Hilfe brauchen, unterstützen wir Sie gerne.",
- "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Neue Founding-Partner-Vorteile: Hilfe bei Ihren Angeboten bei Bedarf, ein Founding-Partner-Abzeichen und 15 % fest für 24 Monate."
+ "Listings set up for you on request": "Angebote auf Wunsch für Sie erstellt",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an und verwalten Sie sie in Ihrem eigenen Dashboard.",
+ "Add and update your experiences in your own dashboard": "Erlebnisse im eigenen Dashboard hinzufügen und aktualisieren",
+ "Add your tours and photos in your dashboard.": "Fügen Sie Ihre Touren und Fotos im Dashboard hinzu.",
+ "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "Founding Partners: 15 % fest für 24 Monate, ein Abzeichen im Profil und auf Wunsch von uns erstellte Angebote",
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Neue Founding-Partner-Vorteile: auf Wunsch von uns erstellte Angebote, ein Founding-Partner-Abzeichen und 15 % fest für 24 Monate."
 };

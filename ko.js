@@ -368,7 +368,6 @@ window.AEX_I18N["ko"] = {
  "15% commission inside your price — you receive 85%": "수수료 15%는 가격에 포함 — 귀사는 85%를 받습니다",
  "You confirm or decline each booking within 48 hours": "모든 예약은 48시간 이내에 확정 또는 거절",
  "Monthly payouts by bank transfer, at our cost": "매월 계좌이체로 정산, 송금 수수료는 저희 부담",
- "Founding Partners: 15% fixed for 24 months and a badge on your profile": "파운딩 파트너: 수수료 15% 24개월 고정, 프로필 배지 제공",
  "You receive": "수령액",
  "Apply": "신청",
  "Review": "심사",
@@ -411,9 +410,10 @@ window.AEX_I18N["ko"] = {
  "More questions? Write to": "다른 질문이 있으신가요? 문의:",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "감사합니다! 계정이 생성되었습니다. 저희 팀이 신청 내용을 확인한 후(보통 1영업일 이내) 승인되면 환영 이메일을 보내드립니다. 이메일과 비밀번호로 바로 로그인하실 수 있습니다.",
  "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "감사합니다! 계정이 생성되었습니다. 이메일과 비밀번호로 로그인하실 수 있습니다. 관리 화면에 준비된 상품 페이지를 확인하신 후 「게시」를 눌러 주세요.",
- "Help with your listings if you need it": "필요하시면 상품 페이지 작성을 도와드립니다",
- "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "전 세계 여행사에 귀사의 체험을 소개하고, 전용 관리 화면에서 직접 관리하세요. 도움이 필요하시면 저희가 지원합니다.",
- "Add and update your experiences in your own dashboard — we help if you need it": "전용 관리 화면에서 체험을 추가·수정 — 필요하시면 저희가 도와드립니다",
- "Add your tours in your dashboard. If you need help, we are glad to assist.": "관리 화면에서 투어를 등록하세요. 도움이 필요하시면 기꺼이 도와드립니다.",
- "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 필요 시 상품 페이지 작성 지원, 파운딩 파트너 배지, 수수료 15% 24개월 고정."
+ "Listings set up for you on request": "요청 시 상품 페이지 작성 대행",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard.": "전 세계 여행사에 귀사의 체험을 소개하고, 전용 관리 화면에서 직접 관리하세요.",
+ "Add and update your experiences in your own dashboard": "전용 관리 화면에서 체험을 추가·수정",
+ "Add your tours and photos in your dashboard.": "관리 화면에서 투어와 사진을 등록하세요.",
+ "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "파운딩 파트너: 수수료 15% 24개월 고정, 프로필 배지, 요청 시 상품 페이지 작성 대행",
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 요청 시 상품 페이지 작성 대행, 파운딩 파트너 배지, 수수료 15% 24개월 고정."
 };
