@@ -112,6 +112,28 @@
   .td-stage:hover .td-arrow { opacity: 1; }
   .td-count { position: absolute; right: 14px; bottom: 14px; background: rgba(12,18,36,.65); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
   @media (hover: none) { .td-arrow { opacity: 1; width: 38px; height: 38px; font-size: 24px; } }
+
+  /* --- New first screen: photo + thumbnails strip on the left, booking card on the right --- */
+  .td-top { padding: 18px 0 0; }
+  .td-back { margin-bottom: 8px; }
+  .td-tag { margin-bottom: 6px; }
+  .td-head h1 { font-size: clamp(28px, 3vw, 40px); margin: 2px 0 8px; }
+  .td-meta { margin-bottom: 14px; }
+  .td-body { padding-top: 0; }
+  .td-side { top: 90px; }
+  .td-gal { margin-bottom: 28px; }
+  .td-gal .td-stage { border-radius: 18px; }
+  .td-gal .td-main { height: clamp(300px, calc(100vh - 430px), 470px); border-radius: 18px; }
+  .td-main-col { min-width: 0; }
+  .td-gal { max-width: 100%; overflow: hidden; }
+  .td-strip { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding: 3px 3px 6px; scrollbar-width: thin; }
+  .td-strip .td-thumb { flex: 0 0 auto; width: 104px; height: 70px; border-radius: 10px; }
+  .td-nophoto { height: 200px; border-radius: 18px; background: #EFEBE2; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; border: 1px dashed rgba(21,33,61,.18); margin-bottom: 28px; }
+  .td-quick { list-style: none; margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--white); }
+  @media (max-width: 900px) {
+    .td-gal .td-main { height: 62vw; max-height: 360px; }
+    .td-strip .td-thumb { width: 76px; height: 54px; }
+  }
 </style>
 </head>
 <body>
@@ -284,22 +306,22 @@
               <h1>${esc(tour.title)}</h1>
               ${`<div class="td-meta"><span class="tour-code">${tourCode(tour)}</span>${tour.tour_format ? `<span>☀ ${esc(FORMAT_LABELS[tour.tour_format] || tour.tour_format)}</span>` : ''}${tour.start_time ? `<span>🕒 ${esc(tour.start_time)}</span>` : ''}${tour.duration ? `<span>⏱ ${esc(tour.duration)}</span>` : ''}${tour.location ? `<span>📍 ${esc(tour.location)}</span>` : ''}</div>`}
             </div>
-            <div class="td-gallery${photos.length > 1 ? '' : ' single'}">
-              <div class="td-stage" id="tdStage">
-                <img id="detailHero" class="td-main" src="${esc(photos[0] || '')}" alt="${esc(tour.title)}">
-                ${photos.length > 1 ? `
-                  <button type="button" class="td-arrow td-prev" aria-label="Previous photo" onclick="event.stopPropagation(); stepPhoto(-1)">‹</button>
-                  <button type="button" class="td-arrow td-next" aria-label="Next photo" onclick="event.stopPropagation(); stepPhoto(1)">›</button>
-                  <span class="td-count" id="tdCount">1 / ${photos.length}</span>` : ''}
-              </div>
-              ${photos.length > 1 ? `<div class="td-thumbs">${photos.slice(0, 6).map((img, i) => `<img src="${esc(img)}" alt="${esc(tour.title)}" class="td-thumb${i === 0 ? ' active' : ''}" onclick="showPhoto(${i})">`).join('')}</div>` : ''}
-            </div>
           </div>
         </section>
 
         <section class="td-body">
           <div class="container td-layout">
             <div class="td-main-col">
+              ${photos.length ? `<div class="td-gal">
+                <div class="td-stage" id="tdStage">
+                  <img id="detailHero" class="td-main" src="${esc(photos[0])}" alt="${esc(tour.title)}">
+                  ${photos.length > 1 ? `
+                    <button type="button" class="td-arrow td-prev" aria-label="Previous photo" onclick="event.stopPropagation(); stepPhoto(-1)">‹</button>
+                    <button type="button" class="td-arrow td-next" aria-label="Next photo" onclick="event.stopPropagation(); stepPhoto(1)">›</button>
+                    <span class="td-count" id="tdCount">1 / ${photos.length}</span>` : ''}
+                </div>
+                ${photos.length > 1 ? `<div class="td-strip">${photos.map((img, i) => `<img src="${esc(img)}" alt="${esc(tour.title)}" class="td-thumb${i === 0 ? ' active' : ''}" onclick="showPhoto(${i})">`).join('')}</div>` : ''}
+              </div>` : `<div class="td-nophoto">📷 Photos coming soon</div>`}
               ${tour.description ? `<div class="td-block"><h2>About this experience</h2><p class="detail-body td-story">${esc(tour.description).replace(/\n/g, '<br>')}</p>
                 <p class="mt-note" id="mtNote" style="display:none; font-size:12px; color:var(--muted); margin-top:10px;"><span>Translated automatically</span> · <a href="#" id="mtToggle" style="color:var(--gold);">Show original</a></p></div>` : ''}
 
@@ -347,6 +369,12 @@
 
             <aside class="td-side">
               <div class="td-book">
+                <ul class="td-quick">
+                  ${tour.duration ? `<li>⏱ ${esc(tour.duration)}</li>` : ''}
+                  ${tour.start_time ? `<li>🕒 Starts at ${esc(tour.start_time)}</li>` : ''}
+                  ${tour.location ? `<li>📍 ${esc(tour.location)}</li>` : ''}
+                  <li>✓ Confirmation within 48 hours</li>
+                </ul>
                 ${priceHtml(tour)}
                 ${tour.price != null ? '<div class="td-per">per person</div>' : '<div class="td-per">Net prices are shown to registered travel agencies.</div>'}
                 ${priceOptions.length ? `<ul class="td-prices">${priceOptions.map(o => `<li><span>${esc(o.label)}</span><strong>${esc(o.value)}</strong></li>`).join('')}</ul>` : ''}
