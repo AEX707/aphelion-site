@@ -556,7 +556,7 @@ window.AEX_I18N["ja"] = {
  "How much does it cost?": "費用はかかりますか？",
  "Nothing upfront. There are no listing, sign-up or monthly fees. Our 15% commission is already inside your price and is charged only on completed bookings.": "初期費用はかかりません。掲載料・登録料・月額料金もありません。手数料15%は料金に含まれており、実施済みの予約に対してのみ発生します。",
  "Who sets the price?": "料金は誰が決めますか？",
- "You do, in Japanese yen including tax. Set a price for agencies about 12% below your public price, for example ¥10,600 for a ¥12,000 tour. Our 15% is inside it, so you receive about 75% of your public price, as on large booking sites, and agencies can resell at your public price.": "御社が税込の日本円で設定します。旅行会社向けの料金は、一般販売価格より約12%低く設定してください（例：12,000円のツアーなら10,600円）。当社手数料15%はこの中に含まれるため、御社のお受取りは一般販売価格の約75%と大手予約サイトと同程度になり、旅行会社は一般販売価格で再販できます。",
+ "You do, in Japanese yen including tax. We recommend a price for agencies no higher than your public price, ideally a little below it. Our commission is only 15% and is already included, while large booking sites usually take 20–30%, so you still keep more per booking. A good agency price also helps agencies sell your experience more often.": "料金は貴社で、税込の日本円にてご設定いただけます。旅行会社向けの料金は、一般向けの料金を上回らない水準、できれば少し下回る水準をおすすめしております。当社の手数料は15%のみで料金に含まれており、大手予約サイトの一般的な20〜30%と比べて、1件あたりの手取りは多くなります。適正な料金は、旅行会社が貴社の体験をより多く販売することにもつながります。",
  "How do bookings work? Can there be double bookings?": "予約の流れは？ダブルブッキングは起きませんか？",
  "Every booking is a request. You accept or decline it in your dashboard within 48 hours, so you only confirm dates you can deliver. No booking system connection is needed.": "すべての予約はリクエスト制です。管理画面で48時間以内に承認またはお断りいただくため、対応できる日程だけを確定できます。予約システムとの連携は不要です。",
  "When and how do I get paid?": "支払いはいつ、どのように行われますか？",

@@ -404,7 +404,7 @@ window.AEX_I18N["zh-TW"] = {
  "How much does it cost?": "需要付費嗎？",
  "Nothing upfront. There are no listing, sign-up or monthly fees. Our 15% commission is already inside your price and is charged only on completed bookings.": "無需任何前期費用。沒有上架費、註冊費或月費。15%佣金已含在您的價格中，僅對已完成的預訂收取。",
  "Who sets the price?": "價格由誰決定？",
- "You do, in Japanese yen including tax. Set a price for agencies about 12% below your public price, for example ¥10,600 for a ¥12,000 tour. Our 15% is inside it, so you receive about 75% of your public price, as on large booking sites, and agencies can resell at your public price.": "由您以含稅日圓設定。請將旅行社價格設定為比公開售價低約12%，例如12,000日圓的行程設為10,600日圓。我們的15%佣金已包含在內，您實收約為公開售價的75%，與大型訂票網站相當，旅行社也能按公開售價轉售。",
+ "You do, in Japanese yen including tax. We recommend a price for agencies no higher than your public price, ideally a little below it. Our commission is only 15% and is already included, while large booking sites usually take 20–30%, so you still keep more per booking. A good agency price also helps agencies sell your experience more often.": "價格由您自行設定，以含稅日圓計價。我們建議提供給旅行社的價格不高於您的公開價格，最好略低一些。我們的佣金僅為15%，且已包含在價格中，而大型預訂網站通常收取20–30%，因此每筆預訂您能獲得更多收入。合理的旅行社價格也能幫助旅行社更頻繁地銷售您的體驗。",
  "How do bookings work? Can there be double bookings?": "預訂流程是怎樣的？會發生重複預訂嗎？",
  "Every booking is a request. You accept or decline it in your dashboard within 48 hours, so you only confirm dates you can deliver. No booking system connection is needed.": "每筆預訂都是請求。您在後台48小時內接受或婉拒，因此只會確認您能接待的日期。無需串接任何訂位系統。",
  "When and how do I get paid?": "何時、如何結算？",
