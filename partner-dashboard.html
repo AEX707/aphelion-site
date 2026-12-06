@@ -398,7 +398,7 @@
 
           <h4 class="form-step"><span class="n">6</span> Photos &amp; story</h4>
           <div class="form-group">
-            <label>Photos — upload one or more. Choose the cover photo with ☆ Make cover</label>
+            <label>Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover</label>
             <input type="file" id="t_photos" accept="image/*" multiple>
             <div id="t_photos_preview" class="photo-preview-grid"></div>
           </div>
@@ -779,7 +779,7 @@
       <table class="perf-table">
         <thead><tr><th>Tour</th><th>Status</th><th class="num">Views</th><th class="num">Requests</th><th class="num">Confirmed</th><th class="num">Conversion</th><th class="num">Rating</th></tr></thead>
         <tbody>${per.map(t => { const tid = t.id || t.tour_id || ((myTours || []).find(m => m.title === t.title) || {}).id; return `<tr>
-          <td>${tid ? `<a href="tour.html?id=${tid}" target="_blank" rel="noopener" class="tour-link">${esc(t.title)} ↗</a>` : esc(t.title)}</td>
+          <td>${tid ? `<a href="tour.html?id=${tid}" class="tour-link">${esc(t.title)} ↗</a>` : esc(t.title)}</td>
           <td><span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span></td>
           <td class="num">${t.views}</td>
           <td class="num">${t.bookings}</td>
@@ -841,7 +841,7 @@
     const program = Array.isArray(t.day_program) ? t.day_program.filter(p => p && p.activity).length : 0;
     const checks = [
       [!!t.tour_format, 'a format'],
-      [photos >= 3, 'at least 3 photos'],
+      [photos >= 4, 'at least 4 photos'],
       [(t.description || '').length >= 200, 'a longer description'],
       [program >= 2, 'a day program'],
       [!!(t.highlights || '').trim(), 'highlights'],
@@ -875,7 +875,7 @@
       <div class="tour-admin-row${t.awaiting_partner ? ' awaiting' : ''}">
         <img src="${esc(t.image || '')}" alt="" onerror="this.style.opacity=0.2">
         <div class="info">
-          <h4><a href="tour.html?id=${t.id}" target="_blank" rel="noopener" class="tour-link">${esc(t.title)} ↗</a> ${t.awaiting_partner ? `<span class="status-pill review">${esc(tr('Ready for your review'))}</span>` : `<span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span>`}</h4>
+          <h4><a href="tour.html?id=${t.id}" class="tour-link">${esc(t.title)} ↗</a> ${t.awaiting_partner ? `<span class="status-pill review">${esc(tr('Ready for your review'))}</span>` : `<span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span>`}</h4>
           <span>${esc(t.location)} · ${yen(t.price)} · ${esc(t.category)}${t.tour_format ? ' · ' + esc(tr(FORMAT_LABELS[t.tour_format] || t.tour_format)) : ''}</span>
           <div class="quality" title="${esc(q.missing.length ? tr('Missing') + ': ' + q.missing.map(m => tr(m)).join(', ') : '')}">
             <div class="quality-track"><div class="quality-fill" style="width:${q.pct}%"></div></div>
@@ -883,7 +883,7 @@
           </div>
         </div>
         <div class="actions">
-          <a href="tour.html?id=${t.id}" target="_blank" rel="noopener" class="view-btn">${esc(tr(t.status === 'approved' ? 'View' : 'Preview'))}</a>
+          <a href="tour.html?id=${t.id}" class="view-btn">${esc(tr(t.status === 'approved' ? 'View' : 'Preview'))}</a>
           ${t.awaiting_partner ? `<button class="publish" onclick="publishPrepared([${t.id}])">${esc(tr('Publish'))}</button>` : ''}
           <button onclick="editMyTour(${i})">${esc(tr(t.awaiting_partner ? 'Check & edit' : 'Edit'))}</button>
           <button class="danger" onclick="deleteMyTour(${i})">Delete</button>
@@ -1255,6 +1255,8 @@
     saveBtn.textContent = 'Saving…';
     try {
       addPhotoLinks();
+      const photoCount = editingTourImages.length || (document.getElementById('t_image').value ? 1 : 0);
+      if (photoCount < 4) { showTourStatus(tr('Please add at least 4 photos to this experience.') + ' (' + photoCount + '/4)', false); return; }
       const id = document.getElementById('t_id').value;
       const minT = numOrNull('t_min'), maxT = numOrNull('t_max');
       const payload = {

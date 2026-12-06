@@ -568,7 +568,7 @@
       <div class="admin-row">
         <img src="${t.image || ''}" onerror="this.style.opacity=0.2">
         <div class="info">
-          <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${t.title} ↗</a> ${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${t.status || 'approved'}">${t.status || 'approved'}</span>`}</h4>
+          <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${t.title} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${t.status || 'approved'}">${t.status || 'approved'}</span>`}</h4>
           <span>${t.location} · ¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>
         </div>
         <div class="actions">
@@ -594,7 +594,7 @@
         },
         body: JSON.stringify(status === 'approved' ? { status, edited_at: null } : { status })
       });
-      if (!res.ok) throw new Error('Status ' + res.status);
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.message || ('Status ' + res.status)); }
       _toursCache = null; // clear public cache so approved changes show up immediately
       showStatus('Tour status updated to "' + status + '".', true);
       // Approved tours are translated automatically by the database
@@ -1051,7 +1051,7 @@
       const tours = tRes.ok ? await tRes.json() : [];
       html += `<h5 style="margin:18px 0 6px; color:var(--gold-soft); font-size:13px; letter-spacing:.5px;">TOURS (${tours.length})</h5>`;
       html += tours.length
-        ? tours.map(t => `<div>• <a href="tour.html?id=${t.id}" target="_blank" rel="noopener" style="color:var(--gold-soft);">${esc(t.title)} ↗</a> — ¥${Number(t.price || 0).toLocaleString('ja-JP')} · ${esc(t.status || 'approved')} · added ${fmtDate(t.created_at)}</div>`).join('')
+        ? tours.map(t => `<div>• <a href="tour.html?id=${t.id}" style="color:var(--gold-soft);">${esc(t.title)} ↗</a> — ¥${Number(t.price || 0).toLocaleString('ja-JP')} · ${esc(t.status || 'approved')} · added ${fmtDate(t.created_at)}</div>`).join('')
         : '<div style="color:var(--muted);">No tours yet.</div>';
       let bookings = [];
       if (tours.length) {
@@ -1163,7 +1163,7 @@
             <span>${e(r.company || 'Agency')} · ${new Date(r.created_at).toLocaleDateString('en-GB')}${r.comment ? ' · “' + e(r.comment.length > 160 ? r.comment.slice(0, 160) + '…' : r.comment) + '”' : ''}</span>
           </div>
           <div class="actions">
-            <a class="btn-go" href="tour.html?id=${r.tour_id}#reviews" target="_blank" rel="noopener" style="text-decoration:none; padding:8px 14px; border-radius:8px;">View</a>
+            <a class="btn-go" href="tour.html?id=${r.tour_id}#reviews" style="text-decoration:none; padding:8px 14px; border-radius:8px;">View</a>
             <button class="btn-delete" onclick="deleteReview(${r.id})">Delete</button>
           </div>
         </div>`).join('');

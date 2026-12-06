@@ -278,7 +278,7 @@
       document.getElementById('tourContent').innerHTML = `
         <section class="td-top">
           <div class="container">
-            <a href="tours.html#results" class="td-back">← All experiences</a>
+            <a href="tours.html#results" class="td-back" onclick="try{if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){history.back();return false;}}catch(e){}">← All experiences</a>
             <div class="td-head">
               ${tour.tag ? `<span class="td-tag">${esc(tour.tag)}</span>` : ''}
               <h1>${esc(tour.title)}</h1>

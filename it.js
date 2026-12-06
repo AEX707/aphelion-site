@@ -415,5 +415,7 @@ window.AEX_I18N["it"] = {
  "Add and update your experiences in your own dashboard": "Aggiungi e aggiorna le tue esperienze nella tua dashboard",
  "Add your tours and photos in your dashboard.": "Aggiungi i tuoi tour e le foto nella dashboard.",
  "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "Founding Partner: 15% bloccato per 24 mesi, un badge sul profilo e schede create per te su richiesta",
- "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Nuovi vantaggi Founding Partner: schede create per te su richiesta, un badge Founding Partner e il 15% bloccato per 24 mesi."
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Nuovi vantaggi Founding Partner: schede create per te su richiesta, un badge Founding Partner e il 15% bloccato per 24 mesi.",
+ "Please add at least 4 photos to this experience.": "Aggiungi almeno 4 foto a questa esperienza.",
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "Foto (minimo 4) — carica una o più foto. Scegli la copertina con ☆ Make cover"
 };

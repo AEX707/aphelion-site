@@ -415,5 +415,7 @@ window.AEX_I18N["ko"] = {
  "Add and update your experiences in your own dashboard": "전용 관리 화면에서 체험을 추가·수정",
  "Add your tours and photos in your dashboard.": "관리 화면에서 투어와 사진을 등록하세요.",
  "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "파운딩 파트너: 수수료 15% 24개월 고정, 프로필 배지, 요청 시 상품 페이지 작성 대행",
- "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 요청 시 상품 페이지 작성 대행, 파운딩 파트너 배지, 수수료 15% 24개월 고정."
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 요청 시 상품 페이지 작성 대행, 파운딩 파트너 배지, 수수료 15% 24개월 고정.",
+ "Please add at least 4 photos to this experience.": "이 체험에 사진을 4장 이상 추가해 주세요.",
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "사진(최소 4장) — 한 장 이상 업로드하세요. ☆ Make cover로 대표 사진을 선택하세요"
 };

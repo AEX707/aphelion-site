@@ -567,5 +567,7 @@ window.AEX_I18N["ja"] = {
  "Add and update your experiences in your own dashboard": "体験の追加・更新は御社専用の管理画面で",
  "Add your tours and photos in your dashboard.": "管理画面からツアーと写真を登録します。",
  "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "ファウンディングパートナー：手数料15%を24か月固定、プロフィールに専用バッジ、ご希望に応じて掲載ページの作成代行",
- "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：ご希望に応じた掲載ページの作成代行、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。"
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：ご希望に応じた掲載ページの作成代行、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。",
+ "Please add at least 4 photos to this experience.": "この体験には写真を4枚以上追加してください。",
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "写真（4枚以上）— 1枚または複数をアップロードしてください。☆ Make cover でカバー写真を選べます"
 };

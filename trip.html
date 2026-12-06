@@ -246,7 +246,7 @@
             <img src="${esc(t.image || '')}" alt="" onerror="this.style.visibility='hidden'">
             <div class="trip-info">
               <div class="trip-meta"><span class="tour-code">${tourCode(t)}</span>${esc(t.location || '')}</div>
-              <a href="tour.html?id=${t.id}" target="_blank" rel="noopener" class="trip-title">${esc(t.title)}</a>
+              <a href="tour.html?id=${t.id}" class="trip-title">${esc(t.title)}</a>
               <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (t.price != null ? ' · ' : '') : ''}${t.price != null ? `${yen(t.price)} × ${guests} = <b>${yen(t.price * guests)}</b>` : ''}</div>
             </div>
             <div class="trip-ctrl">

@@ -415,5 +415,7 @@ window.AEX_I18N["zh-TW"] = {
  "Add and update your experiences in your own dashboard": "在專屬後台新增與更新體驗",
  "Add your tours and photos in your dashboard.": "在後台新增您的行程與照片。",
  "Founding Partners: 15% fixed for 24 months, a badge on your profile, and listings set up for you on request": "創始合作夥伴：15%佣金鎖定24個月、個人頁面專屬徽章，並可應要求代為製作頁面",
- "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "創始合作夥伴新權益：應要求代為製作頁面、創始合作夥伴徽章，以及24個月鎖定15%佣金。"
+ "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "創始合作夥伴新權益：應要求代為製作頁面、創始合作夥伴徽章，以及24個月鎖定15%佣金。",
+ "Please add at least 4 photos to this experience.": "請為此體驗新增至少4張照片。",
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "照片（至少4張）——上傳一張或多張。用 ☆ Make cover 選擇封面照片"
 };

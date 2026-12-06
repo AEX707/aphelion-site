@@ -152,7 +152,7 @@
         inv.publish_reminder_at ? 'publish reminder sent ' + shortDate(inv.publish_reminder_at) : ''
       ].filter(Boolean).join(' · ');
       const tourLines = tours.length
-        ? tours.map(t => `<div>• <a href="tour.html?id=${t.id}" target="_blank" rel="noopener" style="color:var(--wood);">${esc(t.title)} ↗</a> — ${Number(t.price) > 0 ? '¥' + Number(t.price).toLocaleString('ja-JP') : '<span style="color:#b45309;">no price yet (partner must set it before publishing)</span>'} · ${t.awaiting_partner ? 'waiting for partner' : 'published'}</div>`).join('')
+        ? tours.map(t => `<div>• <a href="tour.html?id=${t.id}" style="color:var(--wood);">${esc(t.title)} ↗</a> — ${Number(t.price) > 0 ? '¥' + Number(t.price).toLocaleString('ja-JP') : '<span style="color:#b45309;">no price yet (partner must set it before publishing)</span>'} · ${t.awaiting_partner ? 'waiting for partner' : 'published'}</div>`).join('')
         : '<div style="color:var(--muted);">No tours prepared yet.</div>';
       const open = inv.status === 'invited';
       return `
