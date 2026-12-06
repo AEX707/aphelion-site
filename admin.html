@@ -95,6 +95,13 @@
     .admin-row .actions button { flex: 1 1 auto; }
     .admin-header { align-items: stretch; }
   }
+  .tour-filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin:0 0 14px; position:sticky; top:0; z-index:5; background:var(--bg, #FAF8F3); padding:8px 0; }
+  .tf-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .tf-chip { border:1px solid rgba(21,33,61,.2); background:#fff; color:#15213D; border-radius:20px; padding:7px 14px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .tf-chip.on { background:#15213D; color:#fff; border-color:#15213D; }
+  .tf-chip .n { display:inline-block; min-width:18px; margin-left:6px; padding:0 6px; border-radius:10px; background:rgba(201,169,97,.25); font-size:12px; }
+  .tf-chip.hot .n { background:#E0482D; color:#fff; }
+  #tourSearch { flex:0 1 260px; padding:8px 12px; border:1px solid rgba(21,33,61,.2); border-radius:20px; font-size:13px; }
 </style>
 </head>
 <body>
@@ -160,6 +167,10 @@
 
   <div id="statusMsg" class="status-msg"></div>
 
+  <div id="tourFilters" class="tour-filters">
+    <div id="tourFilterChips" class="tf-chips"></div>
+    <input id="tourSearch" type="search" placeholder="Search: title, partner, code…" oninput="renderTourList()">
+  </div>
   <div id="adminList" class="admin-list">
     <p style="color:var(--muted);">Loading tours…</p>
   </div>
@@ -573,12 +584,44 @@
       const state = m.resolved_at ? '<span style="color:#2E7D4F;">✓ done</span>' : (m.read_at ? '<span style="color:#2E7D4F;">seen by partner</span>' : '<span style="color:#8a6d2b;">not opened in dashboard yet</span>');
       return `<div style="margin-top:4px; font-size:12px;"><a href="javascript:void(0)" onclick="openChangesDialog(${t.id})" style="color:#8a6d2b; text-decoration:none; border-bottom:1px dashed #C9A961;">✉ Changes requested ${d}${msgCount[t.id] > 1 ? ' (' + msgCount[t.id] + ' messages)' : ''}</a> · ${state}</div>`;
     };
+    _tl = { tours: tours.slice().sort((a, b) => b.id - a.id), byWhom, msgLine, lastMsg, partnerNames };
+    renderTourList();
+  }
+
+  // ---------- Tour list filters (newest first, "Needs action" by default) ----------
+  let _tl = null;
+  // An open "Request changes" message, and whether the partner has edited the tour since.
+  const openReq = t => { const m = _tl.lastMsg[t.id]; return m && !m.resolved_at ? m : null; };
+  const answeredReq = t => { const m = openReq(t); return !!(m && t.edited_at && new Date(t.edited_at) > new Date(m.sent_at)); };
+  const TOUR_FILTERS = [
+    ['action', '⚡ Needs action', t => !t.awaiting_partner && (t.status === 'pending' || !!t.edited_at) && (!openReq(t) || answeredReq(t))],
+    ['waiting', '✉ Waiting for partner', t => t.awaiting_partner || (!!openReq(t) && !answeredReq(t) && t.status !== 'approved')],
+    ['live', '✓ Live', t => (t.status || 'approved') === 'approved' && !t.awaiting_partner],
+    ['rejected', 'Rejected', t => t.status === 'rejected'],
+    ['all', 'All', t => true],
+  ];
+  function setTourFilter(k) { try { sessionStorage.setItem('aexTourFilter', k); } catch (e) {} renderTourList(); }
+  function renderTourList() {
+    if (!_tl) return;
+    const { tours, byWhom, msgLine } = _tl;
+    let cur = null; try { cur = sessionStorage.getItem('aexTourFilter'); } catch (e) {}
+    const counts = Object.fromEntries(TOUR_FILTERS.map(([k, , f]) => [k, tours.filter(f).length]));
+    if (!cur || !TOUR_FILTERS.some(([k]) => k === cur)) cur = counts.action ? 'action' : 'all';
+    document.getElementById('tourFilterChips').innerHTML = TOUR_FILTERS.map(([k, label]) =>
+      `<button class="tf-chip${k === cur ? ' on' : ''}${k === 'action' && counts.action ? ' hot' : ''}" onclick="setTourFilter('${k}')">${label}<span class="n">${counts[k]}</span></button>`).join('');
+    const q = (document.getElementById('tourSearch').value || '').trim().toLowerCase();
+    const f = TOUR_FILTERS.find(([k]) => k === cur)[2];
+    const shown = tours.filter(f).filter(t => !q || [t.title, t.location, tourCode(t), _tl.partnerNames[t.partner_id]].join(' ').toLowerCase().includes(q));
     const list = document.getElementById('adminList');
     if (!tours.length) {
       list.innerHTML = '<p style="color:var(--muted);">No tours yet. Add your first one above.</p>';
       return;
     }
-    list.innerHTML = tours.map(t => `
+    if (!shown.length) {
+      list.innerHTML = `<p style="color:var(--muted);">${cur === 'action' ? 'Nothing needs your action right now. 👍' : 'No tours here.'}</p>`;
+      return;
+    }
+    list.innerHTML = shown.map(t => `
       <div class="admin-row">
         <img src="${t.image || ''}" onerror="this.style.opacity=0.2">
         <div class="info">
