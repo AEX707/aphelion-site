@@ -575,6 +575,7 @@
           ${t.awaiting_partner ? '' : `<button class="btn-go${(t.status || 'approved') === 'approved' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'approved', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Approve</button>
           <button class="btn-wait${t.status === 'pending' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'pending', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Pending</button>
           <button class="btn-stop${t.status === 'rejected' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'rejected', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Reject</button>`}
+          ${t.partner_id ? `<button class="btn-edit" style="border-color:#C9A961; color:#8a6d2b;" onclick="openChangesDialog(${t.id})">✉ Request changes</button>` : ''}
           <button class="btn-edit" onclick='editTour(${JSON.stringify(t).replace(/'/g, "&apos;")})'>Edit</button>
           <button class="btn-delete" onclick="deleteTour(${t.id}, '${(t.title || '').replace(/'/g, "\\'")}')">Delete</button>
         </div>
@@ -1406,6 +1407,82 @@
        <p style="${p} margin-top:20px;">Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
   }
 
+
+  // ---------- Request changes: a clear, official message to the partner ----------
+  const CHANGE_ITEMS = [
+    ['photos', n => `Please add at least 4 photos (now: ${n}).`, n => `写真を4枚以上追加してください（現在${n}枚）。`],
+    ['description', () => 'Please add a more detailed description of the experience.', () => '体験の説明をもう少し詳しくご記入ください。'],
+    ['program', () => 'Please add the day program with times.', () => '時間付きのスケジュールをご記入ください。'],
+    ['meeting', () => 'Please add the meeting point.', () => '集合場所をご記入ください。'],
+    ['included', () => 'Please add what is included and not included.', () => '含まれるもの・含まれないものをご記入ください。'],
+    ['price', () => 'Please check the price for agencies.', () => '旅行会社向けの料金をご確認ください。'],
+  ];
+  let _changesTour = null, _changesPartner = null;
+  async function openChangesDialog(id) {
+    const t = await fetchOne(`tours?id=eq.${id}&select=*`);
+    if (!t) { showStatus('Could not load the tour.', false); return; }
+    const p = t.partner_id ? await fetchOne(`partners?id=eq.${t.partner_id}&select=email,company_name,contact_person`) : null;
+    if (!p || !p.email) { showStatus('This tour has no partner email.', false); return; }
+    _changesTour = t; _changesPartner = p;
+    const n = Array.isArray(t.images) ? t.images.length : 0;
+    let dlg = document.getElementById('changesDlg');
+    if (!dlg) {
+      dlg = document.createElement('div');
+      dlg.id = 'changesDlg';
+      dlg.style.cssText = 'position:fixed; inset:0; background:rgba(21,33,61,.55); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;';
+      document.body.appendChild(dlg);
+    }
+    dlg.innerHTML = `<div style="background:#fff; border-radius:14px; max-width:520px; width:100%; max-height:90vh; overflow:auto; padding:22px; color:#1F2937;">
+      <h3 style="margin:0 0 4px; color:#15213D;">Request changes</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:#6B7280;">${esc(t.title)} · to ${esc(p.company_name || '')} (${esc(p.email)})</p>
+      ${CHANGE_ITEMS.map(([k, en]) => `<label style="display:flex; gap:8px; align-items:flex-start; margin:8px 0; font-size:14px; text-transform:none; letter-spacing:0;"><input type="checkbox" class="chg" value="${k}" ${k === 'photos' && n < 4 ? 'checked' : ''} style="width:auto; margin-top:3px;"> ${esc(en(n))}</label>`).join('')}
+      <label style="display:block; margin:14px 0 6px; font-size:12px; text-transform:none; letter-spacing:0;">Your note (optional, English or Japanese)</label>
+      <textarea id="chgNote" rows="3" style="width:100%;"></textarea>
+      <p style="font-size:12px; color:#6B7280; margin:10px 0 0;">The tour stays "pending". The partner gets an email (Japanese + English) from the Partner Support Team.</p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn btn-outline" onclick="document.getElementById('changesDlg').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="sendChangesRequest()">Send to partner</button>
+      </div></div>`;
+  }
+  async function sendChangesRequest() {
+    const t = _changesTour, p = _changesPartner;
+    const n = Array.isArray(t.images) ? t.images.length : 0;
+    const keys = Array.from(document.querySelectorAll('#changesDlg .chg:checked')).map(c => c.value);
+    const note = document.getElementById('chgNote').value.trim();
+    if (!keys.length && !note) { alert('Choose at least one item or write a note.'); return; }
+    const items = CHANGE_ITEMS.filter(([k]) => keys.includes(k));
+    const name = esc(p.company_name || p.contact_person || '');
+    const li = s => `<li style="margin:4px 0;">${esc(s)}</li>`;
+    const noteHtml = note ? `<p style="margin:10px 0; padding:10px 12px; background:#F5F3EC; border-radius:8px;">${esc(note).replace(/\n/g, '<br>')}</p>` : '';
+    const btn = mailButton('https://aphelionexpeditions.com/partner-dashboard.html#tours', '管理画面で修正する / EDIT MY TOUR', true);
+    const html = mailLayout('CHANGES NEEDED ・ 修正のお願い', '掲載内容の修正のお願い',
+      `<p>${name} 様</p>
+       <p>「${esc(t.title)}」をご登録いただき、ありがとうございます。公開に向けて、以下の点をご対応いただけますでしょうか。</p>
+       ${items.length ? `<ul style="padding-left:18px; margin:8px 0;">${items.map(([, , ja]) => li(ja(n))).join('')}</ul>` : ''}
+       ${noteHtml}
+       <p>修正後、管理画面から保存していただければ、当社で確認のうえ公開いたします。</p>`,
+      `<p style="margin:16px 0;">${btn}</p>
+       <hr style="border:0; border-top:1px solid ${AEX_MAIL.line}; margin:22px 0;">
+       <p>Dear ${name},</p>
+       <p>Thank you for adding "${esc(t.title)}". Before we can publish it, could you please take care of the following:</p>
+       ${items.length ? `<ul style="padding-left:18px; margin:8px 0;">${items.map(([, en]) => li(en(n))).join('')}</ul>` : ''}
+       ${noteHtml}
+       <p>Once you save the changes in your dashboard, we will review it and publish it. If you need any help, simply reply to this email.</p>
+       <p style="margin-top:20px;">Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/send-email`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to: p.email, subject: `【Aphelion Expeditions】掲載内容の修正のお願い / Changes needed: ${t.title}`, html })
+      });
+      if (!res.ok) throw new Error('email service ' + res.status);
+      document.getElementById('changesDlg').remove();
+      showStatus('Request sent to ' + p.email + '.', true);
+    } catch (e) {
+      showStatus('Could not send: ' + e.message, false);
+    }
+  }
+
   // ---------- Partner emails: tour approved / tour needs changes ----------
   const AEX_FORMATS = { half_day: 'Half-day', full_day: 'Full-day', evening: 'Evening', flexible: 'Flexible' };
   function mailButton(href, label, solid) {
@@ -1457,13 +1534,13 @@
       tourCard(t) +
       mailSection('Common things to check', `<ul style="margin:6px 0 0; padding-left:18px;">
           <li style="margin:3px 0;">Clear title and description in English (or Japanese)</li>
-          <li style="margin:3px 0;">At least 3 good photos, with a cover photo chosen</li>
+          <li style="margin:3px 0;">At least 4 good photos, with a cover photo chosen</li>
           <li style="margin:3px 0;">Day program with times, meeting point, what is included</li>
           <li style="margin:3px 0;">Price, group size and licence (if required for your activity)</li>
         </ul>`) +
       `<p style="margin:20px 0 4px;">${mailButton('https://aphelionexpeditions.com/partner-dashboard.html#tours', 'EDIT MY TOUR', true)}</p>
        <p style="margin-top:22px; font-size:13px; color:${AEX_MAIL.muted};">If you are not sure what to change, reply to this email and we will help — <a href="mailto:partners@aphelionexpeditions.com" style="color:${AEX_MAIL.navy};">partners@aphelionexpeditions.com</a></p>
-       <p>Kind regards,<br>Aphelion Expeditions — Partner Team</p>`);
+       <p>Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
   }
 
   function bookingRef(id) { return 'AEX-' + String(id).padStart(4, '0'); }
