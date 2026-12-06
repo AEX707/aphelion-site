@@ -2,6 +2,12 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["de"] = {
+ "Remove": "Entfernen",
+ "✕ Remove": "✕ Entfernen",
+ "Removed from your trip": "Aus Ihrer Reise entfernt",
+ "Undo": "Rückgängig",
+ "🗑 Clear trip": "🗑 Reise leeren",
+ "Remove all experiences from your trip?": "Alle Erlebnisse aus Ihrer Reise entfernen?",
  "Changes requested by Aphelion": "Änderungswunsch von Aphelion",
  "Please press Edit, make the changes and save. We will review it and publish it.": "Bitte auf Edit klicken, die Änderungen vornehmen und speichern. Wir prüfen und veröffentlichen es dann.",
  "Aphelion Expeditions — Beyond the Horizon": "Aphelion Expeditions — Jenseits des Horizonts",

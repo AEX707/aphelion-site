@@ -2,6 +2,12 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["zh-TW"] = {
+ "Remove": "移除",
+ "✕ Remove": "✕ 移除",
+ "Removed from your trip": "已從行程中移除",
+ "Undo": "復原",
+ "🗑 Clear trip": "🗑 清空行程",
+ "Remove all experiences from your trip?": "要從行程中移除所有體驗嗎？",
  "Changes requested by Aphelion": "Aphelion 的修改請求",
  "Please press Edit, make the changes and save. We will review it and publish it.": "請點擊 Edit 修改並儲存，我們審核後即會發布。",
  "Aphelion Expeditions — Beyond the Horizon": "Aphelion Expeditions — 超越地平線",

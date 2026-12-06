@@ -554,7 +554,8 @@ nav .nav-login-mobile { display: none; }
 .trip-sub b { color: var(--wood); }
 .trip-ctrl { display: flex; gap: 6px; align-items: center; }
 .trip-ctrl select { width: auto; padding: 7px 8px; font-size: 12px; border-radius: 8px; }
-.trip-remove { width: 30px; height: 30px; border-radius: 50%; color: var(--muted); font-size: 13px; }
+.trip-remove { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(21,33,61,.15); background: #fff; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+@media (max-width: 600px) { .trip-remove span { display: none; } .trip-remove { width: 32px; padding: 0; } }
 .trip-remove:hover { background: #fde2e2; color: #b42318; }
 .trip-more { justify-self: start; }
 .trip-wide { width: 100%; margin-top: 6px; }
@@ -658,3 +659,15 @@ nav .nav-login-mobile { display: none; }
 /* Ink & Gold (Nov 2026): one dark card style instead of pastels */
 .pillar-icon { border-radius: 14px; }
 .cat-art { font-weight: 700; }
+
+/* Trip: clear + undo + "remove" state on the add button */
+.trip-actions-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.trip-clear { background: none; border: 0; color: var(--muted); font-size: 13px; cursor: pointer; padding: 8px 4px; }
+.trip-clear:hover { color: #b42318; }
+.trip-undo { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: #15213D; color: #fff; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 200; transition: transform .25s ease; }
+.trip-undo.show { transform: translate(-50%, 0); }
+.trip-undo button { background: #C9A961; color: #15213D; border: 0; border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; }
+.trip-add .ta-rm { display: none; }
+.trip-add.is-on:hover { background: #fde2e2; border-color: #f3b4b4; color: #b42318; }
+.trip-add.is-on:hover .ta-on { display: none; }
+.trip-add.is-on:hover .ta-rm { display: inline; }

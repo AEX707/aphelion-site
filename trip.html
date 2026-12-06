@@ -72,7 +72,10 @@
 
         <div id="tripDays"></div>
 
-        <a href="tours.html#regions" class="btn btn-outline trip-more">+ Add more experiences</a>
+        <div class="trip-actions-row">
+          <a href="tours.html#regions" class="btn btn-outline trip-more">+ Add more experiences</a>
+          <button type="button" class="trip-clear" onclick="clearTrip()">🗑 Clear trip</button>
+        </div>
       </div>
 
       <aside class="trip-side">
@@ -213,12 +216,38 @@
     saveTrip(t);
     render();
   }
+  // Remove one experience (or all), with "Undo" for a few seconds.
+  let _undoTrip = null, _undoTimer = null;
   function removeItem(id) {
     const t = loadTrip();
+    _undoTrip = JSON.parse(JSON.stringify(t));
     t.items = t.items.filter(x => x.id !== id);
     saveTrip(t);
     render();
+    showUndo(tr('Removed from your trip'));
   }
+  function clearTrip() {
+    if (!confirm(tr('Remove all experiences from your trip?'))) return;
+    const t = loadTrip();
+    _undoTrip = JSON.parse(JSON.stringify(t));
+    t.items = [];
+    saveTrip(t);
+    render();
+    showUndo(tr('Your trip is empty'));
+  }
+  function undoRemove() {
+    if (!_undoTrip) return;
+    saveTrip(_undoTrip); _undoTrip = null;
+    hideUndo(); render();
+  }
+  function showUndo(msg) {
+    let el = document.getElementById('tripUndo');
+    if (!el) { el = document.createElement('div'); el.id = 'tripUndo'; el.className = 'trip-undo'; document.body.appendChild(el); }
+    el.innerHTML = `<span>${esc(msg)}</span><button type="button" onclick="undoRemove()">${esc(tr('Undo'))}</button>`;
+    el.classList.add('show');
+    clearTimeout(_undoTimer); _undoTimer = setTimeout(hideUndo, 7000);
+  }
+  function hideUndo() { const el = document.getElementById('tripUndo'); if (el) el.classList.remove('show'); }
 
   function render() {
     const items = orderedItems();
@@ -252,7 +281,7 @@
             <div class="trip-ctrl">
               <select aria-label="Day" onchange="moveItem(${t.id}, 'day', this.value)">${dayOpts}</select>
               <select aria-label="Time of day" onchange="moveItem(${t.id}, 'slot', this.value)">${slotOpts}</select>
-              <button type="button" class="trip-remove" onclick="removeItem(${t.id})" aria-label="Remove">✕</button>
+              <button type="button" class="trip-remove" onclick="removeItem(${t.id})" title="${esc(tr('Remove'))}">✕ <span>${esc(tr('Remove'))}</span></button>
             </div>
           </div>`;
         }).join('')}
