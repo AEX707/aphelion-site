@@ -660,14 +660,10 @@ nav .nav-login-mobile { display: none; }
 .pillar-icon { border-radius: 14px; }
 .cat-art { font-weight: 700; }
 
-/* Trip: clear + undo + "remove" state on the add button */
+/* Trip: clear + undo */
 .trip-actions-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .trip-clear { background: none; border: 0; color: #b42318; font-size: 13px; cursor: pointer; padding: 8px 4px; }
 .trip-clear:hover { color: #b42318; }
 .trip-undo { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: #15213D; color: #fff; border-radius: 999px; padding: 10px 10px 10px 20px; display: flex; gap: 14px; align-items: center; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); z-index: 200; transition: transform .25s ease; }
 .trip-undo.show { transform: translate(-50%, 0); }
 .trip-undo button { background: #C9A961; color: #15213D; border: 0; border-radius: 999px; padding: 7px 16px; font-weight: 700; cursor: pointer; }
-.trip-add .ta-rm { display: none; }
-.trip-add.is-on:hover { background: #fde2e2; border-color: #f3b4b4; color: #b42318; }
-.trip-add.is-on:hover .ta-on { display: none; }
-.trip-add.is-on:hover .ta-rm { display: inline; }

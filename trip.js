@@ -62,12 +62,14 @@ function toggleTrip(id, tour) {
 function tripButtonHtml(tour, extraClass) {
   const on = tripHas(tour.id);
   return `<button type="button" class="trip-add${on ? ' is-on' : ''}${extraClass ? ' ' + extraClass : ''}" data-trip-id="${tour.id}"
-    onclick="event.stopPropagation(); event.preventDefault(); tripButtonClick(this)">${on ? '<span class="ta-on">✓ In your trip</span><span class="ta-rm">✕ Remove</span>' : '+ Add to trip'}</button>`;
+    onclick="event.stopPropagation(); event.preventDefault(); tripButtonClick(this)">${on ? '✓ In your trip' : '+ Add to trip'}</button>`;
 }
 window._tripTours = window._tripTours || {};
 function rememberTours(list) { (list || []).forEach(t => { window._tripTours[t.id] = t; }); }
 function tripButtonClick(btn) {
   const id = Number(btn.dataset.tripId);
+  // Already in the trip -> open My trip (removing is done there).
+  if (tripHas(id)) { window.location.href = 'trip.html'; return; }
   toggleTrip(id, window._tripTours[id]);
 }
 const _tt = s => (window.AEX_t ? window.AEX_t(s) : s);
@@ -75,7 +77,7 @@ function refreshTripButtons() {
   document.querySelectorAll('.trip-add[data-trip-id]').forEach(b => {
     const on = tripHas(b.dataset.tripId);
     b.classList.toggle('is-on', on);
-    b.innerHTML = on ? '<span class="ta-on">' + _tt('✓ In your trip') + '</span><span class="ta-rm">' + _tt('✕ Remove') + '</span>' : _tt('+ Add to trip');
+    b.textContent = _tt(on ? '✓ In your trip' : '+ Add to trip');
   });
 }
 
