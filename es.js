@@ -199,7 +199,6 @@ window.AEX_I18N["es"] = {
  "Become a Founding Partner in Tokyo.": "Conviértase en Socio Fundador en Tokio.",
  "We are inviting a small number of Tokyo providers to join first.": "Invitamos primero a un pequeño número de proveedores de Tokio.",
  "Apply as a Partner": "Solicitar ser socio",
- "We set up your listings for you": "Creamos sus fichas por usted",
  "15% commission, fixed for 2 years": "15 % de comisión, fija durante 2 años",
  "Founding Partner badge on your profile": "Insignia de Socio Fundador en su perfil",
  "No listing, sign-up or monthly fees": "Sin tarifas de publicación, registro ni mensuales",
@@ -380,10 +379,7 @@ window.AEX_I18N["es"] = {
  "Our team checks your company and your experiences.": "Nuestro equipo revisa tu empresa y tus experiencias.",
  "Agencies send a booking request. You confirm within 48 hours.": "Las agencias envían una solicitud de reserva. Confirmas en 48 horas.",
  "We pay you once a month for completed experiences.": "Te pagamos una vez al mes por las experiencias realizadas.",
- "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "Ofrece tus experiencias a agencias de viajes de todo el mundo. Gestiónalas en tu propio panel — te ayudamos con tus primeras fichas.",
- "Add and update your experiences in your own dashboard — free help with your first listings": "Añade y actualiza tus experiencias en tu propio panel — ayuda gratuita con tus primeras fichas",
  "Add experiences": "Añadir experiencias",
- "Add your tours in your dashboard. We help you with the first listings for free.": "Añade tus tours en tu panel. Te ayudamos gratis con las primeras fichas.",
  "Go live": "Publicación",
  "After review, your listing appears in the catalogue.": "Tras la revisión, tu ficha aparece en el catálogo.",
  "List for agencies worldwide · 15% commission": "Visibilidad ante agencias de todo el mundo · 15 % de comisión",
@@ -414,5 +410,10 @@ window.AEX_I18N["es"] = {
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "No. Traducimos tus fichas a 9 idiomas y puedes escribirnos en japonés o en inglés.",
  "More questions? Write to": "¿Más preguntas? Escribe a",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "¡Gracias! Tu cuenta ha sido creada. Nuestro equipo revisará tu solicitud, normalmente en un día hábil, y recibirás un correo de bienvenida cuando esté aprobada. Ya puedes iniciar sesión con tu correo y contraseña.",
- "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "¡Gracias! Tu cuenta ha sido creada. Ya puedes iniciar sesión con tu correo y contraseña. Tus fichas preparadas te esperan en tu panel: revísalas y haz clic en «Publicar»."
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "¡Gracias! Tu cuenta ha sido creada. Ya puedes iniciar sesión con tu correo y contraseña. Tus fichas preparadas te esperan en tu panel: revísalas y haz clic en «Publicar».",
+ "Help with your listings if you need it": "Ayuda con tus fichas si la necesitas",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "Ofrece tus experiencias a agencias de viajes de todo el mundo y gestiónalas en tu propio panel. Si necesitas ayuda, estamos aquí.",
+ "Add and update your experiences in your own dashboard — we help if you need it": "Añade y actualiza tus experiencias en tu propio panel — te ayudamos si lo necesitas",
+ "Add your tours in your dashboard. If you need help, we are glad to assist.": "Añade tus tours en tu panel. Si necesitas ayuda, te ayudamos con gusto.",
+ "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Nuevas ventajas Founding Partner: ayuda con tus fichas cuando la necesites, insignia Founding Partner y un 15 % fijo durante 24 meses."
 };

@@ -199,7 +199,6 @@ window.AEX_I18N["ko"] = {
  "Become a Founding Partner in Tokyo.": "도쿄 창립 파트너가 되어 주세요.",
  "We are inviting a small number of Tokyo providers to join first.": "먼저 소수의 도쿄 업체를 초대하고 있습니다.",
  "Apply as a Partner": "파트너 신청하기",
- "We set up your listings for you": "상품 페이지를 저희가 대신 만들어 드립니다",
  "15% commission, fixed for 2 years": "수수료 15%, 2년간 고정",
  "Founding Partner badge on your profile": "프로필에 창립 파트너 배지",
  "No listing, sign-up or monthly fees": "등록비·가입비·월 이용료 없음",
@@ -380,10 +379,7 @@ window.AEX_I18N["ko"] = {
  "Our team checks your company and your experiences.": "저희 팀이 귀사와 체험 내용을 확인합니다.",
  "Agencies send a booking request. You confirm within 48 hours.": "여행사가 예약 요청을 보내면 48시간 이내에 확정합니다.",
  "We pay you once a month for completed experiences.": "진행된 체험에 대해 매월 한 번 정산합니다.",
- "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "전 세계 여행사에 귀사의 체험을 소개하세요. 전용 관리 화면에서 직접 관리하고, 첫 상품 등록은 저희가 도와드립니다.",
- "Add and update your experiences in your own dashboard — free help with your first listings": "전용 관리 화면에서 체험을 추가·수정 — 첫 상품 등록은 무료 지원",
  "Add experiences": "체험 등록",
- "Add your tours in your dashboard. We help you with the first listings for free.": "관리 화면에서 투어를 등록하세요. 첫 상품 등록은 무료로 도와드립니다.",
  "Go live": "게시",
  "After review, your listing appears in the catalogue.": "심사 후 카탈로그에 게시됩니다.",
  "List for agencies worldwide · 15% commission": "전 세계 여행사에 게시 · 수수료 15%",
@@ -414,5 +410,10 @@ window.AEX_I18N["ko"] = {
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "네. 게시 내용은 저희가 9개 언어로 번역하며, 연락은 일본어나 영어로 하시면 됩니다.",
  "More questions? Write to": "다른 질문이 있으신가요? 문의:",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "감사합니다! 계정이 생성되었습니다. 저희 팀이 신청 내용을 확인한 후(보통 1영업일 이내) 승인되면 환영 이메일을 보내드립니다. 이메일과 비밀번호로 바로 로그인하실 수 있습니다.",
- "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "감사합니다! 계정이 생성되었습니다. 이메일과 비밀번호로 로그인하실 수 있습니다. 관리 화면에 준비된 상품 페이지를 확인하신 후 「게시」를 눌러 주세요."
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "감사합니다! 계정이 생성되었습니다. 이메일과 비밀번호로 로그인하실 수 있습니다. 관리 화면에 준비된 상품 페이지를 확인하신 후 「게시」를 눌러 주세요.",
+ "Help with your listings if you need it": "필요하시면 상품 페이지 작성을 도와드립니다",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "전 세계 여행사에 귀사의 체험을 소개하고, 전용 관리 화면에서 직접 관리하세요. 도움이 필요하시면 저희가 지원합니다.",
+ "Add and update your experiences in your own dashboard — we help if you need it": "전용 관리 화면에서 체험을 추가·수정 — 필요하시면 저희가 도와드립니다",
+ "Add your tours in your dashboard. If you need help, we are glad to assist.": "관리 화면에서 투어를 등록하세요. 도움이 필요하시면 기꺼이 도와드립니다.",
+ "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 필요 시 상품 페이지 작성 지원, 파운딩 파트너 배지, 수수료 15% 24개월 고정."
 };

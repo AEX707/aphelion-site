@@ -199,7 +199,6 @@ window.AEX_I18N["ja"] = {
  "Become a Founding Partner in Tokyo.": "東京の創設パートナーになりませんか。",
  "We are inviting a small number of Tokyo providers to join first.": "まずは東京の限られた事業者さまをご招待しています。",
  "Apply as a Partner": "パートナーに応募する",
- "We set up your listings for you": "掲載ページの作成を当社が代行",
  "15% commission, fixed for 2 years": "手数料15%を2年間固定",
  "Founding Partner badge on your profile": "プロフィールに創設パートナーバッジ",
  "No listing, sign-up or monthly fees": "掲載料・登録料・月額料金なし",
@@ -355,7 +354,6 @@ window.AEX_I18N["ja"] = {
  "Aphelion's commission is now 15%, still included in your price. The price you enter is the final price agencies pay; you receive 85% of it.": "Aphelionの手数料は15%になりました（引き続き料金に含まれます）。入力した料金がエージェンシーの支払う最終料金となり、その85%をお受け取りいただきます。",
  "For partners who joined before this update, the new rate applies from 17 December 2026 (30 days' notice).": "本更新前に登録されたパートナーには、新しい手数料率は2026年12月17日から適用されます（30日前通知）。",
  "Agencies can now pay by bank transfer against our invoice, or online.": "エージェンシーの支払方法に、当社請求書による銀行振込が加わりました（オンライン決済も可）。",
- "New Founding Partner benefits: we set up your listings for you, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：掲載ページの作成代行、創設パートナーバッジ、手数料15%を24か月間固定。",
  "View": "表示",
  "Preview": "プレビュー",
  // Explore by region (map of Japan)
@@ -533,10 +531,7 @@ window.AEX_I18N["ja"] = {
  "Our team checks your company and your experiences.": "当社チームが御社と体験内容を確認します。",
  "Agencies send a booking request. You confirm within 48 hours.": "旅行会社から予約リクエストが届き、48時間以内にご承認いただきます。",
  "We pay you once a month for completed experiences.": "実施済みの体験分を月に一度お支払いします。",
- "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "世界中の旅行会社に向けて、御社の体験を掲載しませんか。掲載内容は御社専用の管理画面で管理でき、最初の掲載ページ作成は当社がお手伝いします。",
- "Add and update your experiences in your own dashboard — free help with your first listings": "体験の追加・更新は御社専用の管理画面で — 最初の掲載は無料でサポート",
  "Add experiences": "体験を追加",
- "Add your tours in your dashboard. We help you with the first listings for free.": "管理画面からツアーを追加します。最初の掲載は当社が無料でお手伝いします。",
  "Go live": "掲載開始",
  "After review, your listing appears in the catalogue.": "審査後、カタログに掲載されます。",
  "List for agencies worldwide · 15% commission": "世界中の旅行会社へ掲載 · 手数料15%",
@@ -567,5 +562,10 @@ window.AEX_I18N["ja"] = {
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "はい。掲載内容は当社が9言語に翻訳します。当社へのご連絡は日本語・英語どちらでも可能です。",
  "More questions? Write to": "その他のご質問は",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "ありがとうございます。アカウントが作成されました。当社にて内容を確認のうえ（通常1営業日以内）、承認後にご案内のメールをお送りします。メールアドレスとパスワードで、すでにログインいただけます。",
- "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "ありがとうございます。アカウントが作成されました。メールアドレスとパスワードでログインいただけます。管理画面に掲載ページをご用意しておりますので、内容をご確認のうえ「公開」を押してください。"
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "ありがとうございます。アカウントが作成されました。メールアドレスとパスワードでログインいただけます。管理画面に掲載ページをご用意しておりますので、内容をご確認のうえ「公開」を押してください。",
+ "Help with your listings if you need it": "必要に応じて掲載ページ作成をサポート",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "世界中の旅行会社に向けて、御社の体験を掲載し、専用の管理画面で管理できます。お困りの際は当社がサポートいたします。",
+ "Add and update your experiences in your own dashboard — we help if you need it": "体験の追加・更新は御社専用の管理画面で — 必要に応じて当社がサポート",
+ "Add your tours in your dashboard. If you need help, we are glad to assist.": "管理画面からツアーを追加します。お困りの際は当社がお手伝いします。",
+ "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：必要に応じた掲載ページ作成のサポート、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。"
 };

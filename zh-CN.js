@@ -199,7 +199,6 @@ window.AEX_I18N["zh-CN"] = {
  "Become a Founding Partner in Tokyo.": "成为东京创始合作伙伴。",
  "We are inviting a small number of Tokyo providers to join first.": "我们首先邀请少数东京供应商加入。",
  "Apply as a Partner": "申请成为合作伙伴",
- "We set up your listings for you": "我们为您代建产品页面",
  "15% commission, fixed for 2 years": "15% 佣金，锁定 2 年",
  "Founding Partner badge on your profile": "个人主页显示创始合作伙伴徽章",
  "No listing, sign-up or monthly fees": "无上架费、注册费或月费",
@@ -380,10 +379,7 @@ window.AEX_I18N["zh-CN"] = {
  "Our team checks your company and your experiences.": "我们的团队审核您的公司和体验项目。",
  "Agencies send a booking request. You confirm within 48 hours.": "旅行社发送预订请求，您在 48 小时内确认。",
  "We pay you once a month for completed experiences.": "我们每月结算一次已完成的体验。",
- "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "向全球旅行社展示您的体验项目。在您专属的后台管理，首批页面由我们协助创建。",
- "Add and update your experiences in your own dashboard — free help with your first listings": "在专属后台添加和更新体验——首批页面免费协助",
  "Add experiences": "添加体验",
- "Add your tours in your dashboard. We help you with the first listings for free.": "在后台添加您的行程，首批页面我们免费协助。",
  "Go live": "上线",
  "After review, your listing appears in the catalogue.": "审核通过后，您的项目将出现在目录中。",
  "List for agencies worldwide · 15% commission": "面向全球旅行社上架 · 佣金15%",
@@ -414,5 +410,10 @@ window.AEX_I18N["zh-CN"] = {
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "不需要。我们会将您的页面翻译成9种语言，您可以用日语或英语与我们联系。",
  "More questions? Write to": "还有其他问题？请写信至",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "谢谢！您的账户已创建。我们的团队将审核您的申请（通常在1个工作日内），通过后会向您发送欢迎邮件。您现在即可使用邮箱和密码登录。",
- "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "谢谢！您的账户已创建。您现在可以使用邮箱和密码登录。已为您准备好的页面在后台等待确认，请检查后点击「发布」。"
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "谢谢！您的账户已创建。您现在可以使用邮箱和密码登录。已为您准备好的页面在后台等待确认，请检查后点击「发布」。",
+ "Help with your listings if you need it": "如有需要，协助您制作页面",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "向全球旅行社展示您的体验项目，并在您专属的后台进行管理。如需帮助，我们随时为您提供支持。",
+ "Add and update your experiences in your own dashboard — we help if you need it": "在专属后台添加和更新体验——如有需要，我们提供协助",
+ "Add your tours in your dashboard. If you need help, we are glad to assist.": "在后台添加您的行程。如需帮助，我们乐意协助。",
+ "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "创始合作伙伴新权益：需要时协助制作页面、创始合作伙伴徽章，以及24个月锁定15%佣金。"
 };

@@ -199,7 +199,6 @@ window.AEX_I18N["de"] = {
  "Become a Founding Partner in Tokyo.": "Werden Sie Gründungspartner in Tokio.",
  "We are inviting a small number of Tokyo providers to join first.": "Wir laden zunächst eine kleine Zahl von Anbietern in Tokio ein.",
  "Apply as a Partner": "Als Partner bewerben",
- "We set up your listings for you": "Wir erstellen Ihre Angebote für Sie",
  "15% commission, fixed for 2 years": "15 % Provision, 2 Jahre garantiert",
  "Founding Partner badge on your profile": "Gründungspartner-Abzeichen in Ihrem Profil",
  "No listing, sign-up or monthly fees": "Keine Listungs-, Anmelde- oder Monatsgebühren",
@@ -380,10 +379,7 @@ window.AEX_I18N["de"] = {
  "Our team checks your company and your experiences.": "Unser Team prüft Ihr Unternehmen und Ihre Erlebnisse.",
  "Agencies send a booking request. You confirm within 48 hours.": "Agenturen senden eine Buchungsanfrage. Sie bestätigen innerhalb von 48 Stunden.",
  "We pay you once a month for completed experiences.": "Wir zahlen einmal im Monat für durchgeführte Erlebnisse.",
- "List your experiences for travel agencies worldwide. Manage them in your own dashboard — we help you set up your first listings.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an. Verwalten Sie sie in Ihrem eigenen Dashboard — wir helfen bei den ersten Angeboten.",
- "Add and update your experiences in your own dashboard — free help with your first listings": "Erlebnisse im eigenen Dashboard hinzufügen und aktualisieren — kostenlose Hilfe bei den ersten Angeboten",
  "Add experiences": "Erlebnisse hinzufügen",
- "Add your tours in your dashboard. We help you with the first listings for free.": "Fügen Sie Ihre Touren im Dashboard hinzu. Bei den ersten Angeboten helfen wir kostenlos.",
  "Go live": "Online gehen",
  "After review, your listing appears in the catalogue.": "Nach der Prüfung erscheint Ihr Angebot im Katalog.",
  "List for agencies worldwide · 15% commission": "Präsenz bei Agenturen weltweit · 15 % Provision",
@@ -414,5 +410,10 @@ window.AEX_I18N["de"] = {
  "No. We translate your listings into 9 languages, and you can write to us in Japanese or English.": "Nein. Wir übersetzen Ihre Angebote in 9 Sprachen, und Sie können uns auf Japanisch oder Englisch schreiben.",
  "More questions? Write to": "Weitere Fragen? Schreiben Sie an",
  "Thank you! Your account has been created. Our team will review your application, usually within one business day, and you will receive a welcome email once it is approved. You can already log in with your email and password.": "Vielen Dank! Ihr Konto wurde erstellt. Unser Team prüft Ihre Anmeldung, in der Regel innerhalb eines Werktags, und Sie erhalten nach der Freigabe eine Willkommens-E-Mail. Sie können sich bereits mit E-Mail und Passwort anmelden.",
- "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "Vielen Dank! Ihr Konto wurde erstellt. Sie können sich jetzt mit E-Mail und Passwort anmelden. Ihre vorbereiteten Angebote warten im Dashboard — prüfen Sie sie und klicken Sie auf „Veröffentlichen“."
+ "Thank you! Your account has been created. You can log in now with your email and password. Your prepared listings are waiting in your dashboard — check them and click \"Publish\".": "Vielen Dank! Ihr Konto wurde erstellt. Sie können sich jetzt mit E-Mail und Passwort anmelden. Ihre vorbereiteten Angebote warten im Dashboard — prüfen Sie sie und klicken Sie auf „Veröffentlichen“.",
+ "Help with your listings if you need it": "Hilfe bei Ihren Angeboten, wenn Sie sie brauchen",
+ "List your experiences for travel agencies worldwide and manage them in your own dashboard. If you need help, we are here for you.": "Bieten Sie Ihre Erlebnisse Reiseagenturen weltweit an und verwalten Sie sie in Ihrem eigenen Dashboard. Wenn Sie Hilfe brauchen, sind wir für Sie da.",
+ "Add and update your experiences in your own dashboard — we help if you need it": "Erlebnisse im eigenen Dashboard hinzufügen und aktualisieren — wir helfen, wenn nötig",
+ "Add your tours in your dashboard. If you need help, we are glad to assist.": "Fügen Sie Ihre Touren im Dashboard hinzu. Wenn Sie Hilfe brauchen, unterstützen wir Sie gerne.",
+ "New Founding Partner benefits: help with your listings when you need it, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Neue Founding-Partner-Vorteile: Hilfe bei Ihren Angeboten bei Bedarf, ein Founding-Partner-Abzeichen und 15 % fest für 24 Monate."
 };
