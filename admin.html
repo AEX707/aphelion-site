@@ -559,6 +559,20 @@
       const safe = String(name || 'unknown partner').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       return ` · by <b style="color:var(--wood);">${safe}</b>`;
     };
+    // Messages sent to partners (Request changes) — last one per tour.
+    let lastMsg = {}, msgCount = {};
+    try {
+      const mr = await fetch(`${SUPABASE_URL}/rest/v1/partner_messages?select=tour_id,sent_at,read_at,resolved_at&order=sent_at.desc`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}` }
+      });
+      if (mr.ok) (await mr.json()).forEach(m => { if (m.tour_id == null) return; msgCount[m.tour_id] = (msgCount[m.tour_id] || 0) + 1; if (!lastMsg[m.tour_id]) lastMsg[m.tour_id] = m; });
+    } catch (e) {}
+    const msgLine = t => {
+      const m = lastMsg[t.id]; if (!m) return '';
+      const d = new Date(m.sent_at).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
+      const state = m.resolved_at ? '<span style="color:#2E7D4F;">✓ done</span>' : (m.read_at ? '<span style="color:#2E7D4F;">seen by partner</span>' : '<span style="color:#8a6d2b;">not opened in dashboard yet</span>');
+      return `<div style="margin-top:4px; font-size:12px;"><a href="javascript:void(0)" onclick="openChangesDialog(${t.id})" style="color:#8a6d2b; text-decoration:none; border-bottom:1px dashed #C9A961;">✉ Changes requested ${d}${msgCount[t.id] > 1 ? ' (' + msgCount[t.id] + ' messages)' : ''}</a> · ${state}</div>`;
+    };
     const list = document.getElementById('adminList');
     if (!tours.length) {
       list.innerHTML = '<p style="color:var(--muted);">No tours yet. Add your first one above.</p>';
@@ -569,7 +583,7 @@
         <img src="${t.image || ''}" onerror="this.style.opacity=0.2">
         <div class="info">
           <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${t.title} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${t.status || 'approved'}">${t.status || 'approved'}</span>`}</h4>
-          <span>${t.location} · ¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>
+          <span>${t.location} · ¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
         </div>
         <div class="actions">
           ${t.awaiting_partner ? '' : `<button class="btn-go${(t.status || 'approved') === 'approved' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'approved', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Approve</button>
@@ -598,6 +612,15 @@
       if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.message || ('Status ' + res.status)); }
       _toursCache = null; // clear public cache so approved changes show up immediately
       showStatus('Tour status updated to "' + status + '".', true);
+      if (status === 'approved') {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/partner_messages?tour_id=eq.${id}&resolved_at=is.null`, {
+            method: 'PATCH',
+            headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ resolved_at: new Date().toISOString() })
+          });
+        } catch (e) {}
+      }
       // Approved tours are translated automatically by the database
       // (see auto-translate.sql) — nothing to do here.
 
@@ -1425,6 +1448,23 @@
     if (!p || !p.email) { showStatus('This tour has no partner email.', false); return; }
     _changesTour = t; _changesPartner = p;
     const n = Array.isArray(t.images) ? t.images.length : 0;
+    let history = [];
+    try {
+      const hr = await fetch(`${SUPABASE_URL}/rest/v1/partner_messages?tour_id=eq.${id}&select=*&order=sent_at.desc`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}` }
+      });
+      if (hr.ok) history = await hr.json();
+    } catch (e) {}
+    const fmt = d => new Date(d).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
+    const historyHtml = history.length ? `<div style="background:#F5F3EC; border-radius:10px; padding:10px 12px; margin:0 0 14px; font-size:13px;">
+        <b style="color:#15213D;">Sent messages</b>
+        ${history.map(m => `<div style="border-top:1px solid #E5E1D6; margin-top:8px; padding-top:8px;">
+          <div style="color:#6B7280; font-size:12px;">✉ ${fmt(m.sent_at)} → ${esc(m.sent_to || '')} · ${m.resolved_at ? '✓ done' : (m.read_at ? 'seen by partner ' + fmt(m.read_at) : 'not opened in dashboard yet')}</div>
+          <div style="white-space:pre-line; margin-top:4px;">${esc(m.items_text || '')}</div>
+          ${m.note ? `<div style="white-space:pre-line; margin-top:4px; color:#374151;">${esc(m.note)}</div>` : ''}
+        </div>`).join('')}
+        <div style="font-size:12px; color:#6B7280; margin-top:8px;">Partner replies arrive by email to partners@ (and you get a copy of every message in info@).</div>
+      </div>` : '';
     let dlg = document.getElementById('changesDlg');
     if (!dlg) {
       dlg = document.createElement('div');
@@ -1435,10 +1475,11 @@
     dlg.innerHTML = `<div style="background:#fff; border-radius:14px; max-width:520px; width:100%; max-height:90vh; overflow:auto; padding:22px; color:#1F2937;">
       <h3 style="margin:0 0 4px; color:#15213D;">Request changes</h3>
       <p style="margin:0 0 14px; font-size:13px; color:#6B7280;">${esc(t.title)} · to ${esc(p.company_name || '')} (${esc(p.email)})</p>
+      ${historyHtml}
       ${CHANGE_ITEMS.map(([k, en]) => `<label style="display:flex; gap:8px; align-items:flex-start; margin:8px 0; font-size:14px; text-transform:none; letter-spacing:0;"><input type="checkbox" class="chg" value="${k}" ${k === 'photos' && n < 4 ? 'checked' : ''} style="width:auto; margin-top:3px;"> ${esc(en(n))}</label>`).join('')}
       <label style="display:block; margin:14px 0 6px; font-size:12px; text-transform:none; letter-spacing:0;">Your note (optional, English or Japanese)</label>
       <textarea id="chgNote" rows="3" style="width:100%;"></textarea>
-      <p style="font-size:12px; color:#6B7280; margin:10px 0 0;">The tour stays "pending". The partner gets an email (Japanese + English) from the Partner Support Team.</p>
+      <p style="font-size:12px; color:#6B7280; margin:10px 0 0;">The tour stays "pending". The partner gets an email (Japanese + English) from the Partner Support Team and sees the request in their dashboard. A copy goes to info@.</p>
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
         <button class="btn btn-outline" onclick="document.getElementById('changesDlg').remove()">Cancel</button>
         <button class="btn btn-primary" onclick="sendChangesRequest()">Send to partner</button>
@@ -1469,16 +1510,31 @@
        ${noteHtml}
        <p>Once you save the changes in your dashboard, we will review it and publish it. If you need any help, simply reply to this email.</p>
        <p style="margin-top:20px;">Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
+    const subject = `【Aphelion Expeditions】掲載内容の修正のお願い / Changes needed: ${t.title}`;
+    const sendBtn = document.querySelector('#changesDlg .btn-primary'); if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; }
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/send-email`, {
         method: 'POST',
         headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to: p.email, subject: `【Aphelion Expeditions】掲載内容の修正のお願い / Changes needed: ${t.title}`, html })
+        body: JSON.stringify({ to: p.email, subject, html, bcc: ['info@aphelionexpeditions.com'], reply_to: 'partners@aphelionexpeditions.com' })
       });
       if (!res.ok) throw new Error('email service ' + res.status);
+      let logged = true;
+      try {
+        const lr = await fetch(`${SUPABASE_URL}/rest/v1/partner_messages`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ partner_id: t.partner_id, tour_id: t.id, kind: 'changes', subject, items: keys,
+            items_text: items.map(([, en]) => en(n)).join('\n'), items_text_ja: items.map(([, , ja]) => ja(n)).join('\n'),
+            note: note || null, sent_to: p.email })
+        });
+        logged = lr.ok;
+      } catch (e) { logged = false; }
       document.getElementById('changesDlg').remove();
-      showStatus('Request sent to ' + p.email + '.', true);
+      showStatus('✉ Sent to ' + p.email + ' (copy to info@).' + (logged ? '' : ' Note: could not save it to the history.'), true);
+      try { await loadList(); } catch (e) {}
     } catch (e) {
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send to partner'; }
       showStatus('Could not send: ' + e.message, false);
     }
   }

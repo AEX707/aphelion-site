@@ -2,6 +2,8 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["ko"] = {
+ "Changes requested by Aphelion": "Aphelion의 수정 요청",
+ "Please press Edit, make the changes and save. We will review it and publish it.": "Edit를 눌러 수정 후 저장해 주세요. 확인 후 게시하겠습니다.",
  "Aphelion Expeditions — Beyond the Horizon": "Aphelion Expeditions — 지평선 너머로",
  "For travel partners & tour operators worldwide": "전 세계 여행 파트너 및 투어 운영사를 위한 플랫폼",
  "Home": "홈",

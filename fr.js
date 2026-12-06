@@ -2,6 +2,8 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["fr"] = {
+ "Changes requested by Aphelion": "Modifications demandées par Aphelion",
+ "Please press Edit, make the changes and save. We will review it and publish it.": "Cliquez sur Edit, apportez les modifications et enregistrez. Nous vérifierons puis publierons.",
  "Aphelion Expeditions — Beyond the Horizon": "Aphelion Expeditions — Au-delà de l'horizon",
  "For travel partners & tour operators worldwide": "Pour les partenaires voyage et tour-opérateurs du monde entier",
  "Home": "Accueil",

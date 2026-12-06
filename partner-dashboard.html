@@ -29,6 +29,12 @@
   .status-pill { display:inline-block; padding:5px 14px; border-radius:20px; font-size:11px; text-transform:uppercase; letter-spacing:.5px; font-weight:600; }
   .status-pill.pending { background:rgba(166,124,46,.12); color:var(--gold); border:1px solid rgba(166,124,46,.4); }
   .status-pill.approved, .status-pill.confirmed { background:rgba(46,125,91,.10); color:#2E7D5B; border:1px solid rgba(46,125,91,.4); }
+  .aex-request { margin-top:10px; padding:10px 12px; background:#FBF6EA; border:1px solid rgba(201,169,97,.55); border-radius:10px; font-size:13px; color:#1F2937; }
+  .aex-request b { color:#8a6d2b; }
+  .aex-request-date { color:#6B7280; font-size:12px; margin-left:6px; }
+  .aex-request-items, .aex-request-note { white-space:pre-line; margin-top:6px; }
+  .aex-request-note { padding-top:6px; border-top:1px dashed rgba(201,169,97,.5); }
+  .aex-request-hint { margin-top:6px; color:#6B7280; font-size:12px; }
   .status-pill.rejected, .status-pill.declined { background:rgba(180,35,24,.08); color:#B42318; border:1px solid rgba(180,35,24,.35); }
   #loadingMsg { color: var(--muted); }
 
@@ -864,6 +870,25 @@
       return;
     }
     myTours = tours || [];
+    // Requests from Aphelion (e.g. "please add photos") — shown on the tour until it is approved.
+    let openMsgs = {};
+    try {
+      const { data: msgs } = await supabaseClient.from('partner_messages')
+        .select('tour_id,sent_at,items_text,items_text_ja,note,read_at,resolved_at')
+        .eq('partner_id', currentUserId).is('resolved_at', null).order('sent_at', { ascending: false });
+      (msgs || []).forEach(m => { if (m.tour_id != null) (openMsgs[m.tour_id] = openMsgs[m.tour_id] || []).push(m); });
+      if ((msgs || []).some(m => !m.read_at)) supabaseClient.rpc('mark_partner_messages_read').then(() => {}, () => {});
+    } catch (e) {}
+    const isJa = (window.AEX_getLanguage ? window.AEX_getLanguage() : 'en') === 'ja';
+    const msgBox = t => {
+      const ms = openMsgs[t.id]; if (!ms || t.status === 'approved') return '';
+      return ms.map(m => `<div class="aex-request">
+          <b>✉ ${esc(tr('Changes requested by Aphelion'))}</b> <span class="aex-request-date">${new Date(m.sent_at).toLocaleDateString('en-GB')}</span>
+          <div class="aex-request-items">${esc((isJa && m.items_text_ja) ? m.items_text_ja : (m.items_text || ''))}</div>
+          ${m.note ? `<div class="aex-request-note">${esc(m.note)}</div>` : ''}
+          <div class="aex-request-hint">${esc(tr('Please press Edit, make the changes and save. We will review it and publish it.'))}</div>
+        </div>`).join('');
+    };
     renderPreparedBox();
     if (!myTours.length) {
       list.innerHTML = '<p style="color:var(--muted);">You have no tours yet. Add your first one above.</p>';
@@ -881,6 +906,7 @@
             <div class="quality-track"><div class="quality-fill" style="width:${q.pct}%"></div></div>
             <span>${esc(tr('Listing complete'))}: ${q.pct}%</span>
           </div>
+          ${msgBox(t)}
         </div>
         <div class="actions">
           <a href="tour.html?id=${t.id}" class="view-btn">${esc(tr(t.status === 'approved' ? 'View' : 'Preview'))}</a>

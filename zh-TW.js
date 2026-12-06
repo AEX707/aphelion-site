@@ -2,6 +2,8 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["zh-TW"] = {
+ "Changes requested by Aphelion": "Aphelion 的修改請求",
+ "Please press Edit, make the changes and save. We will review it and publish it.": "請點擊 Edit 修改並儲存，我們審核後即會發布。",
  "Aphelion Expeditions — Beyond the Horizon": "Aphelion Expeditions — 超越地平線",
  "For travel partners & tour operators worldwide": "面向全球旅遊合作夥伴與旅遊業者",
  "Home": "首頁",
