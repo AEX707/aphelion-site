@@ -494,10 +494,8 @@
     if (adminUnlocked) localStorage.setItem(ADMIN_LAST_ACTIVITY_KEY, Date.now().toString());
   }
 
-  function idleTooLong() {
-    const last = parseInt(localStorage.getItem(ADMIN_LAST_ACTIVITY_KEY) || '0', 10);
-    return last > 0 && Date.now() - last > ADMIN_IDLE_LIMIT_MS;
-  }
+  // Owner's choice (07.12.2026): the admin stays signed in until "Sign out" is pressed — no idle timeout.
+  function idleTooLong() { return false; }
 
   function checkAdminIdle() {
     if (adminUnlocked && idleTooLong()) {

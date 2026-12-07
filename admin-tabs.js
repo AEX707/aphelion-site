@@ -79,7 +79,7 @@
   }
   if (window.IntersectionObserver) new IntersectionObserver(en => { if (en.some(x => x.isIntersecting)) centerActive(); }).observe(bar);
 
-  function show(id, scroll) {
+  function show(id, scroll, push) {
     if (!panes.some(p => p.dataset.tab === id)) id = TABS[0].id;
     panes.forEach(p => p.classList.toggle('active', p.dataset.tab === id));
     bar.querySelectorAll('.admin-tab').forEach(b => {
@@ -89,14 +89,16 @@
       if (on) requestAnimationFrame(centerActive);
     });
     try { localStorage.setItem('aex_admin_tab', id); } catch (e) {}
-    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    if (location.hash !== '#' + id) history[push ? 'pushState' : 'replaceState'](null, '', '#' + id);
     if (scroll) window.scrollTo({ top: Math.max(0, wrap.getBoundingClientRect().top + window.scrollY + 30 - headH()), behavior: 'smooth' });
   }
   window.showAdminTab = show;
   bar.addEventListener('click', ev => {
     const b = ev.target.closest('.admin-tab');
-    if (b) show(b.dataset.tab, true);
+    if (b) show(b.dataset.tab, true, true);
   });
+  // Browser Back / Forward moves between admin tabs instead of leaving the admin
+  window.addEventListener('popstate', () => { const h = (location.hash || '').replace('#', ''); if (h) show(h, false); });
 
   // Anything that scrolls to a form/element in another tab (e.g. "+ Add tour"
   // from Invites, "Edit" on a tour) switches to that tab first.
