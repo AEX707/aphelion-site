@@ -101,6 +101,13 @@
   .tf-chip.on { background:#15213D; color:#fff; border-color:#15213D; }
   .tf-chip .n { display:inline-block; min-width:18px; margin-left:6px; padding:0 6px; border-radius:10px; background:rgba(201,169,97,.25); font-size:12px; }
   .tf-chip.hot .n { background:#E0482D; color:#fff; }
+  .tp-chips { display:flex; flex-wrap:wrap; gap:8px; width:100%; padding-top:8px; border-top:1px dashed rgba(21,33,61,.15); }
+  .tp-chips .lbl { font-size:12px; color:var(--muted,#6b7280); align-self:center; margin-right:2px; letter-spacing:.04em; text-transform:uppercase; }
+  .tp-chip { border:1px solid rgba(201,169,97,.6); background:#fff; color:#8a6d2b; border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .tp-chip.on { background:#C9A961; color:#15213D; border-color:#C9A961; font-weight:600; }
+  .tp-chip .n { margin-left:6px; font-size:12px; opacity:.8; }
+  .tp-head { background:#fff; border:1px solid rgba(201,169,97,.5); border-radius:10px; padding:12px 16px; margin:0 0 12px; font-size:14px; }
+  .tp-head b { font-size:16px; color:#15213D; }
   #tourSearch { flex:0 1 260px; padding:8px 12px; border:1px solid rgba(21,33,61,.2); border-radius:20px; font-size:13px; }
 </style>
 </head>
@@ -170,7 +177,9 @@
   <div id="tourFilters" class="tour-filters">
     <div id="tourFilterChips" class="tf-chips"></div>
     <input id="tourSearch" type="search" placeholder="Search: title, partner, code…" oninput="renderTourList()">
+    <div id="tourPartnerChips" class="tp-chips"></div>
   </div>
+  <div id="tourPartnerHead"></div>
   <div id="adminList" class="admin-list">
     <p style="color:var(--muted);">Loading tours…</p>
   </div>
@@ -598,10 +607,42 @@
     ['rejected', 'Rejected', t => t.status === 'rejected'],
     ['all', 'All', t => true],
   ];
+  // ---------- Partner "cabinets": show one partner's tours at a time ----------
+  const partnerKey = t => t.partner_id ? 'p:' + t.partner_id : (t.invite_id ? 'i:' + t.invite_id : 'own');
+  function partnerLabel(k) {
+    if (k === 'own') return 'Aphelion (own)';
+    if (k.startsWith('p:')) return (_tl.partnerNames[k.slice(2)] || 'Unknown partner');
+    const n = (typeof inviteCompanyFor === 'function' && inviteCompanyFor(k.slice(2))) || 'Invited partner';
+    return n + ' (invited)';
+  }
+  function setTourPartner(k) {
+    try { sessionStorage.setItem('aexTourPartner', k); if (k !== 'all') sessionStorage.setItem('aexTourFilter', 'all'); } catch (e) {}
+    renderTourList();
+    window.scrollTo({ top: document.getElementById('tourFilters').offsetTop - 10, behavior: 'smooth' });
+  }
   function setTourFilter(k) { try { sessionStorage.setItem('aexTourFilter', k); } catch (e) {} renderTourList(); }
   function renderTourList() {
     if (!_tl) return;
-    const { tours, byWhom, msgLine } = _tl;
+    const { byWhom, msgLine } = _tl;
+    const allTours = _tl.tours;
+    const groups = {};
+    allTours.forEach(t => { const k = partnerKey(t); (groups[k] = groups[k] || []).push(t); });
+    let pk = 'all'; try { pk = sessionStorage.getItem('aexTourPartner') || 'all'; } catch (e) {}
+    if (pk !== 'all' && !groups[pk]) pk = 'all';
+    const keys = Object.keys(groups).sort((a, b) => partnerLabel(a).localeCompare(partnerLabel(b)));
+    document.getElementById('tourPartnerChips').innerHTML = '<span class="lbl">Partner</span>' +
+      `<button class="tp-chip${pk === 'all' ? ' on' : ''}" onclick="setTourPartner('all')">All partners<span class="n">${allTours.length}</span></button>` +
+      keys.map(k => `<button class="tp-chip${k === pk ? ' on' : ''}" onclick="setTourPartner('${k}')">${esc(partnerLabel(k))}<span class="n">${groups[k].length}</span></button>`).join('');
+    const tours = pk === 'all' ? allTours : groups[pk];
+    const head = document.getElementById('tourPartnerHead');
+    if (pk === 'all') head.innerHTML = '';
+    else {
+      const live = tours.filter(t => (t.status || 'approved') === 'approved' && !t.awaiting_partner).length;
+      const wait = tours.filter(t => t.awaiting_partner).length;
+      const rev = tours.filter(t => !t.awaiting_partner && t.status === 'pending').length;
+      const fewPh = tours.filter(t => (Array.isArray(t.images) ? t.images.length : 0) < 4).length;
+      head.innerHTML = `<div class="tp-head"><b>${esc(partnerLabel(pk))}</b> — ${tours.length} tours · ✓ ${live} live · ✉ ${wait} waiting for partner · ⚡ ${rev} to review${fewPh ? ` · <span style="color:#E0482D;">📷 ${fewPh} need photos</span>` : ''} <a href="javascript:void(0)" onclick="setTourPartner('all')" style="float:right; color:#8a6d2b;">← All partners</a></div>`;
+    }
     let cur = null; try { cur = sessionStorage.getItem('aexTourFilter'); } catch (e) {}
     const counts = Object.fromEntries(TOUR_FILTERS.map(([k, , f]) => [k, tours.filter(f).length]));
     if (!cur || !TOUR_FILTERS.some(([k]) => k === cur)) cur = counts.action ? 'action' : 'all';
