@@ -135,6 +135,41 @@
     .td-strip .td-thumb { width: 76px; height: 54px; }
   }
 </style>
+<script>
+  // Opened from the partner dashboard or the admin panel (?from=dashboard / ?from=admin):
+  // hide the public site menu and show one "Back" button instead.
+  window.AEX_FROM = (function () {
+    try {
+      var f = new URLSearchParams(location.search).get('from');
+      if (f === 'dashboard') return { href: 'partner-dashboard.html#tours', page: 'partner-dashboard.html', label: '\u2190 Back to my dashboard' };
+      if (f === 'admin') return { href: 'admin.html', page: 'admin.html', label: '\u2190 Back to admin' };
+    } catch (e) {}
+    return null;
+  })();
+  if (window.AEX_FROM) document.documentElement.classList.add('from-cabinet');
+  // Go back with history if we really came from that page, otherwise follow the link.
+  window.aexBackToCabinet = function (ev) {
+    var t = window.AEX_FROM; if (!t) return true;
+    try {
+      if (document.referrer) {
+        var r = new URL(document.referrer);
+        if (r.origin === location.origin && r.pathname.split('/').pop() === t.page && history.length > 1) {
+          if (ev) ev.preventDefault();
+          history.back();
+          return false;
+        }
+      }
+    } catch (e) {}
+    return true;
+  };
+</script>
+<style>
+  html.from-cabinet header nav,
+  html.from-cabinet .nav-actions,
+  html.from-cabinet .menu-toggle { display: none !important; }
+  .cabinet-back { display: none; }
+  html.from-cabinet .cabinet-back { display: inline-flex; align-items: center; white-space: nowrap; }
+</style>
 </head>
 <body>
 
@@ -154,6 +189,7 @@
       <a href="index.html#benefits">Why Us</a>
     </nav>
     <div class="navbar-right">
+      <a href="#" class="btn btn-outline cabinet-back" id="cabinetBackTop" onclick="return aexBackToCabinet(event)"></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-actions">
       <a href="login.html" class="btn btn-outline">Log In</a>
@@ -162,6 +198,15 @@
     </div>
   </div>
 </header>
+<script>
+  (function () {
+    var t = window.AEX_FROM; if (!t) return;
+    var b = document.getElementById('cabinetBackTop');
+    if (b) { b.href = t.href; b.textContent = t.label; }
+    var logo = document.querySelector('header .logo');
+    if (logo) { logo.href = t.href; logo.addEventListener('click', function (e) { aexBackToCabinet(e); }); }
+  })();
+</script>
 
 <div id="tourContent"></div>
 
@@ -300,7 +345,9 @@
       document.getElementById('tourContent').innerHTML = `
         <section class="td-top">
           <div class="container">
-            <a href="tours.html#results" class="td-back" onclick="try{if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){history.back();return false;}}catch(e){}">← All experiences</a>
+            ${window.AEX_FROM
+              ? `<a href="${window.AEX_FROM.href}" class="td-back" onclick="return aexBackToCabinet(event)">${window.AEX_FROM.label}</a>`
+              : `<a href="tours.html#results" class="td-back" onclick="try{if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){history.back();return false;}}catch(e){}">← All experiences</a>`}
             <div class="td-head">
               ${tour.tag ? `<span class="td-tag">${esc(tour.tag)}</span>` : ''}
               <h1>${esc(tour.title)}</h1>
