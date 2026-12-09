@@ -785,7 +785,7 @@
       <table class="perf-table">
         <thead><tr><th>Tour</th><th>Status</th><th class="num">Views</th><th class="num">Requests</th><th class="num">Confirmed</th><th class="num">Conversion</th><th class="num">Rating</th></tr></thead>
         <tbody>${per.map(t => { const tid = t.id || t.tour_id || ((myTours || []).find(m => m.title === t.title) || {}).id; return `<tr>
-          <td>${tid ? `<a href="tour.html?id=${tid}" class="tour-link">${esc(t.title)} ↗</a>` : esc(t.title)}</td>
+          <td>${tid ? `<a href="tour.html?id=${tid}&from=dashboard" class="tour-link">${esc(t.title)} ↗</a>` : esc(t.title)}</td>
           <td><span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span></td>
           <td class="num">${t.views}</td>
           <td class="num">${t.bookings}</td>
@@ -900,7 +900,7 @@
       <div class="tour-admin-row${t.awaiting_partner ? ' awaiting' : ''}">
         <img src="${esc(t.image || '')}" alt="" onerror="this.style.opacity=0.2">
         <div class="info">
-          <h4><a href="tour.html?id=${t.id}" class="tour-link">${esc(t.title)} ↗</a> ${t.awaiting_partner ? `<span class="status-pill review">${esc(tr('Ready for your review'))}</span>` : `<span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span>`}</h4>
+          <h4><a href="tour.html?id=${t.id}&from=dashboard" class="tour-link">${esc(t.title)} ↗</a> ${t.awaiting_partner ? `<span class="status-pill review">${esc(tr('Ready for your review'))}</span>` : `<span class="status-pill ${esc(t.status || 'pending')}">${esc(t.status || 'pending')}</span>`}</h4>
           <span>${esc(t.location)} · ${yen(t.price)} · ${esc(t.category)}${t.tour_format ? ' · ' + esc(tr(FORMAT_LABELS[t.tour_format] || t.tour_format)) : ''}</span>
           <div class="quality" title="${esc(q.missing.length ? tr('Missing') + ': ' + q.missing.map(m => tr(m)).join(', ') : '')}">
             <div class="quality-track"><div class="quality-fill" style="width:${q.pct}%"></div></div>
@@ -909,7 +909,7 @@
           ${msgBox(t)}
         </div>
         <div class="actions">
-          <a href="tour.html?id=${t.id}" class="view-btn">${esc(tr(t.status === 'approved' ? 'View' : 'Preview'))}</a>
+          <a href="tour.html?id=${t.id}&from=dashboard" class="view-btn">${esc(tr(t.status === 'approved' ? 'View' : 'Preview'))}</a>
           ${t.awaiting_partner ? `<button class="publish" onclick="publishPrepared([${t.id}])">${esc(tr('Publish'))}</button>` : ''}
           <button onclick="editMyTour(${i})">${esc(tr(t.awaiting_partner ? 'Check & edit' : 'Edit'))}</button>
           <button class="danger" onclick="deleteMyTour(${i})">Delete</button>

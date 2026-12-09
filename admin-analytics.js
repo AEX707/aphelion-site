@@ -228,7 +228,7 @@
         <h3>Top tours</h3>
         <p class="an-note">What agencies book most</p>
         ${byTour.length ? `<div class="an-scroll"><table class="an-table"><thead><tr><th>Code</th><th>Tour</th><th>Partner</th><th class="r">Requests</th><th class="r">Confirmed</th><th class="r">Guests</th><th class="r">Turnover</th></tr></thead><tbody>
-          ${byTour.slice(0, 10).map(g => { const t = g.rows[0].t; return `<tr><td><span class="tour-code">${tourCode(t)}</span></td><td><a href="tour.html?id=${t.id}">${e(g.label)}</a></td><td>${e(g.rows[0].p ? g.rows[0].p.company_name : 'Aphelion')}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : empty}
+          ${byTour.slice(0, 10).map(g => { const t = g.rows[0].t; return `<tr><td><span class="tour-code">${tourCode(t)}</span></td><td><a href="tour.html?id=${t.id}&from=admin">${e(g.label)}</a></td><td>${e(g.rows[0].p ? g.rows[0].p.company_name : 'Aphelion')}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : empty}
       </div>
 
       <div class="an-card">
@@ -260,7 +260,7 @@
         <div class="an-card">
           <h3>Low reviews (1–3★)</h3>
           <p class="an-note">Only the ones that need attention</p>
-          ${low.length ? `<table class="an-table"><tbody>${low.map(r => `<tr><td class="warn">${'★'.repeat(Number(r.rating))}</td><td><a href="tour.html?id=${r.tour_id}#reviews">${e(tourById[r.tour_id] ? tourById[r.tour_id].title : 'Tour #' + r.tour_id)}</a><div class="muted">${e(r.company || 'Agency')} · ${day(r.created_at)}</div></td></tr>`).join('')}</tbody></table>` : '<p class="an-note">No low reviews in this period.</p>'}
+          ${low.length ? `<table class="an-table"><tbody>${low.map(r => `<tr><td class="warn">${'★'.repeat(Number(r.rating))}</td><td><a href="tour.html?id=${r.tour_id}&from=admin#reviews">${e(tourById[r.tour_id] ? tourById[r.tour_id].title : 'Tour #' + r.tour_id)}</a><div class="muted">${e(r.company || 'Agency')} · ${day(r.created_at)}</div></td></tr>`).join('')}</tbody></table>` : '<p class="an-note">No low reviews in this period.</p>'}
         </div>
       </div>`;
   }
