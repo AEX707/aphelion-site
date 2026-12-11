@@ -287,6 +287,10 @@
       content.parentNode.insertBefore(bar, content);
     }
 
+    // Deleted / not-live tours must not stay in Google: tell search engines not to index them.
+    if (!tour || (tour.status && tour.status !== 'approved') || tour.awaiting_partner) {
+      const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
+    }
     if (!tour) {
       document.getElementById('notFound').style.display = 'block';
     } else {
