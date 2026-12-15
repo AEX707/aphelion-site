@@ -425,5 +425,8 @@ window.AEX_I18N["zh-CN"] = {
  "Founding Partners: terms fixed for 24 months, a badge on your profile, and listings set up for you on request": "创始合作伙伴：条件锁定24个月、主页专属徽章，并可应要求代为制作页面",
  "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "创始合作伙伴新权益：应要求代为制作页面、创始合作伙伴徽章，以及24个月锁定15%佣金。",
  "Please add at least 4 photos to this experience.": "请为此体验添加至少4张照片。",
- "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "照片（至少4张）——上传一张或多张。用 ☆ Make cover 选择封面照片"
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "照片（至少4张）——上传一张或多张。用 ☆ Make cover 选择封面照片",
+ "Option": "选项",
+ "Choose an option": "请选择选项",
+ "Options": "选项"
 };

@@ -577,5 +577,15 @@ window.AEX_I18N["ja"] = {
  "Founding Partners: terms fixed for 24 months, a badge on your profile, and listings set up for you on request": "ファウンディングパートナー：条件を24か月固定、プロフィールにバッジ、ご希望に応じて掲載ページを作成代行",
  "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "ファウンディング・パートナー特典を刷新：ご希望に応じた掲載ページの作成代行、ファウンディング・パートナー・バッジ、手数料15%を24か月固定。",
  "Please add at least 4 photos to this experience.": "この体験には写真を4枚以上追加してください。",
- "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "写真（4枚以上）— 1枚または複数をアップロードしてください。☆ Make cover でカバー写真を選べます"
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "写真（4枚以上）— 1枚または複数をアップロードしてください。☆ Make cover でカバー写真を選べます",
+ "Option": "オプション",
+ "Choose an option": "オプションを選択",
+ "Options": "オプション",
+ "Options (optional)": "オプション（任意）",
+ "Use options when guests choose between versions with different prices — for example \"Ring or necklace\" and \"Tin cup\". Agencies pick one option when they book. With options, the price per adult above is set automatically to the lowest option price.": "料金の異なる複数のコースから選べる場合はオプションを使います（例：「リングまたはネックレス」と「錫のカップ」）。エージェンシーは予約時にオプションを1つ選びます。オプションがある場合、上の大人料金は最も安いオプションの料金に自動で設定されます。",
+ "+ Add option": "+ オプションを追加",
+ "Option name (e.g. Tin cup)": "オプション名（例：錫のカップ）",
+ "Adult price ¥": "大人料金（円）",
+ "Child price ¥ (optional)": "子ども料金（円・任意）",
+ "Each option needs a name and a price above ¥0.": "各オプションには名前と0円より高い料金が必要です。"
 };

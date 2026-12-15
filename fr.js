@@ -425,5 +425,8 @@ window.AEX_I18N["fr"] = {
  "Founding Partners: terms fixed for 24 months, a badge on your profile, and listings set up for you on request": "Founding Partners : conditions garanties 24 mois, un badge sur votre profil et des fiches créées pour vous sur demande",
  "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "Nouveaux avantages Founding Partner : fiches créées pour vous sur demande, un badge Founding Partner et un taux de 15 % garanti pendant 24 mois.",
  "Please add at least 4 photos to this experience.": "Veuillez ajouter au moins 4 photos à cette expérience.",
- "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "Photos (minimum 4) — importez une ou plusieurs photos. Choisissez la photo de couverture avec ☆ Make cover"
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "Photos (minimum 4) — importez une ou plusieurs photos. Choisissez la photo de couverture avec ☆ Make cover",
+ "Option": "Option",
+ "Choose an option": "Choisissez une option",
+ "Options": "Options"
 };

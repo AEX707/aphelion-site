@@ -65,6 +65,10 @@
           <label for="tourName">Tour</label>
           <input type="text" id="tourName" name="tourName" readonly>
         </div>
+        <div class="form-group" id="optionGroup" style="display:none;">
+          <label for="tourOption">Option</label>
+          <select id="tourOption" name="tourOption"></select>
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="company">Company Name</label>
@@ -139,10 +143,29 @@
     if (tour) {
       document.getElementById('tourName').value = tour.title;
       document.getElementById('pageTitle').textContent = 'Request: ' + tour.title;
+      fillOptions();
     } else {
       document.getElementById('tourName').value = 'General Inquiry';
     }
   })();
+
+  // Tours with options (e.g. "Ring or necklace" / "Tin cup"): the agency picks one.
+  const tourOptions = () => (tour && Array.isArray(tour.options) ? tour.options : []).filter(o => o && o.name);
+  function fillOptions() {
+    const opts = tourOptions();
+    const sel = document.getElementById('tourOption');
+    document.getElementById('optionGroup').style.display = opts.length ? '' : 'none';
+    sel.required = opts.length > 0;
+    const t = s => (window.AEX_t ? window.AEX_t(s) : s);
+    sel.innerHTML = `<option value="">${t('Choose an option')}</option>` + opts.map(o => {
+      const el = document.createElement('option');
+      el.value = o.name;
+      el.textContent = o.name + (o.price != null ? ' — ¥' + Number(publicPrice(o.price)).toLocaleString('ja-JP') + ' / person' : '');
+      return el.outerHTML;
+    }).join('');
+    const pre = new URLSearchParams(location.search).get('option');
+    if (pre && opts.some(o => o.name === pre)) sel.value = pre;
+  }
 
   const form = document.getElementById('bookingForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -156,9 +179,18 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
 
+    const optionName = tourOptions().length ? document.getElementById('tourOption').value : '';
+    if (tourOptions().length && !optionName) {
+      errorMessage.textContent = 'Please choose an option.';
+      errorMessage.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Booking Request';
+      return;
+    }
     const payload = {
       tour_id: tour ? tour.id : null,
-      tour_name: document.getElementById('tourName').value,
+      tour_name: document.getElementById('tourName').value + (optionName ? ' — ' + optionName : ''),
+      option_name: optionName || null,
       company: document.getElementById('company').value,
       email: document.getElementById('email').value,
       requested_date: document.getElementById('date').value,
@@ -182,6 +214,7 @@
       successMessage.style.display = 'block';
       form.reset();
       document.getElementById('tourName').value = tour ? tour.title : 'General Inquiry';
+      if (tour) fillOptions();
     } catch (err) {
       errorMessage.textContent = 'Could not submit your request. Please try again or email us directly. (' + err.message + ')';
       errorMessage.style.display = 'block';

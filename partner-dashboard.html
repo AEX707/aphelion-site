@@ -159,6 +159,12 @@
   .program-list { display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
   .program-row { display:grid; grid-template-columns:170px 1fr 36px; gap:8px; align-items:center; }
   .program-row input { margin:0; }
+  .option-list { display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+  .option-row { display:grid; grid-template-columns:1fr 150px 150px 36px; gap:8px; align-items:center; }
+  .option-row input { margin:0; }
+  .option-row button { border:1px solid var(--border-soft); background:#fff; border-radius:8px; height:40px; cursor:pointer; color:var(--muted); font-size:18px; }
+  .option-row button:hover { color:#B42318; border-color:#B42318; }
+  @media (max-width:640px) { .option-row { grid-template-columns:1fr 1fr; } .option-row .o-name { grid-column:1 / -1; } }
   .program-row button { border:1px solid var(--border-soft); background:#fff; border-radius:8px; height:40px; cursor:pointer; color:var(--muted); font-size:18px; }
   .program-row button:hover { color:#B42318; border-color:#B42318; }
   .link-btn { background:none; border:0; color:var(--gold); font:600 13px var(--sans); cursor:pointer; padding:4px 0; margin-right:16px; }
@@ -376,6 +382,12 @@
               <input type="number" step="1" min="0" id="t_private_price" placeholder="e.g. 60000">
               <div class="payout-line" id="t_private_price_payout"></div>
               <div class="field-warn" id="privateWarn">A private group usually costs at least as much as the minimum number of guests at the adult price.</div>
+            </div>
+            <div class="form-group" style="grid-column:1 / -1;">
+              <label>Options (optional)</label>
+              <p class="form-hint" style="margin-top:0;">Use options when guests choose between versions with different prices — for example "Ring or necklace" and "Tin cup". Agencies pick one option when they book. With options, the price per adult above is set automatically to the lowest option price.</p>
+              <div class="option-list" id="optionList"></div>
+              <button type="button" class="link-btn" onclick="addOptionRow(); updateOptionPrice();">+ Add option</button>
             </div>
             <div class="form-group">
               <label>Group size (min – max guests)</label>
@@ -1070,6 +1082,46 @@
       .map(r => ({ time: normTime(r.querySelector('.p-time').value) || '', activity: r.querySelector('.p-act').value.trim() }))
       .filter(p => p.activity);
   }
+  // ---------- Options (versions of the experience with their own price) ----------
+  function addOptionRow(name = '', price = '', child = '') {
+    const row = document.createElement('div');
+    row.className = 'option-row';
+    row.innerHTML = `<input type="text" class="o-name" placeholder="${esc(tr('Option name (e.g. Tin cup)'))}"><input type="number" class="o-price" min="1" step="1" placeholder="${esc(tr('Adult price ¥'))}"><input type="number" class="o-child" min="0" step="1" placeholder="${esc(tr('Child price ¥ (optional)'))}"><button type="button" aria-label="Remove option" title="Remove">×</button>`;
+    row.querySelector('.o-name').value = name;
+    row.querySelector('.o-price').value = price == null ? '' : price;
+    row.querySelector('.o-child').value = child == null ? '' : child;
+    row.querySelector('button').onclick = () => { row.remove(); updateOptionPrice(); scheduleDraft(); };
+    row.querySelectorAll('input').forEach(i => i.addEventListener('input', updateOptionPrice));
+    document.getElementById('optionList').appendChild(row);
+  }
+  function setOptions(list) {
+    document.getElementById('optionList').innerHTML = '';
+    (Array.isArray(list) ? list : []).forEach(o => addOptionRow(o.name || '', o.price, o.child_price));
+    updateOptionPrice();
+  }
+  function getOptionRows() {
+    return Array.from(document.querySelectorAll('#optionList .option-row')).map(r => ({
+      name: r.querySelector('.o-name').value.trim(),
+      price: r.querySelector('.o-price').value === '' ? null : Math.round(Number(r.querySelector('.o-price').value)),
+      child_price: r.querySelector('.o-child').value === '' ? null : Math.round(Number(r.querySelector('.o-child').value))
+    }));
+  }
+  function getOptions() { return getOptionRows().filter(o => o.name && o.price > 0); }
+  // With options, the adult price is the lowest option price ("from" price).
+  function updateOptionPrice() {
+    const opts = getOptions();
+    const priceEl = document.getElementById('t_price');
+    const childEl = document.getElementById('t_child_price');
+    if (opts.length) {
+      priceEl.value = Math.min(...opts.map(o => o.price));
+      priceEl.readOnly = true;
+      childEl.closest('.form-group').style.display = 'none';
+    } else {
+      priceEl.readOnly = false;
+      childEl.closest('.form-group').style.display = '';
+    }
+    updatePayouts();
+  }
   function getFormat() {
     const c = document.querySelector('input[name="t_format"]:checked');
     return c ? c.value : '';
@@ -1136,6 +1188,7 @@
       format: getFormat(),
       seasons: Array.from(document.querySelectorAll('#seasonChoices input:checked')).map(c => c.value),
       program: Array.from(document.querySelectorAll('#programList .program-row')).map(r => ({ time: r.querySelector('.p-time').value, activity: r.querySelector('.p-act').value })),
+      options: getOptionRows(),
       images: editingTourImages.slice(),
       title: (vals.t_title || '').trim(),
       at: Date.now()
@@ -1163,6 +1216,7 @@
     document.querySelectorAll('input[name="t_format"]').forEach(r => r.checked = r.value === d.format);
     document.querySelectorAll('#seasonChoices input').forEach(c => c.checked = (d.seasons || []).includes(c.value));
     setProgram((d.program || []).length ? d.program : []);
+    setOptions(d.options || []);
     editingTourImages = Array.isArray(d.images) ? d.images.slice() : [];
     renderTourPhotoPreview();
     checkPrices(); updatePayouts();
@@ -1194,6 +1248,7 @@
     document.querySelectorAll('input[name="t_format"]').forEach(r => r.checked = false);
     document.querySelectorAll('#seasonChoices input').forEach(c => c.checked = false);
     setProgram([]);
+    setOptions([]);
     checkPrices();
   }
   function openTourForm() {
@@ -1250,6 +1305,7 @@
     if (t.tour_format) { const r = document.querySelector(`input[name="t_format"][value="${t.tour_format}"]`); if (r) r.checked = true; }
     (Array.isArray(t.seasons) ? t.seasons : []).forEach(s => { const c = document.querySelector(`#seasonChoices input[value="${s}"]`); if (c) c.checked = true; });
     setProgram(Array.isArray(t.day_program) ? t.day_program : []);
+    setOptions(Array.isArray(t.options) ? t.options : []);
     checkPrices();
     editingTourImages = Array.isArray(t.images) && t.images.length ? [...t.images] : (t.image ? [t.image] : []);
     renderTourPhotoPreview();
@@ -1275,6 +1331,8 @@
   document.getElementById('myTourForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!checkPrices()) { showTourStatus(tr('Please check the prices and group size.'), false); return; }
+    if (getOptionRows().some(o => (o.name || o.price != null) && !(o.name && o.price > 0))) { showTourStatus(tr('Each option needs a name and a price above ¥0.'), false); return; }
+    if (getOptionRows().some(o => o.child_price != null && o.price != null && o.child_price > o.price)) { showTourStatus(tr('The child price should not be higher than the adult price.'), false); return; }
     if (!(Number(document.getElementById('t_price').value) > 0)) { showTourStatus(tr('Please enter a price above ¥0.'), false); document.getElementById('t_price').focus(); return; }
     const saveBtn = document.getElementById('saveTourBtn');
     saveBtn.disabled = true;
@@ -1294,8 +1352,9 @@
         duration: document.getElementById('t_duration').value,
         group_size: minT || maxT ? [minT, maxT].filter(Boolean).join('–') + ' ' + tr('guests') : document.getElementById('t_group').value,
         price: parseFloat(document.getElementById('t_price').value),
-        child_price: numOrNull('t_child_price'),
+        child_price: getOptions().length ? null : numOrNull('t_child_price'),
         private_price: numOrNull('t_private_price'),
+        options: getOptions(),
         min_travelers: minT,
         max_travelers: maxT,
         tour_format: getFormat() || null,
