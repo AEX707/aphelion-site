@@ -340,8 +340,10 @@
       const program = (Array.isArray(tour.day_program) ? tour.day_program : []).filter(p => p && p.activity);
       const seasons = (Array.isArray(tour.seasons) ? tour.seasons : []).map(x => SEASON_LABELS[x] || x);
       const yenTxt = n => '¥' + Number(n).toLocaleString('ja-JP');
+      const tourOpts = (Array.isArray(tour.options) ? tour.options : []).filter(o => o && o.name);
       const priceOptions = [
-        tour.child_price && { label: 'Child', value: yenTxt(publicPrice(tour.child_price)) + ' / person' },
+        ...tourOpts.map(o => ({ label: o.name, value: o.price != null ? yenTxt(publicPrice(o.price)) + ' / person' + (o.child_price != null ? ' · ' + (window.AEX_t ? window.AEX_t('Child') : 'Child') + ' ' + yenTxt(publicPrice(o.child_price)) : '') : '' })),
+        !tourOpts.length && tour.child_price && { label: 'Child', value: yenTxt(publicPrice(tour.child_price)) + ' / person' },
         tour.private_price && { label: 'Private group', value: yenTxt(publicPrice(tour.private_price)) + ' / group' },
         (tour.min_travelers || tour.max_travelers) && { label: 'Group size', value: [tour.min_travelers, tour.max_travelers].filter(Boolean).join('–') + ' guests' }
       ].filter(Boolean);
@@ -427,6 +429,7 @@
                 </ul>
                 ${priceHtml(tour)}
                 ${tour.price != null ? '<div class="td-per">per person</div>' : '<div class="td-per">Net prices are shown to registered travel agencies.</div>'}
+                ${tourOpts.length ? `<div class="td-per" style="margin-top:10px; font-weight:600;">${esc(window.AEX_t ? window.AEX_t('Options') : 'Options')}</div>` : ''}
                 ${priceOptions.length ? `<ul class="td-prices">${priceOptions.map(o => `<li><span>${esc(o.label)}</span><strong>${esc(o.value)}</strong></li>`).join('')}</ul>` : ''}
                 <a href="booking.html?id=${tour.id}" class="btn btn-primary td-book-btn" onclick="openBooking(event)">Request This Tour</a>
                 ${tripButtonHtml(tour)}

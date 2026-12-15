@@ -425,5 +425,8 @@ window.AEX_I18N["ko"] = {
  "Founding Partners: terms fixed for 24 months, a badge on your profile, and listings set up for you on request": "파운딩 파트너: 조건 24개월 고정, 프로필 배지, 요청 시 상품 페이지 작성 대행",
  "New Founding Partner benefits: listings set up for you on request, a Founding Partner badge, and the 15% rate fixed for 24 months.": "새로운 파운딩 파트너 혜택: 요청 시 상품 페이지 작성 대행, 파운딩 파트너 배지, 수수료 15% 24개월 고정.",
  "Please add at least 4 photos to this experience.": "이 체험에 사진을 4장 이상 추가해 주세요.",
- "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "사진(최소 4장) — 한 장 이상 업로드하세요. ☆ Make cover로 대표 사진을 선택하세요"
+ "Photos (minimum 4) — upload one or more. Choose the cover photo with ☆ Make cover": "사진(최소 4장) — 한 장 이상 업로드하세요. ☆ Make cover로 대표 사진을 선택하세요",
+ "Option": "옵션",
+ "Choose an option": "옵션 선택",
+ "Options": "옵션"
 };

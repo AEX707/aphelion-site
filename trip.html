@@ -208,6 +208,22 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
+  // Tours with options (e.g. "Ring or necklace" / "Tin cup"): each stop keeps its chosen option.
+  const tourOpts = t => (t && Array.isArray(t.options) ? t.options : []).filter(o => o && o.name);
+  function itemOption(x) {
+    const opts = tourOpts(TOURS[x.id]);
+    if (!opts.length) return null;
+    return opts.find(o => o.name === x.option) || null;
+  }
+  function itemPrice(x) {
+    const o = itemOption(x);
+    const p = o && o.price != null ? o.price : TOURS[x.id].price;
+    return p == null ? null : Number(p);
+  }
+  function itemTitle(x) {
+    const o = itemOption(x);
+    return TOURS[x.id].title + (o ? ' — ' + o.name : '');
+  }
   function moveItem(id, field, value) {
     const t = loadTrip();
     const it = t.items.find(x => x.id === id);
@@ -276,7 +292,8 @@
             <div class="trip-info">
               <div class="trip-meta"><span class="tour-code">${tourCode(t)}</span>${esc(t.location || '')}</div>
               <a href="tour.html?id=${t.id}" class="trip-title">${esc(t.title)}</a>
-              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (t.price != null ? ' · ' : '') : ''}${t.price != null ? `${yen(t.price)} × ${guests} = <b>${yen(t.price * guests)}</b>` : ''}</div>
+              ${tourOpts(t).length ? `<select class="trip-option" aria-label="Option" onchange="moveItem(${t.id}, 'option', this.value)" style="margin:6px 0 2px; max-width:100%;${itemOption(x) ? '' : ' border-color:#E0482D;'}"><option value="">${esc(tr('Choose an option'))}</option>${tourOpts(t).map(o => `<option value="${esc(o.name)}"${itemOption(x) && itemOption(x).name === o.name ? ' selected' : ''}>${esc(o.name)}${o.price != null ? ' — ' + yen(o.price) : ''}</option>`).join('')}</select>` : ''}
+              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${yen(itemPrice(x))} × ${guests} = <b>${yen(itemPrice(x) * guests)}</b>` : ''}</div>
             </div>
             <div class="trip-ctrl">
               <select aria-label="Day" onchange="moveItem(${t.id}, 'day', this.value)">${dayOpts}</select>
@@ -290,7 +307,7 @@
     document.getElementById('tripDays').innerHTML = html;
     document.getElementById('routeMap').innerHTML = renderRouteMap(stops);
 
-    const total = items.reduce((s, x) => s + Number(TOURS[x.id].price || 0) * guests, 0);
+    const total = items.reduce((s, x) => s + (itemPrice(x) || 0) * guests, 0);
     const regions = [...new Set(stops.map(s => s.region).filter(Boolean))].map(k => AEX_REGIONS.find(r => r.key === k)).map(r => r.no + ' ' + tr(r.name));
     document.getElementById('tripSum').innerHTML = `
       <div><span>${tr('Experiences')}</span><b>${items.length}</b></div>
@@ -321,15 +338,15 @@
             ${t.image ? `<img src="${esc(t.image)}" alt="">` : ''}
             <div>
               <div class="ps-when"><b>${n}</b> ${tr(AEX_SLOT_LABELS[x.slot])}${t.start_time ? ' · ' + esc(t.start_time) : ''}${t.duration ? ' · ' + esc(t.duration) : ''}</div>
-              <h4>${esc(t.title)}</h4>
+              <h4>${esc(itemTitle(x))}</h4>
               <p>${esc(desc.length > 320 ? desc.slice(0, 320) + '…' : desc)}</p>
               ${t.meeting_point || t.location ? `<p class="ps-meet">📍 ${esc(t.meeting_point || t.location)}</p>` : ''}
-              ${showPrices ? `<p class="ps-price">${yen(t.price)} × ${guests} = ${yen(t.price * guests)}</p>` : ''}
+              ${showPrices ? `<p class="ps-price">${yen(itemPrice(x))} × ${guests} = ${yen(itemPrice(x) * guests)}</p>` : ''}
             </div>
           </div>`;
         }).join('')}</div>`;
     }
-    const total = items.reduce((s, x) => s + Number(TOURS[x.id].price || 0) * guests, 0);
+    const total = items.reduce((s, x) => s + (itemPrice(x) || 0) * guests, 0);
     document.getElementById('printSheet').innerHTML = `
       <div class="ps-head">
         <div class="ps-brand">${esc(brand)}</div>
@@ -356,6 +373,8 @@
     if (!start) missing.push(tr('First day of the trip'));
     if (!company) missing.push(tr('Company name'));
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) missing.push(tr('Email'));
+    const noOption = orderedItems().filter(x => tourOpts(TOURS[x.id]).length && !itemOption(x)).map(x => TOURS[x.id].title);
+    if (noOption.length) missing.push(tr('Choose an option') + ' (' + noOption.join(', ') + ')');
     if (missing.length) { err.textContent = tr('Please fill in: ') + missing.join(', '); err.style.display = 'block'; return; }
 
     const items = orderedItems();
@@ -366,7 +385,8 @@
         const t = TOURS[x.id];
         return {
           tour_id: t.id,
-          tour_name: t.title,
+          tour_name: itemTitle(x),
+          option_name: itemOption(x) ? itemOption(x).name : null,
           company, email,
           requested_date: isoDate(x.day),
           travelers: guests,

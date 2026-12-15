@@ -665,7 +665,7 @@
         <img src="${t.image || ''}" onerror="this.style.opacity=0.2">
         <div class="info">
           <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}&from=admin" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${t.title} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${t.status || 'approved'}">${t.status || 'approved'}</span>`}</h4>
-          <span>${t.location} · ¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
+          <span>${t.location} · ${Array.isArray(t.options) && t.options.length ? 'options: ' + t.options.map(o => esc(o.name) + ' ¥' + Number(o.price).toLocaleString('ja-JP')).join(' / ') + ' · from ' : ''}¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
         </div>
         <div class="actions">
           ${t.awaiting_partner ? '' : `<button class="btn-go${(t.status || 'approved') === 'approved' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'approved', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Approve</button>
@@ -1742,11 +1742,12 @@
     const t = tourId ? (await fetchOne(`tours?select=*&id=eq.${tourId}`) || {}) : {};
     const p = t.partner_id ? (await fetchOne(`partners?select=email,company_name,contact_person&id=eq.${t.partner_id}`) || {}) : {};
     const ref = bookingRef(id);
-    const tourName = t.title || b.tour_name || ctx.tourName || 'your tour';
+    const tourName = (t.title ? t.title + (b.option_name ? ' — ' + b.option_name : '') : '') || b.tour_name || ctx.tourName || 'your tour';
     const guests = Number(b.travelers || ctx.travelers || 1);
     const agencyEmail = b.email || ctx.email;
     const agency = b.company || '';
-    const unit = Number(t.price) || 0;
+    const chosenOpt = (Array.isArray(t.options) ? t.options : []).find(o => o && o.name === b.option_name);
+    const unit = Number(chosenOpt && chosenOpt.price ? chosenOpt.price : t.price) || 0;
     const total = ctx.chargeTotal || (unit ? publicPrice(unit) * guests : 0);
     const program = Array.isArray(t.day_program) ? t.day_program.filter(x => x && x.activity) : [];
     const startTime = program.length && program[0].time ? program[0].time : '';
@@ -1836,11 +1837,14 @@
 
       if (PAYMENTS_ENABLED && status === 'confirmed' && tourId) {
         try {
-          const tRes = await fetch(`${SUPABASE_URL}/rest/v1/tours?select=price&id=eq.${tourId}`, {
+          const tRes = await fetch(`${SUPABASE_URL}/rest/v1/tours?select=price,options&id=eq.${tourId}`, {
             headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}` }
           });
           const tours = await tRes.json();
-          const basePrice = tours[0]?.price;
+          // Tour with options: charge the price of the option the agency chose.
+          const bk = await fetchOne(`bookings?select=option_name&id=eq.${id}`) || {};
+          const chosen = (Array.isArray(tours[0]?.options) ? tours[0].options : []).find(o => o && o.name === bk.option_name);
+          const basePrice = chosen && chosen.price ? chosen.price : tours[0]?.price;
           if (basePrice) {
             // Prices are in yen, which has no smaller unit, so round to a whole yen.
             const total = publicPrice(basePrice) * (travelers || 1);
