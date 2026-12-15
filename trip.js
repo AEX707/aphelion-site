@@ -51,7 +51,10 @@ function toggleTrip(id, tour) {
     const known = window._tripTours || {};
     const reg = tour ? regionOfTour(tour) : '';
     const otherRegion = reg && lastItems.some(x => known[x.id] && regionOfTour(known[x.id]) && regionOfTour(known[x.id]) !== reg);
-    t.items.push({ id, day: (taken || otherRegion) ? lastDay + 1 : lastDay, slot });
+    const item = { id, day: (taken || otherRegion) ? lastDay + 1 : lastDay, slot };
+    const opt = (window.AEX_TRIP_OPTION || {})[id];
+    if (opt) item.option = opt;
+    t.items.push(item);
   }
   saveTrip(t);
   refreshTripButtons();
