@@ -136,10 +136,23 @@
   const params = new URLSearchParams(window.location.search);
   const id = parseInt(params.get('id'), 10);
   let tour = null;
+  let isPreview = false;
 
   (async () => {
     const tours = await getTours();
     tour = tours.find(t => t.id === id);
+    // Not live yet: the partner who owns it, or an admin, sees it as a preview
+    // (booking requests are switched off until the tour is live).
+    if (!tour && id && window.supabase) {
+      try {
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          const { data } = await sb.from('tours').select('*').eq('id', id).maybeSingle();
+          if (data) { tour = { ...data, price: publicPrice(data.price) }; isPreview = true; }
+        }
+      } catch (e) { console.error('Preview load failed:', e); }
+    }
     if (tour) {
       document.getElementById('tourName').value = tour.title;
       document.getElementById('pageTitle').textContent = 'Request: ' + tour.title;
@@ -179,6 +192,13 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
 
+    if (isPreview) {
+      errorMessage.textContent = 'Preview: this tour is not live yet, so booking requests are switched off.';
+      errorMessage.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Booking Request';
+      return;
+    }
     const optionName = tourOptions().length ? document.getElementById('tourOption').value : '';
     if (tourOptions().length && !optionName) {
       errorMessage.textContent = 'Please choose an option.';

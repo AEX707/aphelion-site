@@ -36,6 +36,15 @@
   .td-seasons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .td-seasons span { background: var(--plum-light); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--wood); }
   .td-planb { font-size: 15px; line-height: 1.7; color: var(--white); margin: 0; }
+  .td-opts { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
+  .td-opts-head { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .td-opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .td-opt:has(input:checked) { border-color: var(--gold, #C9A961); background: rgba(201,169,97,.08); }
+  .td-opts label.td-opt { text-transform: none; letter-spacing: normal; font-weight: 400; color: inherit; margin: 0; }
+  .td-opts .td-opt input[type=radio] { margin: 0; width: 18px; height: 18px; min-height: 0; padding: 0; border: 0; box-shadow: none; background: none; -webkit-appearance: radio; appearance: auto; accent-color: #15213D; flex: none; }
+  .td-opt-name { flex: 1; }
+  .td-opt-price { font-weight: 600; text-align: right; white-space: nowrap; }
+  .td-opt-price small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .td-prices { list-style: none; margin: 14px 0 18px; padding: 12px 0 0; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 8px; }
   .td-prices li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
   .td-prices li strong { color: var(--white); font-weight: 600; }
@@ -342,7 +351,6 @@
       const yenTxt = n => '¥' + Number(n).toLocaleString('ja-JP');
       const tourOpts = (Array.isArray(tour.options) ? tour.options : []).filter(o => o && o.name);
       const priceOptions = [
-        ...tourOpts.map(o => ({ label: o.name, value: o.price != null ? yenTxt(publicPrice(o.price)) + ' / person' + (o.child_price != null ? ' · ' + (window.AEX_t ? window.AEX_t('Child') : 'Child') + ' ' + yenTxt(publicPrice(o.child_price)) : '') : '' })),
         !tourOpts.length && tour.child_price && { label: 'Child', value: yenTxt(publicPrice(tour.child_price)) + ' / person' },
         tour.private_price && { label: 'Private group', value: yenTxt(publicPrice(tour.private_price)) + ' / group' },
         (tour.min_travelers || tour.max_travelers) && { label: 'Group size', value: [tour.min_travelers, tour.max_travelers].filter(Boolean).join('–') + ' guests' }
@@ -429,7 +437,10 @@
                 </ul>
                 ${priceHtml(tour)}
                 ${tour.price != null ? '<div class="td-per">per person</div>' : '<div class="td-per">Net prices are shown to registered travel agencies.</div>'}
-                ${tourOpts.length ? `<div class="td-per" style="margin-top:10px; font-weight:600;">${esc(window.AEX_t ? window.AEX_t('Options') : 'Options')}</div>` : ''}
+                ${tourOpts.length ? `<div class="td-opts" role="radiogroup" aria-label="Options">
+                  <div class="td-opts-head">${esc(window.AEX_t ? window.AEX_t('Choose an option') : 'Choose an option')}</div>
+                  ${tourOpts.map((o, i) => `<label class="td-opt"><input type="radio" name="tourOpt" value="${esc(o.name)}" onchange="chooseOption(${i})"${(window.AEX_SELECTED_OPT || {})[tour.id] === o.name ? ' checked' : ''}><span class="td-opt-name">${esc(o.name)}</span>${o.price != null ? `<span class="td-opt-price">${esc(yenTxt(publicPrice(o.price)))}${o.child_price != null ? `<small>${esc(window.AEX_t ? window.AEX_t('Child') : 'Child')} ${esc(yenTxt(publicPrice(o.child_price)))}</small>` : ''}</span>` : ''}</label>`).join('')}
+                </div>` : ''}
                 ${priceOptions.length ? `<ul class="td-prices">${priceOptions.map(o => `<li><span>${esc(o.label)}</span><strong>${esc(o.value)}</strong></li>`).join('')}</ul>` : ''}
                 <a href="booking.html?id=${tour.id}" class="btn btn-primary td-book-btn" onclick="openBooking(event)">Request This Tour</a>
                 ${tripButtonHtml(tour)}
@@ -485,6 +496,11 @@
         renderTour();
         initGallery();
         loadReviews(tour.id);
+        const selOpt = (window.AEX_SELECTED_OPT || {})[tour.id];
+        if (selOpt) {
+          const oi = (tour.options || []).filter(x => x && x.name).findIndex(o => o.name === selOpt);
+          if (oi >= 0) chooseOption(oi);
+        }
         if (document.getElementById('mtToggle')) document.getElementById('mtToggle').addEventListener('click', e => {
           e.preventDefault();
           window.AEX_setShowOriginal(!window.AEX_isShowingOriginal());
@@ -497,6 +513,38 @@
       updateTranslationNote();
     }
   })();
+
+  // ---- Options: the agency picks one on the tour page ----
+  window.AEX_SELECTED_OPT = window.AEX_SELECTED_OPT || {};
+  window.AEX_TRIP_OPTION = window.AEX_TRIP_OPTION || {};
+  function chooseOption(i) {
+    const tour = window.AEX_TOUR;
+    const o = (tour && Array.isArray(tour.options) ? tour.options.filter(x => x && x.name) : [])[i];
+    if (!o) return;
+    window.AEX_SELECTED_OPT[tour.id] = o.name;
+    window.AEX_TRIP_OPTION[tour.id] = o.name;
+    // Big price and the mobile bar show the chosen option's price.
+    if (o.price != null) {
+      const p = publicPrice(o.price);
+      document.querySelectorAll('.price strong').forEach(el => { el.textContent = '¥' + Number(p).toLocaleString('ja-JP'); });
+      document.querySelectorAll('.price small').forEach(el => { el.style.visibility = 'hidden'; });
+      document.querySelectorAll('.price .price-approx').forEach(el => { el.dataset.jpy = p; });
+      if (typeof window.AEX_refreshApprox === 'function') window.AEX_refreshApprox();
+    }
+    // The booking window opens with this option already chosen.
+    const frame = document.getElementById('bookingFrame');
+    if (frame) {
+      frame.dataset.src = 'booking.html?id=' + tour.id + '&embed=1&option=' + encodeURIComponent(o.name);
+      frame.removeAttribute('src');
+    }
+    document.querySelectorAll('a.btn[href^="booking.html"]').forEach(a => { a.href = 'booking.html?id=' + tour.id + '&option=' + encodeURIComponent(o.name); });
+    // Already in the trip -> update its option there too.
+    if (typeof loadTrip === 'function') {
+      const t = loadTrip();
+      const it = t.items.find(x => x.id === tour.id);
+      if (it) { it.option = o.name; saveTrip(t); }
+    }
+  }
 
   // ---- Booking in a small window on the same page ----
   function openBooking(e) {
