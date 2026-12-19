@@ -242,7 +242,7 @@ footer a.footer-admin-link:hover { opacity: 1; }
   .topbar-content span:last-child { display: none; }
   .navbar { min-height: 68px; }
   .logo-full-img { height: 56px; }
-  .nav-actions .btn-outline { display: none; }
+  .nav-actions a.btn-outline[href="login.html"] { display: none; }
   .hero { min-height: 620px; }
   .hero-content { padding: 70px 0; }
   .search-grid, .tour-grid, .benefit-grid, .form-row, .footer-grid { grid-template-columns: 1fr; }
