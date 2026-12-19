@@ -102,7 +102,6 @@
     <div class="footer-bottom">
       <div class="copyright">© 2026 Aphelion Expeditions. All rights reserved.</div>
       <div class="footer-legal"><a href="partner-terms.html">Partner Terms</a><a href="booking-terms.html">Booking Terms</a><a href="privacy-policy.html">Privacy Policy</a></div>
-      <a href="admin.html" class="footer-admin-link" rel="nofollow">Admin</a>
     </div>
   </div>
 </footer>
@@ -126,6 +125,12 @@
     try {
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      // Admin (site owner) -> admin panel. Same login form as partners;
+      // the database decides who is an admin (is_admin()).
+      try {
+        const a = await supabaseClient.rpc('is_admin');
+        if (a && a.data === true) { window.location.href = 'admin.html'; return; }
+      } catch (e) {}
       // Travel agency -> back to the page it came from (or the tours);
       // tour operator (partner) -> partner dashboard.
       // A tour operator who also buys tours (buyer access) has both a partner
