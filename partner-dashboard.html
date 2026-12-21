@@ -413,6 +413,16 @@
             <label>Plan B (bad weather / off-season alternative)</label>
             <textarea id="t_plan_b" rows="2" placeholder="If it rains, the garden walk is replaced by an indoor tea ceremony at the same place and price."></textarea>
           </div>
+          <div class="form-group">
+            <label>Cancellation policy</label>
+            <div class="choice-row" id="cancelChoices">
+              <label class="choice"><input type="radio" name="t_cancel" value="flexible"><span>Flexible<small>Full refund up to 24 hours before</small></span></label>
+              <label class="choice"><input type="radio" name="t_cancel" value="standard" checked><span>Standard<small>Full refund up to 72 hours before, 50% from 72 to 24 hours</small></span></label>
+              <label class="choice"><input type="radio" name="t_cancel" value="strict"><span>Strict<small>Full refund up to 7 days before, 50% from 7 days to 24 hours</small></span></label>
+              <label class="choice"><input type="radio" name="t_cancel" value="non_refundable"><span>Non-refundable<small>No refund once confirmed</small></span></label>
+            </div>
+            <p class="form-hint" style="margin-top:6px;">Tip: Flexible and Standard policies get more bookings. Strict and non-refundable policies can make travel agencies hesitate to book. Choose a stricter policy only when your costs require it. A change applies to new bookings only.</p>
+          </div>
 
           <h4 class="form-step"><span class="n">6</span> Photos &amp; story</h4>
           <div class="form-group">
@@ -1186,6 +1196,7 @@
     return {
       v: vals,
       format: getFormat(),
+      cancel: (document.querySelector('input[name="t_cancel"]:checked') || {}).value || 'standard',
       seasons: Array.from(document.querySelectorAll('#seasonChoices input:checked')).map(c => c.value),
       program: Array.from(document.querySelectorAll('#programList .program-row')).map(r => ({ time: r.querySelector('.p-time').value, activity: r.querySelector('.p-act').value })),
       options: getOptionRows(),
@@ -1215,6 +1226,7 @@
     Object.entries(d.v || {}).forEach(([k, val]) => { const el = document.getElementById(k); if (el && el.type !== 'file') el.value = val; });
     document.querySelectorAll('input[name="t_format"]').forEach(r => r.checked = r.value === d.format);
     document.querySelectorAll('#seasonChoices input').forEach(c => c.checked = (d.seasons || []).includes(c.value));
+    if (d.cancel) document.querySelectorAll('input[name="t_cancel"]').forEach(r => r.checked = r.value === d.cancel);
     setProgram((d.program || []).length ? d.program : []);
     setOptions(d.options || []);
     editingTourImages = Array.isArray(d.images) ? d.images.slice() : [];
@@ -1247,6 +1259,7 @@
   function resetExtras() {
     document.querySelectorAll('input[name="t_format"]').forEach(r => r.checked = false);
     document.querySelectorAll('#seasonChoices input').forEach(c => c.checked = false);
+    document.querySelectorAll('input[name="t_cancel"]').forEach(r => r.checked = r.value === 'standard');
     setProgram([]);
     setOptions([]);
     checkPrices();
@@ -1302,6 +1315,7 @@
     setVal('t_meeting_point', t.meeting_point);
     setVal('t_agency_notes', t.agency_notes);
     setVal('t_plan_b', t.plan_b);
+    { const r = document.querySelector(`input[name="t_cancel"][value="${t.cancellation_policy || 'standard'}"]`); if (r) r.checked = true; }
     if (t.tour_format) { const r = document.querySelector(`input[name="t_format"][value="${t.tour_format}"]`); if (r) r.checked = true; }
     (Array.isArray(t.seasons) ? t.seasons : []).forEach(s => { const c = document.querySelector(`#seasonChoices input[value="${s}"]`); if (c) c.checked = true; });
     setProgram(Array.isArray(t.day_program) ? t.day_program : []);
@@ -1362,6 +1376,7 @@
         day_program: getProgram(),
         seasons: Array.from(document.querySelectorAll('#seasonChoices input:checked')).map(c => c.value),
         plan_b: document.getElementById('t_plan_b').value,
+        cancellation_policy: (document.querySelector('input[name="t_cancel"]:checked') || {}).value || 'standard',
         image: (editingTourImages[0]) || document.getElementById('t_image').value || '',
         images: editingTourImages.length ? editingTourImages : (document.getElementById('t_image').value ? [document.getElementById('t_image').value] : []),
         description: document.getElementById('t_description').value,

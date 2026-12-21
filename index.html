@@ -373,6 +373,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cancellation.js"></script>
 <script src="tours-data.js"></script>
 <script src="regions-map.js"></script>
 <script src="trip.js"></script>
@@ -387,7 +388,7 @@
         <div class="tour-body">
           <div class="tour-location"><span class="tour-code">${tourCode(t)}</span>${t.location}</div>
           <h3>${t.title}</h3>
-          <div class="tour-meta"><span>⏱ ${t.duration}</span><span>👥 ${t.group}</span></div>
+          <div class="tour-meta"><span>⏱ ${t.duration}</span><span>👥 ${t.group}</span>${window.AEX_CANCEL ? `<span><span aria-hidden="true">↩</span> ${window.AEX_CANCEL.get(t.cancellation_policy).card}</span>` : ''}</div>
           <div class="tour-footer">
             ${priceHtml(t)}
             <div class="tour-actions">${tripButtonHtml(t)}<a href="tour.html?id=${t.id}" class="btn btn-outline" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Details</a></div>

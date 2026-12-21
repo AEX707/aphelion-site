@@ -256,6 +256,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cancellation.js"></script>
 <script src="tours-data.js"></script>
 <script src="regions-map.js"></script>
 <script src="trip.js"></script>
@@ -415,9 +416,7 @@
 
               <div class="td-block"><h2>Cancellation policy</h2>
                 <ul class="td-list td-info">
-                  <li>Full refund if cancelled more than 72 hours before the start</li>
-                  <li>50% refund if cancelled 24–72 hours before the start</li>
-                  <li>No refund if cancelled less than 24 hours before the start, or no-show</li>
+                  ${window.AEX_CANCEL.get(tour.cancellation_policy).lines.map(x => `<li>${esc(x)}</li>`).join('')}
                 </ul>
               </div>
 
@@ -445,7 +444,7 @@
                 ${tripButtonHtml(tour)}
                 <ul class="td-assure">
                   <li>Confirmation within 48 hours</li>
-                  <li>Free cancellation up to 72 hours before</li>
+                  <li>${esc(window.AEX_CANCEL.get(tour.cancellation_policy).badge)}</li>
                   <li>Pay securely after confirmation</li>
                 </ul>
                 <div class="td-agency">For travel agencies: available under your own brand in our ready-made itineraries.</div>
