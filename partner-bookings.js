@@ -45,7 +45,7 @@
     document.getElementById('partnerBookings').innerHTML =
       block('Requests to answer', wait, 'No open requests.') + block('Upcoming', next, 'No upcoming bookings yet.') +
       `<h3 style="margin:30px 0 12px;">${esc(t('Payouts'))}</h3>
-       <div class="bk-card"><b>${esc(t('Your bank account'))}</b><div class="bk-note">${D.bank ? esc(D.bank) : '⚠️ ' + esc(t('Please add your bank account, so that we can pay you.'))}</div>
+       <div class="bk-card"><b>${esc(t('Your bank account'))}</b><div class="bk-note">${D.bank ? esc(D.bank) : esc(t('Not saved. Add it here, or write it on each invoice.'))}</div>
          <div class="bk-buttons"><button data-do="bank">${esc(t(D.bank ? 'Change' : 'Add bank account'))}</button></div></div>
        ${D.payouts.map(p => `<div class="bk-card"><div class="bk-top"><span class="bk-pill ${p.status === 'paid' ? 'confirmed' : 'pending'}">${esc(t(p.status === 'paid' ? 'Paid' : 'To be paid'))}</span>${p.is_test ? '<span class="bk-pill test">TEST</span>' : ''}<span>${esc(p.month.slice(0, 7))}</span></div>
          <h4>${yen(p.amount)}</h4><div class="bk-note">${p.status === 'paid' ? esc(t('Paid on')) + ' ' + esc(day(p.paid_on)) : esc(t('We pay by')) + ' ' + esc(day(p.due_on))}</div>

@@ -23,7 +23,7 @@ window.AEX_I18N["ja"] = {
  "Guests did not come": "お客様が来られなかった",
  "Payouts": "お支払い",
  "Your bank account": "お振込先口座",
- "Please add your bank account, so that we can pay you.": "お支払いのため、振込先口座をご登録ください。",
+ "Not saved. Add it here, or write it on each invoice.": "保存されていません。こちらで登録するか、請求書ごとにご入力ください。",
  "Paid on": "支払日：",
  "We pay by": "支払期限：",
  "No payouts yet. Bookings of one month are paid by the end of the next month.": "お支払いはまだありません。当月分は翌月末までにお支払いします。",
