@@ -1,0 +1,3 @@
+[functions.booking-worker]
+# Called by the database with no data in it: it only says "look into the queue".
+verify_jwt = false

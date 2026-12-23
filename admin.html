@@ -346,7 +346,7 @@
   <hr class="section-divider">
 
   <div class="admin-header">
-    <h1 style="font-size:32px;">Booking Requests</h1>
+    <h1 style="font-size:32px;">Bookings</h1>
   </div>
 
   <div id="bookingStatusMsg" class="status-msg"></div>
@@ -390,10 +390,6 @@
   // protected even if someone reads this page's code.
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Online payment links stay off until the Japanese Square account (ZEN Co.)
-  // is connected. While off, "Confirm" sends the confirmation email without a link.
-  const PAYMENTS_ENABLED = false;
-
   let adminUnlocked = false;
 
   function showGateError(msg) {
@@ -410,7 +406,7 @@
     markAdminActivity();
     (window.loadInvites ? loadInvites() : Promise.resolve()).finally(loadList);
     loadPartners();
-    loadBookings();
+    if (window.loadBookings) loadBookings(); // admin-bookings.js loads itself when it arrives later
     loadReviewsAdmin();
     loadAnalytics();
     loadAgencies();
@@ -1388,95 +1384,6 @@
     }
   }
 
-  async function loadBookings() {
-    const list = document.getElementById('bookingList');
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?select=*&order=created_at.desc`, {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${await getAccessToken()}`
-        }
-      });
-      if (!res.ok) throw new Error('Status ' + res.status);
-      const bookings = await res.json();
-      // Which partner provides each booked tour.
-      const provider = {};
-      try {
-        const h = { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}` };
-        const [tr, pr] = await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/tours?select=id,partner_id`, { headers: h }),
-          fetch(`${SUPABASE_URL}/rest/v1/partners?select=id,company_name`, { headers: h })
-        ]);
-        const names = {};
-        if (pr.ok) (await pr.json()).forEach(p => { names[p.id] = p.company_name; });
-        if (tr.ok) (await tr.json()).forEach(t => { provider[t.id] = t.partner_id ? (names[t.partner_id] || 'unknown partner') : 'Aphelion'; });
-      } catch (e) {}
-      const providerOf = b => provider[b.tour_id] ? ` · <span style="color:var(--muted);">partner:</span> <b style="color:var(--wood);">${String(provider[b.tour_id]).replace(/[&<>"']/g, '')}</b>` : '';
-      if (!bookings.length) {
-        list.innerHTML = '<p style="color:var(--muted);">No booking requests yet.</p>';
-        return;
-      }
-      list.innerHTML = bookings.map(b => `
-        <div class="admin-row">
-          <div class="info">
-            <h4>${esc(b.tour_name)} <span class="status-pill ${esc(b.status)}">${esc(b.status)}</span>${b.payment_status === 'paid' ? ' <span class="status-pill paid">paid</span>' : (b.payment_link_url ? ' <span class="status-pill awaiting">awaiting payment</span>' : '')}</h4>
-            <span>${esc(b.company || '')} · ${esc(b.email)} · ${esc(b.requested_date || 'no date')} · ${esc(b.travelers || '?')} travelers${providerOf(b)}${b.charge_amount ? ' · ¥' + Number(b.charge_amount).toLocaleString('ja-JP') : ''}${/^Trip T-/.test(b.details || '') ? ` · <b style="color:var(--gold);">${esc(String(b.details).split(' · ').slice(0, 2).join(' · '))}</b>` : ''}</span>
-            ${b.payment_link_url ? `<div style="margin-top:6px;"><a href="${/^https:\/\//.test(b.payment_link_url) ? esc(b.payment_link_url) : '#'}" target="_blank" rel="noopener" style="color:var(--gold-soft); font-size:12px;">Payment link ↗</a></div>` : ''}
-          </div>
-          <div class="actions">
-            <button class="btn-go${b.status === 'confirmed' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'confirmed', ${jsArg(b.email)}, ${jsArg(b.tour_name)}, ${Number(b.tour_id) || 'null'}, ${Math.max(1, parseInt(b.travelers, 10) || 1)})">Confirm</button>
-            <button class="btn-wait${b.status === 'pending' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'pending', ${jsArg(b.email)}, ${jsArg(b.tour_name)})">Pending</button>
-            <button class="btn-stop${b.status === 'declined' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'declined', ${jsArg(b.email)}, ${jsArg(b.tour_name)})">Decline</button>
-            ${b.payment_status !== 'paid' ? `<button class="btn-paid" onclick="markBookingPaid(${b.id})">Mark Paid</button>` : ''}
-            <button class="btn-delete" onclick="deleteBooking(${b.id}, ${jsArg(b.tour_name)})">Delete</button>
-          </div>
-        </div>
-      `).join('');
-    } catch (err) {
-      list.innerHTML = '<p style="color:#f19a9a;">Could not load bookings: ' + esc(err.message) + '</p>';
-    }
-  }
-
-  async function deleteBooking(id, tourName) {
-    if (!confirm('Delete booking request "' + tourName + '"? This cannot be undone.')) return;
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${id}`, {
-        method: 'DELETE',
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${await getAccessToken()}`,
-          Prefer: 'return=representation'
-        }
-      });
-      if (!res.ok) throw new Error('Status ' + res.status);
-      const deleted = await res.json();
-      if (!deleted.length) throw new Error('not allowed (check delete permission in Supabase)');
-      showBookingStatus('Booking request deleted.', true);
-      loadBookings();
-    } catch (err) {
-      showBookingStatus('Could not delete: ' + err.message, false);
-    }
-  }
-
-  // COMMISSION_RATE (15%) and publicPrice() come from tours-data.js, so the
-  // amount charged always matches the per-person price shown on the site.
-
-  async function createPaymentLink(amount, description, buyerEmail, referenceId) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/create-payment-link`, {
-      method: 'POST',
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${await getAccessToken()}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ amount, currency: 'JPY', description, buyerEmail, referenceId })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error ? JSON.stringify(data.error) : 'Payment link request failed');
-    return data; // { url, orderId, id }
-  }
-
-  // =================== BOOKING EMAILS ===================
   const AEX_MAIL = {
     navy: '#15213D', gold: '#C9A961', text: '#1F2937', muted: '#6B7280', line: '#E7E2D6', bg: '#F5F3EC'
   };
@@ -1684,19 +1591,9 @@
        <p>Aphelion Expeditions<br>パートナーサポートチーム / Partner Support Team</p>`);
   }
 
-  function bookingRef(id) { return 'AEX-' + String(id).padStart(4, '0'); }
   function fmtYen(n) { return '¥' + Math.round(Number(n) || 0).toLocaleString('ja-JP'); }
-  function fmtLongDate(d) {
-    if (!d) return '—';
-    const x = new Date(d + (String(d).length <= 10 ? 'T00:00:00' : ''));
-    return isNaN(x) ? esc(d) : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
-  }
   function mailLines(v) {
     return String(v || '').split(/\r?\n/).map(x => x.replace(/^[-•*·]\s*/, '').trim()).filter(Boolean);
-  }
-  function mailList(v) {
-    const l = mailLines(v);
-    return l.length ? '<ul style="margin:6px 0 0; padding-left:18px;">' + l.map(x => `<li style="margin:2px 0;">${esc(x)}</li>`).join('') + '</ul>' : '';
   }
   function mailRow(label, value) {
     if (value == null || value === '') return '';
@@ -1739,182 +1636,9 @@
     return rows && rows[0] ? rows[0] : null;
   }
 
-  async function sendBookingEmails(id, status, ctx) {
-    const b = await fetchOne(`bookings?select=*&id=eq.${id}`) || {};
-    const tourId = b.tour_id || ctx.tourId;
-    const t = tourId ? (await fetchOne(`tours?select=*&id=eq.${tourId}`) || {}) : {};
-    const p = t.partner_id ? (await fetchOne(`partners?select=email,company_name,contact_person&id=eq.${t.partner_id}`) || {}) : {};
-    const ref = bookingRef(id);
-    const tourName = (t.title ? t.title + (b.option_name ? ' — ' + b.option_name : '') : '') || b.tour_name || ctx.tourName || 'your tour';
-    const guests = Number(b.travelers || ctx.travelers || 1);
-    const agencyEmail = b.email || ctx.email;
-    const agency = b.company || '';
-    const chosenOpt = (Array.isArray(t.options) ? t.options : []).find(o => o && o.name === b.option_name);
-    const unit = Number(chosenOpt && chosenOpt.price ? chosenOpt.price : t.price) || 0;
-    const total = ctx.chargeTotal || (unit ? publicPrice(unit) * guests : 0);
-    const program = Array.isArray(t.day_program) ? t.day_program.filter(x => x && x.activity) : [];
-    const startTime = program.length && program[0].time ? program[0].time : '';
-    const programHtml = program.length
-      ? '<table style="width:100%; border-collapse:collapse;">' + program.map(x => `<tr><td style="padding:4px 10px 4px 0; color:${AEX_MAIL.gold}; font-weight:700; width:60px; vertical-align:top;">${esc(x.time || '')}</td><td style="padding:4px 0;">${esc(x.activity)}</td></tr>`).join('') + '</table>'
-      : '';
-
-    if (status === 'declined') {
-      const html = mailLayout('BOOKING UPDATE · ' + ref,
-        'We are sorry — this date is not available',
-        `<p>Dear ${esc(agency || 'partner')},</p>
-         <p>Thank you for your request for <strong>${esc(tourName)}</strong> on <strong>${fmtLongDate(b.requested_date)}</strong> for ${guests} ${guests === 1 ? 'guest' : 'guests'}. Unfortunately we cannot confirm it this time.</p>
-         <p>We would be glad to suggest another date or a similar experience. Simply reply to this email, or browse our catalogue:</p>
-         <p style="margin:18px 0;"><a href="https://aphelionexpeditions.com/tours.html" style="display:inline-block; background:${AEX_MAIL.navy}; color:#fff; text-decoration:none; padding:12px 22px; border-radius:24px; font-size:13px; font-weight:700; letter-spacing:1px;">VIEW ALL EXPERIENCES</a></p>
-         <p>Kind regards,<br>Aphelion Expeditions</p>`, '');
-      await sendNotificationEmail(agencyEmail, `Booking ${ref} — ${tourName}: date not available`, html);
-      return;
-    }
-
-    // ---- Confirmed: agency ----
-    const details = '<table style="width:100%; border-collapse:collapse; margin-top:18px;">' +
-      mailRow('Booking reference', ref) +
-      mailRow('Experience', esc(tourName)) +
-      mailRow('Date', fmtLongDate(b.requested_date) + (startTime ? ', start ' + esc(startTime) : '')) +
-      mailRow('Guests', guests + (guests === 1 ? ' guest' : ' guests')) +
-      mailRow('Booked by', esc(agency)) +
-      mailRow('Duration', esc(t.duration || '')) +
-      mailRow('Meeting point', esc(t.meeting_point || '')) +
-      mailRow('Price', unit ? `${fmtYen(publicPrice(unit))} × ${guests} = <span style="color:${AEX_MAIL.navy};">${fmtYen(total)}</span><div style="font-weight:400; font-size:12px; color:${AEX_MAIL.muted};">JPY, consumption tax included</div>` : '') +
-      mailRow('Your notes', esc(b.details || '')) +
-      '</table>';
-    const payment = ctx.paymentLinkUrl
-      ? `<p>Please complete the payment of <strong>${fmtYen(total)}</strong> to finalise the booking:</p>
-         <p style="margin:14px 0;"><a href="${ctx.paymentLinkUrl}" style="display:inline-block; background:${AEX_MAIL.gold}; color:${AEX_MAIL.navy}; text-decoration:none; padding:12px 22px; border-radius:24px; font-size:13px; font-weight:700; letter-spacing:1px;">PAY NOW</a></p>`
-      : `<p>We will send you the payment details separately.</p>`;
-    const agencyHtml = mailLayout('CONFIRMED · ' + ref,
-      'Your booking is confirmed',
-      `<p>Dear ${esc(agency || 'partner')},</p>
-       <p>We are pleased to confirm your booking for <strong>${esc(tourName)}</strong> for <strong>${guests} ${guests === 1 ? 'guest' : 'guests'}</strong> on <strong>${fmtLongDate(b.requested_date)}</strong>. Please find all details below.</p>`,
-      details +
-      mailSection('Programme', programHtml) +
-      mailSection('Included', mailList(t.included)) +
-      mailSection('Not included', mailList(t.not_included)) +
-      mailSection('Good to know', mailList(t.important_info)) +
-      mailSection('Plan B (bad weather)', t.plan_b ? esc(t.plan_b) : '') +
-      mailSection('Payment', payment) +
-      mailSection('Cancellation policy',
-        `<ul style="margin:6px 0 0; padding-left:18px;">
-           ${window.AEX_CANCEL.get(b.cancellation_policy || t.cancellation_policy).lines.map(x => `<li>${esc(x)}</li>`).join('')}
-         </ul>
-         <p style="font-size:12px; color:${AEX_MAIL.muted};">If weather makes the experience unsafe, the listed Plan B is offered at the same price, or the booking is fully refunded.</p>`) +
-      mailSection('Before the tour',
-        `<p>Please reply to this email with the participants' names and the contact of the group leader for the day. For any change, always quote <strong>${ref}</strong>.</p>`) +
-      `<p style="margin-top:24px;">Thank you for choosing Aphelion Expeditions.<br>Kind regards,<br><strong>Aphelion Expeditions</strong></p>`);
-    await sendNotificationEmail(agencyEmail, `Booking confirmed ${ref} — ${tourName}, ${fmtLongDate(b.requested_date)}, ${guests} ${guests === 1 ? 'guest' : 'guests'}`, agencyHtml);
-
-    // ---- Confirmed: partner (provider) ----
-    if (p.email) {
-      const payout = unit ? partnerPayout(publicPrice(unit)) * guests : 0;
-      const partnerHtml = mailLayout('NEW BOOKING · ' + ref,
-        'New confirmed booking',
-        `<p>Dear ${esc(p.contact_person || p.company_name || 'partner')},</p>
-         <p>A travel agency has booked <strong>${esc(tourName)}</strong> through Aphelion Expeditions. Please reserve this date.</p>`,
-        '<table style="width:100%; border-collapse:collapse; margin-top:18px;">' +
-          mailRow('Booking reference', ref) +
-          mailRow('Experience', esc(tourName)) +
-          mailRow('Date', fmtLongDate(b.requested_date) + (startTime ? ', start ' + esc(startTime) : '')) +
-          mailRow('Guests', guests + (guests === 1 ? ' guest' : ' guests')) +
-          mailRow('Agency', esc(agency)) +
-          mailRow('Special requests', esc(b.details || '')) +
-          mailRow('Your payout', payout ? `${fmtYen(payout)}<div style="font-weight:400; font-size:12px; color:${AEX_MAIL.muted};">85% of ${fmtYen(total)} · paid at the end of the following month</div>` : '') +
-        '</table>' +
-        mailSection('Next steps',
-          `<p>Participants' names and the group leader's contact for the day will follow before the tour. Please contact us — not the agency directly — about any change, quoting <strong>${ref}</strong>.</p>`) +
-        `<p style="margin-top:24px;">Thank you,<br><strong>Aphelion Expeditions</strong><br>partners@aphelionexpeditions.com</p>`);
-      await sendNotificationEmail(p.email, `New booking ${ref} — ${tourName}, ${fmtLongDate(b.requested_date)}, ${guests} ${guests === 1 ? 'guest' : 'guests'}`, partnerHtml);
-    }
-  }
-
-  async function setBookingStatus(id, status, email, tourName, tourId, travelers) {
-    try {
-      let paymentPatch = {};
-      let paymentLinkUrl = null;
-      let chargeTotal = null;
-
-      if (PAYMENTS_ENABLED && status === 'confirmed' && tourId) {
-        try {
-          const tRes = await fetch(`${SUPABASE_URL}/rest/v1/tours?select=price,options&id=eq.${tourId}`, {
-            headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${await getAccessToken()}` }
-          });
-          const tours = await tRes.json();
-          // Tour with options: charge the price of the option the agency chose.
-          const bk = await fetchOne(`bookings?select=option_name&id=eq.${id}`) || {};
-          const chosen = (Array.isArray(tours[0]?.options) ? tours[0].options : []).find(o => o && o.name === bk.option_name);
-          const basePrice = chosen && chosen.price ? chosen.price : tours[0]?.price;
-          if (basePrice) {
-            // Prices are in yen, which has no smaller unit, so round to a whole yen.
-            const total = publicPrice(basePrice) * (travelers || 1);
-            const link = await createPaymentLink(total, `Aphelion Expeditions — ${tourName}`, email, 'booking-' + id);
-            paymentLinkUrl = link.url;
-            chargeTotal = total;
-            paymentPatch = {
-              charge_amount: total,
-              payment_link_url: link.url,
-              square_order_id: link.orderId || null,
-              payment_status: 'unpaid'
-            };
-          }
-        } catch (linkErr) {
-          console.error('Could not create payment link:', linkErr);
-          showBookingStatus('Booking confirmed, but payment link failed: ' + linkErr.message, false);
-        }
-      }
-
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${await getAccessToken()}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify({ status, ...paymentPatch })
-      });
-      if (!res.ok) throw new Error('Status ' + res.status);
-      showBookingStatus('Booking status updated to "' + status + '".', true);
-
-      if (status === 'confirmed' || status === 'declined') {
-        // Detailed emails: agency gets a full confirmation (or a polite decline),
-        // the partner gets the booking details for the confirmed tour.
-        try {
-          await sendBookingEmails(id, status, { email, tourName, tourId, travelers, paymentLinkUrl, chargeTotal });
-        } catch (mailErr) {
-          console.error('Booking email failed:', mailErr);
-          showBookingStatus('Status updated, but the email could not be prepared: ' + mailErr.message, false);
-        }
-      }
-
-      loadBookings();
-    } catch (err) {
-      showBookingStatus('Could not update: ' + err.message, false);
-    }
-  }
-
-  async function markBookingPaid(id) {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${await getAccessToken()}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
-        },
-        body: JSON.stringify({ payment_status: 'paid' })
-      });
-      if (!res.ok) throw new Error('Status ' + res.status);
-      showBookingStatus('Booking marked as paid.', true);
-      loadBookings();
-    } catch (err) {
-      showBookingStatus('Could not update: ' + err.message, false);
-    }
-  }
 </script>
+<script src="bookings-common.js"></script>
+<script src="admin-bookings.js"></script>
 <script src="admin-docs.js"></script>
 <script src="admin-tabs.js"></script>
 <script src="admin-live.js"></script>

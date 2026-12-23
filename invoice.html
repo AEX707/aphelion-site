@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Invoice — Aphelion Expeditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background:#EFF1F5; }
+  .inv { background:#fff; color:#1F2937; max-width:800px; margin:30px auto; padding:48px; border-radius:14px; font-size:14px; line-height:1.6; }
+  .inv h1 { font-size:34px; margin:0; color:#15213D; } .inv-top { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:30px; }
+  .inv table { width:100%; border-collapse:collapse; margin:20px 0; } .inv th { text-align:left; font-size:12px; color:#6B7280; } .inv th, .inv td { padding:10px 8px; border-bottom:1px solid #E7E2D6; vertical-align:top; } .inv .r { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .inv-sum { margin-left:auto; max-width:360px; } .inv-sum div { display:flex; justify-content:space-between; gap:20px; padding:6px 0; } .inv-sum .now { font-size:20px; font-weight:700; color:#15213D; border-top:2px solid #15213D; }
+  .inv-bank { background:#F5F3EC; border-radius:10px; padding:16px 18px; margin-top:24px; white-space:pre-line; overflow-wrap:anywhere; } .inv-tools { max-width:800px; margin:24px auto 0; display:flex; gap:10px; padding:0 16px; }
+  .inv-test { background:#FDE68A; color:#15213D; padding:10px 14px; border-radius:10px; font-weight:700; margin-bottom:20px; text-align:center; }
+  @media (max-width:700px) { .inv { margin:16px; padding:22px; overflow-x:auto; } }
+  @media print { body { background:#fff; } .inv { margin:0; padding:0; max-width:none; } .inv-tools { display:none; } }
+</style>
+</head>
+<body>
+<div class="inv-tools"><a href="my-bookings.html" class="btn btn-outline" id="back">← Back</a><button type="button" class="btn btn-primary" onclick="window.print()">Download PDF</button></div>
+<div class="inv" id="inv">Loading…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="bookings-common.js"></script>
+<script>
+  // Invoices are in English on purpose (one document, same text for every reader).
+  (async () => {
+    const { esc, yen, ref, rpc } = window.BK, box = document.getElementById('inv'), id = parseInt(new URLSearchParams(location.search).get('id'), 10);
+    const day = d => new Date(d + 'T00:00:00+09:00').toLocaleDateString('en-GB', { timeZone: 'Asia/Tokyo', day: 'numeric', month: 'long', year: 'numeric' });
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) { location.href = 'login.html?next=' + encodeURIComponent('invoice.html?id=' + (id || '')); return; }
+    if (/admin/.test(document.referrer)) document.getElementById('back').href = 'admin.html#bookings';
+    let v = null;
+    try { v = id ? await rpc('booking_invoice', { p_id: id }) : null; } catch (e) {}
+    if (!v) { box.textContent = 'Invoice not found.'; return; }
+    document.title = 'Invoice ' + v.number;
+    const s = v.issuer, now = v.amount - v.paid_amount, all = v.full_amount - v.paid_amount;
+    box.innerHTML = (v.is_test ? '<div class="inv-test">TEST — not a real invoice, please do not pay</div>' : '') + `
+      <div class="inv-top"><div><h1>Invoice</h1><div>No. <b>${esc(v.number)}</b></div><div>Date: ${day(new Date(v.created_at).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }))}</div><div>Please pay by: <b>${day(v.due_on)}</b></div></div>
+        <div style="text-align:right;"><b>${esc(s.name || 'Aphelion Expeditions')}</b><br>${esc(s.address || '').replace(/\n/g, '<br>')}${s.registration_no ? '<br>Registration No. ' + esc(s.registration_no) : ''}<br>info@aphelionexpeditions.com</div></div>
+      <div>Bill to: <b>${esc(v.company || '')}</b><br>${esc(v.email)}</div>
+      <table><thead><tr><th>Booking</th><th>Experience</th><th>Guests</th><th class="r">Price</th><th class="r">Due now</th></tr></thead><tbody>
+      ${(v.items || []).map(i => `<tr><td>${ref(i.booking_id)}</td><td>${esc(i.tour)}<br><span style="color:#6B7280;">${day(i.date)}</span></td><td>${i.children && Number(i.child_unit_price) !== Number(i.unit_price) ? `${i.guests - i.children} × ${yen(i.unit_price)}<br>${i.children} × ${yen(i.child_unit_price)} (child)` : `${i.guests} × ${yen(i.unit_price)}`}</td><td class="r">${yen(i.total)}</td>
+        <td class="r">${yen(i.amount)}${Number(i.full_amount) > Number(i.amount) && i.balance_due_on ? `<br><span style="color:#6B7280; font-size:12px;">balance ${yen(i.full_amount - i.amount)}<br>by ${day(i.balance_due_on)}</span>` : ''}</td></tr>`).join('')}</tbody></table>
+      <div class="inv-sum">${Number(v.paid_amount) > 0 ? `<div><span>Already paid</span><span>${yen(v.paid_amount)}</span></div>` : ''}<div class="now"><span>${v.status === 'paid' ? 'Paid' : 'To pay now'}</span><span>${v.status === 'paid' ? '✓' : yen(now)}</span></div>
+        ${v.status === 'open' && all > now ? `<div><span>or everything at once (one transfer)</span><span>${yen(all)}</span></div>` : ''}</div>
+      <p style="font-size:12px; color:#6B7280;">All amounts in Japanese yen, consumption tax included.</p>
+      ${v.status === 'open' ? `<div class="inv-bank"><b>Bank transfer</b>\n${esc(s.bank || (v.is_test ? '[bank details are not filled in yet]' : 'Please ask us for the bank details.'))}\n\nReference: <b>${esc(v.number)}</b>\n<span style="font-size:12px; color:#6B7280;">All bank charges are paid by the sender (OUR). The booking is confirmed when the payment arrives.</span></div>` : ''}`;
+  })();
+</script>
+</body>
+</html>

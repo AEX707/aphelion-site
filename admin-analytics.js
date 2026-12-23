@@ -9,6 +9,7 @@
 // Prices already include Aphelion's commission (COMMISSION_RATE in tours-data.js, 15% — Partner Terms v2.1).
 
 (function () {
+  const DONE = ['confirmed', 'completed', 'no_show']; // bookings that count as turnover
   const AN = { bookings: [], tours: [], partners: [], reviews: [], searches: null, period: 30 };
 
   const CATEGORY_LABELS = {
@@ -56,7 +57,7 @@
       // Searches that found nothing — only after the SQL step has been run.
       let searches = null;
       try { searches = await get('search_log?select=*&order=created_at.desc&limit=2000'); } catch (err) { searches = null; }
-      Object.assign(AN, { bookings, tours, partners, reviews, searches });
+      Object.assign(AN, { bookings: bookings.filter(b => !b.is_test), tours, partners, reviews, searches });
       render();
     } catch (err) {
       box.innerHTML = '<p style="color:#f19a9a;">Could not load analytics: ' + e(err.message) + '</p>';
@@ -81,6 +82,7 @@
     AN.partners.forEach(p => { partnerById[p.id] = p; });
 
     const amountOf = b => {
+      if (Number(b.total_amount)) return Number(b.total_amount);
       if (Number(b.charge_amount)) return Number(b.charge_amount);
       const t = tourById[b.tour_id];
       return t ? Number(t.price || 0) * Number(b.travelers || 1) : 0;
@@ -90,8 +92,8 @@
       const p = t && t.partner_id ? partnerById[t.partner_id] : null;
       return {
         b, t, p,
-        confirmed: b.status === 'confirmed',
-        declined: b.status === 'declined',
+        confirmed: DONE.includes(b.status),
+        declined: ['declined', 'expired', 'cancelled'].includes(b.status),
         pending: !b.status || b.status === 'pending',
         paid: b.payment_status === 'paid',
         guests: Number(b.travelers || 0),
@@ -111,7 +113,7 @@
       ['Declined', num(rows.filter(r => r.declined).length), ''],
       ['Guests (confirmed)', num(sum(conf, r => r.guests)), ''],
       ['Turnover (confirmed)', yen(turnover), `paid: ${yen(sum(conf.filter(r => r.paid), r => r.amount))}`],
-      (() => { const cr = (typeof COMMISSION_RATE !== 'undefined' ? COMMISSION_RATE : 0.15); const p = Math.round(cr * 100); return [`Aphelion income · ${p}%`, yen(turnover * cr), `partners' ${100 - p}%: ${yen(turnover * (1 - cr))}`]; })()
+      (() => { const income = sum(conf, r => r.amount * (Number(r.b.commission_rate) || 0)); return ['Aphelion income', yen(income), `partners: ${yen(turnover - income)}`]; })()
     ];
 
     // ---- Requests per month, last 12 months ----
@@ -123,7 +125,7 @@
     }
     AN.bookings.forEach(b => {
       const m = months.find(x => x.key === String(b.created_at || '').slice(0, 7));
-      if (m) { m.total++; if (b.status === 'confirmed') m.confirmed++; }
+      if (m) { m.total++; if (DONE.includes(b.status)) m.confirmed++; }
     });
     const maxM = Math.max(1, ...months.map(m => m.total));
 
@@ -217,10 +219,10 @@
       <div class="an-card">
         <h3>By partner company</h3>
         <p class="an-note">Who receives the bookings · sorted by turnover</p>
-        ${byPartner.length ? `<div class="an-scroll"><table class="an-table"><thead><tr><th>Company</th><th class="r">Tours</th><th class="r">Requests</th><th class="r">Confirmed</th><th class="r">Declined</th><th class="r">Guests</th><th class="r">Turnover</th><th class="r">Partner 90%</th><th class="r">Rating</th></tr></thead><tbody>
+        ${byPartner.length ? `<div class="an-scroll"><table class="an-table"><thead><tr><th>Company</th><th class="r">Tours</th><th class="r">Requests</th><th class="r">Confirmed</th><th class="r">Declined</th><th class="r">Guests</th><th class="r">Turnover</th><th class="r">Partner receives</th><th class="r">Rating</th></tr></thead><tbody>
           ${byPartner.map(g => {
             const pid = g.rows[0].p ? g.rows[0].p.id : null;
-            return `<tr><td>${e(g.label)}</td><td class="r">${pid ? toursOfPartner(pid) : '—'}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r${g.declined ? ' warn' : ''}">${g.declined}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td><td class="r">${yen(g.amount * 0.9)}</td><td class="r">${pid ? ratingOfPartner(pid) : '—'}</td></tr>`;
+            return `<tr><td>${e(g.label)}</td><td class="r">${pid ? toursOfPartner(pid) : '—'}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r${g.declined ? ' warn' : ''}">${g.declined}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td><td class="r">${yen(sum(g.rows.filter(r => r.confirmed), r => r.amount * (1 - (Number(r.b.commission_rate) || 0))))}</td><td class="r">${pid ? ratingOfPartner(pid) : '—'}</td></tr>`;
           }).join('')}</tbody></table></div>` : empty}
       </div>
 

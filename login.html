@@ -144,6 +144,7 @@
       try {
         const r = await supabaseClient.from('agencies').select('id,status').eq('id', data.user.id).maybeSingle();
         isAgency = !!(r && r.data);
+        try { if (isAgency) localStorage.setItem('aex_agency', '1'); else localStorage.removeItem('aex_agency'); } catch (e) {} // shows "My bookings" in the menu
         if (isAgency && r.data.status !== 'approved') {
           try { sessionStorage.setItem('aex_agency_pending', '1'); } catch (e) {}
         }

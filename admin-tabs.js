@@ -116,6 +116,7 @@
   // ---- red counters: what is waiting for you in each tab ----
   function count(pane) {
     let n = pane.querySelectorAll('.admin-list .status-pill.pending, .admin-list .status-pill.edited').length;
+    pane.querySelectorAll('[data-waiting]').forEach(x => { n += Number(x.dataset.waiting) || 0; });
     pane.querySelectorAll('.doc-badge').forEach(b => { if (/received/i.test(b.textContent)) n++; });
     return n;
   }

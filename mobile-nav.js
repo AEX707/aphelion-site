@@ -13,6 +13,15 @@ document.addEventListener('DOMContentLoaded', function () {
     a.textContent = login.textContent.trim() || 'Partner Login';
     nav.appendChild(a);
   }
+  // Travel agencies who have signed in on this device: a way back to their bookings.
+  let agency = false;
+  try { agency = localStorage.getItem('aex_agency') === '1'; } catch (e) {}
+  if (agency && !nav.querySelector('a[href="my-bookings.html"]')) {
+    const a = document.createElement('a');
+    a.href = 'my-bookings.html';
+    a.textContent = 'My bookings';
+    nav.appendChild(a);
+  }
   btn.setAttribute('aria-expanded', 'false');
   function setOpen(open) {
     nav.classList.toggle('nav-open', open);
