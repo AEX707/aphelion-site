@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>請求書 / Invoice — Aphelion Expeditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background:#EFF1F5; }
+  .inv { background:#fff; color:#1F2937; max-width:800px; margin:30px auto; padding:48px; border-radius:14px; font-size:14px; line-height:1.6; }
+  .inv h1 { font-size:34px; margin:0; color:#15213D; } .inv-top { display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:30px; }
+  .inv table { width:100%; border-collapse:collapse; margin:20px 0; } .inv th { text-align:left; font-size:12px; color:#6B7280; } .inv th, .inv td { padding:10px 8px; border-bottom:1px solid #E7E2D6; vertical-align:top; } .inv .r { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .inv-sum { margin-left:auto; max-width:360px; } .inv-sum div { display:flex; justify-content:space-between; gap:20px; padding:6px 0; } .inv-sum .now { font-size:20px; font-weight:700; color:#15213D; border-top:2px solid #15213D; }
+  .inv-bank { background:#F5F3EC; border-radius:10px; padding:16px 18px; margin-top:24px; white-space:pre-line; overflow-wrap:anywhere; } .inv-tools { max-width:800px; margin:24px auto 0; display:flex; gap:10px; padding:0 16px; }
+  .inv-test { background:#FDE68A; color:#15213D; padding:10px 14px; border-radius:10px; font-weight:700; margin-bottom:20px; text-align:center; }
+  @media (max-width:700px) { .inv { margin:16px; padding:22px; overflow-x:auto; } }
+  @media print { body { background:#fff; } .inv { margin:0; padding:0; max-width:none; } .inv-tools { display:none; } }
+  .inv h1 { letter-spacing:6px; } .inv small { color:#6B7280; font-weight:400; }
+  .pi-form { max-width:800px; margin:24px auto 0; background:#fff; border-radius:14px; padding:26px 30px; } .pi-form h2 { margin:0 0 6px; font-size:22px; color:#15213D; } .pi-form p { font-size:14px; color:#4B5563; }
+  .pi-form label { display:block; margin-top:14px; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; color:#374151; } .pi-form input, .pi-form textarea { width:100%; margin-top:6px; } .pi-form small { font-weight:400; color:#6B7280; }
+  .pi-form .btn { margin-top:20px; } .pi-msg { max-width:800px; margin:20px auto 0; padding:14px 18px; border-radius:10px; font-size:14px; background:#DCFCE7; color:#14532D; } .pi-msg.err { background:#FEE2E2; color:#7F1D1D; } .pi-msg:empty { display:none; }
+  @media (max-width:860px) { .pi-form, .pi-msg { margin-left:16px; margin-right:16px; } } @media print { .pi-form, .pi-msg { display:none; } }
+</style>
+</head>
+<body>
+<div class="inv-tools"><a href="partner-dashboard.html#bookings" class="btn btn-outline" id="back">← 戻る / Back</a><button type="button" class="btn btn-outline" onclick="window.print()">PDF</button></div>
+<div class="pi-msg" id="msg" role="status"></div>
+<form class="pi-form" id="form" style="display:none;">
+  <h2>請求書を作成 / Create your invoice</h2>
+  <p>金額は明細から自動で入力されます。下の請求書をご確認のうえ、送信してください。<br>The amounts come from your statement. Check the invoice below, then send it.</p>
+  <label>会社名・屋号・お名前 / Your company or name<input name="issuer_name" maxlength="200" required></label>
+  <label>住所 / Address<textarea name="issuer_address" rows="2" maxlength="500" required></textarea></label>
+  <label>登録番号（適格請求書発行事業者の方のみ） / Registration number (only if registered)<input name="registration_no" placeholder="T1234567890123" maxlength="30"><small>登録がない場合は空欄のままで結構です。 / Leave empty if you are not registered.</small></label>
+  <label>お振込先 / Bank account<textarea name="bank_details" rows="3" maxlength="1000" required></textarea><small>銀行名、支店名、口座種別、口座番号、口座名義（カタカナ） / Bank, branch, account type, number, holder</small></label>
+  <label>請求書番号 / Invoice number<input name="number" maxlength="40" required></label>
+  <button type="submit" class="btn btn-primary" id="send">Aphelionに送信 / Send to Aphelion</button>
+</form>
+<div class="inv" id="inv">Loading…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="bookings-common.js"></script>
+<script>
+  // Partner invoice (請求書) for one monthly statement. Always Japanese + English, one text for every reader.
+  (async () => {
+    const { esc, yen, ref, rpc } = window.BK, box = document.getElementById('inv'), form = document.getElementById('form'), msg = document.getElementById('msg');
+    const id = parseInt(new URLSearchParams(location.search).get('payout'), 10);
+    const day = d => { const [y, m, x] = d.split('-').map(Number); return `${y}年${m}月${x}日`; };
+    const lines = v => esc(v || '').replace(/\n/g, '<br>');
+    const say = (text, bad) => { msg.textContent = text; msg.className = 'pi-msg' + (bad ? ' err' : ''); if (text) scrollTo({ top: 0 }); };
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) { location.href = 'login.html?next=' + encodeURIComponent('partner-invoice.html?payout=' + (id || '')); return; }
+    let v = null;
+
+    function show() {
+      const f = v.figures, last = new Date(Date.UTC(+v.month.slice(0, 4), +v.month.slice(5, 7), 0)).toISOString().slice(0, 10), reg = !!v.registration_no;
+      document.title = '請求書 ' + v.number;
+      box.innerHTML = (v.is_test ? '<div class="inv-test">TEST ・ テスト（実際の請求書ではありません）</div>' : '') + `
+        <div class="inv-top"><div><h1>請求書</h1><small>Invoice</small><div style="margin-top:10px;">請求書番号 / No. <b>${esc(v.number)}</b></div><div>発行日 / Date: ${day(v.issued_on)}</div><div>対象期間 / Period: ${day(v.month)}〜${day(last)}</div><div>お支払期限 / Due: <b>${day(v.due_on)}</b></div></div>
+          <div style="text-align:right;"><b>${esc(v.issuer_name || '—')}</b><br>${lines(v.issuer_address)}${reg ? `<br>登録番号 ${esc(v.registration_no)}` : ''}</div></div>
+        <div style="font-size:17px;"><b>${esc(v.recipient.name)}</b> 御中</div><div>${lines(v.recipient.address)}</div>
+        <div style="margin:22px 0 4px; font-size:22px; color:#15213D;">ご請求金額 / Amount due <b>${yen(f.amount)}</b>${Number(f.taxed) ? ' <small>（税込 / tax included）</small>' : ''}</div>
+        <table><thead><tr><th>実施日 / Date</th><th>内容 / Service</th><th>人数 / Guests</th><th class="r">金額 / Amount</th></tr></thead><tbody>
+        ${(f.lines || []).map(l => `<tr><td>${esc(l.date.replace(/-/g, '/'))}</td><td>${l.taxed ? '' : `${l.no_show ? 'キャンセル料（無連絡不参加）/ No-show' : 'キャンセル料 / Cancellation fee'} ※<br>`}${esc(l.tour)}<br><small>${ref(l.booking_id)}</small></td><td>${esc(l.guests)}</td><td class="r">${yen(l.amount)}</td></tr>`).join('')}</tbody></table>
+        <div class="inv-sum" style="max-width:460px;">
+          ${Number(f.taxed) ? `<div><span>10%対象（税込） / 10% taxable</span><span>${yen(f.taxed)}</span></div>${reg ? `<div><span>うち消費税額（10%） / of which tax</span><span>${yen(f.tax)}</span></div>` : ''}` : ''}
+          ${Number(f.untaxed) ? `<div><span>※ 消費税対象外 / not taxable</span><span>${yen(f.untaxed)}</span></div>` : ''}
+          <div><span>Aphelion手数料（税込） / commission</span><span>−${yen(f.commission)}</span></div>
+          <div class="now"><span>ご請求金額 / Amount due</span><span>${yen(f.amount)}</span></div></div>
+        <div class="inv-bank"><b>お振込先 / Bank account</b>\n${esc(v.bank_details || '—')}</div>`;
+    }
+
+    try { v = id ? await rpc('partner_invoice', { p_payout: id }) : null; } catch (e) {}
+    if (!v) { box.textContent = '明細が見つかりません。 / Statement not found.'; return; }
+    if (!v.mine) document.getElementById('back').href = 'admin.html#bookings';
+    show();
+    if (v.status === 'sent') { if (v.mine) say('この請求書は送信済みです。 / This invoice has been sent.'); return; }
+    if (!v.mine) { say('The partner has not sent this invoice yet. This is only the draft.', true); return; }
+    if (v.return_reason) say('修正をお願いします / Please correct: ' + v.return_reason, true);
+    form.style.display = '';
+    const names = ['issuer_name', 'issuer_address', 'registration_no', 'bank_details', 'number'];
+    names.forEach(n => { form.elements[n].value = v[n] || ''; });
+    form.addEventListener('input', () => { names.forEach(n => { v[n] = form.elements[n].value.trim(); }); show(); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('send'); btn.disabled = true;
+      try {
+        await rpc('partner_invoice_send', { p_payout: id, p_number: v.number, p_name: v.issuer_name, p_address: v.issuer_address, p_registration_no: v.registration_no || null, p_bank: v.bank_details });
+        v = await rpc('partner_invoice', { p_payout: id }); show(); form.style.display = 'none';
+        say('送信しました。ありがとうございます。 / Sent. Thank you!');
+      } catch (err) { say(window.BK.t(err.message), true); }
+      btn.disabled = false;
+    });
+  })();
+</script>
+</body>
+</html>

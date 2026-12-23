@@ -6,6 +6,7 @@ Disallow: /configurator.html
 Disallow: /reset-password.html
 Disallow: /my-bookings.html
 Disallow: /invoice.html
+Disallow: /partner-invoice.html
 Disallow: /booking-confirmed.html
 
 Sitemap: https://aphelionexpeditions.com/sitemap.xml

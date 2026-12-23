@@ -40,12 +40,12 @@
   async function load() {
     const mine = ++loading;
     try {
-      const [bookings, invoices, items, payments, payouts, events, partners, settings, banks, tours] = await Promise.all([
+      const [bookings, invoices, items, payments, payouts, events, partners, settings, banks, tours, partnerInvoices] = await Promise.all([
         read('bookings', '*', 'created_at'), read('booking_invoices', '*', 'id'), read('booking_invoice_items'), read('booking_payments', '*', 'id'),
         read('booking_payouts', '*', 'month'), read('booking_events', '*', 'id'), read('partners', 'id,company_name'), read('booking_settings'),
-        read('partner_bank_accounts'), read('tours', 'id,plan_b')]);
+        read('partner_bank_accounts'), read('tours', 'id,plan_b'), read('partner_invoices')]);
       if (mine !== loading) return;
-      D = { bookings, invoices, items, payments, payouts, events, settings: settings[0] || {},
+      D = { partnerInvoices: Object.fromEntries(partnerInvoices.map(i => [i.payout_id, i])), bookings, invoices, items, payments, payouts, events, settings: settings[0] || {},
         partners: Object.fromEntries(partners.map(p => [p.id, p.company_name])), banks: Object.fromEntries(banks.map(b => [b.partner_id, b.details])),
         planB: new Set(tours.filter(t => (t.plan_b || '').trim()).map(t => t.id)) };
       render();
@@ -93,12 +93,14 @@
   }
 
   function payoutCard(p) {
+    const inv = D.partnerInvoices[p.id];
     return `<div class="bk-card"><div class="bk-top"><span class="bk-pill ${p.status === 'paid' ? 'confirmed' : 'accepted'}">${p.status === 'paid' ? 'Paid' : 'To pay'}</span>${p.is_test ? '<span class="bk-pill test">TEST</span>' : ''}<span>${esc(p.month.slice(0, 7))}</span></div>
       <h4>${esc(D.partners[p.partner_id] || 'partner')} · ${yen(p.amount)}</h4>
       <div class="bk-facts"><span>Bookings <b>${yen(p.gross)}</b></span><span>Our commission <b>${yen(p.commission)}</b></span><span>${p.status === 'paid' ? 'Paid on' : 'Pay by'} <b>${esc(day(p.status === 'paid' ? p.paid_on : p.due_on))}</b></span></div>
       <div class="bk-note">🏦 ${D.banks[p.partner_id] ? esc(D.banks[p.partner_id]) : 'No bank account yet. The partner can add it in the dashboard, tab “Bookings”.'}</div>
       <table class="bk-table"><tbody>${p.lines.map(l => `<tr><td>${ref(l.booking_id)}</td><td>${esc(l.date)}</td><td>${esc(l.tour)}</td><td class="r">${yen(l.gross)}</td><td class="r"><b>${yen(l.amount)}</b></td></tr>`).join('')}</tbody></table>
-      ${p.status === 'open' ? `<div class="bk-buttons"><button type="button" class="go" data-do="payout" data-payout="${p.id}">Payout sent</button></div>` : ''}</div>`;
+      <div class="bk-note">🧾 ${!inv ? 'The partner has not sent an invoice yet.' : inv.status === 'sent' ? `Invoice <b>${esc(inv.number)}</b> received ${esc(moment(inv.sent_at))}${inv.registration_no ? ' · ' + esc(inv.registration_no) : ' · no registration number'}` : `Invoice sent back: ${esc(inv.return_reason)}`}</div>
+      <div class="bk-buttons">${inv && inv.status === 'sent' ? `<a href="partner-invoice.html?payout=${Number(p.id)}">Partner invoice</a><button type="button" data-do="returnInvoice" data-payout="${p.id}">Send back for correction</button>` : ''}${p.status === 'open' ? `<button type="button" class="go" data-do="payout" data-payout="${p.id}">Payout sent</button>` : ''}</div></div>`;
   }
 
   function render() {
@@ -199,6 +201,12 @@
       if (!v) return;
       await rpc('booking_payout_paid', { p_id: p.id, p_paid_on: v.on });
       return 'Saved. The partner gets a message.';
+    },
+    async returnInvoice(_, btn) {
+      const v = await ask({ title: 'Send the invoice back?', html: '<p>The partner corrects it and sends it again.</p>', fields: [{ name: 'why', label: 'What to correct (the partner sees it)', type: 'textarea', required: true }], ok: 'Send back' });
+      if (!v) return;
+      await rpc('partner_invoice_return', { p_payout: Number(btn.dataset.payout), p_reason: v.why });
+      return 'Sent back to the partner.';
     },
     async messages(b) {
       const rows = D.events.filter(e => b ? e.booking_id === b.id || (e.invoice_id && invoicesOf(b).some(v => v.id === e.invoice_id)) : e.status === 'failed');

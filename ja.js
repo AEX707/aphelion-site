@@ -2,6 +2,16 @@
 // Edit the text on the right to change a translation. Keep the English on the left exactly as on the page.
 window.AEX_I18N = window.AEX_I18N || {};
 window.AEX_I18N["ja"] = {
+ "Create invoice": "請求書を作成",
+ "Invoice sent": "請求書送信済み",
+ "Correct the invoice": "請求書を修正",
+ "Please correct your invoice and send it again.": "請求書の修正をお願いします。修正後、再度お送りください。",
+ "No payouts yet. On the 1st of each month you get a statement here and can send us your invoice with one button. We pay by the end of the month.": "お支払いはまだありません。毎月1日に明細が表示され、ボタン一つで請求書を送信できます。月末までにお支払いします。",
+ "This invoice has already been sent.": "この請求書はすでに送信済みです。",
+ "Please fill in the invoice number, your name and your address.": "請求書番号、お名前、住所をご入力ください。",
+ "Please fill in your bank account.": "お振込先をご入力ください。",
+ "The registration number is T and 13 digits.": "登録番号はTと13桁の数字です。",
+ "You have already used this invoice number.": "この請求書番号はすでに使用されています。",
  "children": "うち子ども",
  "Could not load your bookings.": "予約を読み込めませんでした。",
  "The agency asks for a change. Present booking:": "旅行会社から変更の希望があります。現在の予約：",

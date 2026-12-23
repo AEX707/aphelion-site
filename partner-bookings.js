@@ -49,7 +49,9 @@
          <div class="bk-buttons"><button data-do="bank">${esc(t(D.bank ? 'Change' : 'Add bank account'))}</button></div></div>
        ${D.payouts.map(p => `<div class="bk-card"><div class="bk-top"><span class="bk-pill ${p.status === 'paid' ? 'confirmed' : 'pending'}">${esc(t(p.status === 'paid' ? 'Paid' : 'To be paid'))}</span>${p.is_test ? '<span class="bk-pill test">TEST</span>' : ''}<span>${esc(p.month.slice(0, 7))}</span></div>
          <h4>${yen(p.amount)}</h4><div class="bk-note">${p.status === 'paid' ? esc(t('Paid on')) + ' ' + esc(day(p.paid_on)) : esc(t('We pay by')) + ' ' + esc(day(p.due_on))}</div>
-         <table class="bk-table"><tbody>${p.lines.map(l => `<tr><td>${ref(l.booking_id)}</td><td>${esc(l.date)}</td><td>${esc(l.tour)}</td><td class="r">${yen(l.gross)}</td><td class="r"><b>${yen(l.amount)}</b></td></tr>`).join('')}</tbody></table></div>`).join('') || `<p class="empty">${esc(t('No payouts yet. Bookings of one month are paid by the end of the next month.'))}</p>`}` +
+         <table class="bk-table"><tbody>${p.lines.map(l => `<tr><td>${ref(l.booking_id)}</td><td>${esc(l.date)}</td><td>${esc(l.tour)}</td><td class="r">${yen(l.gross)}</td><td class="r"><b>${yen(l.amount)}</b></td></tr>`).join('')}</tbody></table>
+         ${p.invoice === 'returned' ? `<div class="bk-next">${esc(t('Please correct your invoice and send it again.'))}</div>` : ''}
+         <div class="bk-buttons"><a href="partner-invoice.html?payout=${Number(p.id)}"${p.invoice === 'sent' ? '' : ' class="go"'}>${p.invoice === 'sent' ? '✓ ' : ''}${esc(t(p.invoice === 'sent' ? 'Invoice sent' : p.invoice === 'returned' ? 'Correct the invoice' : 'Create invoice'))}</a></div></div>`).join('') || `<p class="empty">${esc(t('No payouts yet. On the 1st of each month you get a statement here and can send us your invoice with one button. We pay by the end of the month.'))}</p>`}` +
       (past.length ? `<details style="margin-top:26px;"><summary style="cursor:pointer; font-weight:600;">${esc(t('Past and closed'))} (${past.length})</summary><div style="margin-top:12px;">${past.map(card).join('')}</div></details>` : '');
   }
 

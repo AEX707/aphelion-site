@@ -130,7 +130,7 @@
   async function connect() {
     if (channel) return;
     const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session) return;
+    if (!session || channel) return;       // another call may have connected meanwhile
     try { supabaseClient.realtime.setAuth(session.access_token); } catch (e) {}
     channel = supabaseClient.channel('admin-live');
     Object.keys(RELOAD).forEach(table => {
@@ -146,6 +146,7 @@
       if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
         // try again a bit later
         const c = channel; channel = null;
+        if (!c) return;                    // closing it reports CLOSED once more
         try { supabaseClient.removeChannel(c); } catch (e) {}
         setTimeout(connect, 15000);
       }
