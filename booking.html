@@ -197,7 +197,7 @@
     const opts = tourOptions(), o = opts.find(x => x.name === document.getElementById('tourOption').value);
     const adult = opts.length ? (o && o.price) : tour.price, child = (o ? o.child_price : (opts.length ? null : tour.child_price));
     const n = Number(document.getElementById('travelers').value) || 0, c = Math.min(n, Number(document.getElementById('children').value) || 0);
-    const kid = child != null ? child : adult, total = adult != null ? adult * (n - c) + kid * c : null;
+    const kid = child != null ? child : adult, total = adult != null ? (o && o.per_group ? adult : adult * (n - c) + kid * c) : null;
     document.getElementById('priceLine').textContent = total ? '¥' + Math.round(total).toLocaleString('ja-JP') : '';
   }
 

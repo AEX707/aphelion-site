@@ -229,6 +229,7 @@
   function itemTotal(x, guests) {
     const adult = itemPrice(x), o = itemOption(x), c = tripChildren(guests);
     if (adult == null) return 0;
+    if (o && o.per_group) return adult;
     const kid = o ? o.child_price : (tourOpts(TOURS[x.id]).length ? null : TOURS[x.id].child_price);
     return adult * (guests - c) + (kid != null ? Number(kid) : adult) * c;
   }
@@ -305,7 +306,7 @@
               <div class="trip-meta"><span class="tour-code">${tourCode(t)}</span>${esc(t.location || '')}</div>
               <a href="tour.html?id=${t.id}" class="trip-title">${esc(t.title)}</a>
               ${tourOpts(t).length ? `<select class="trip-option" aria-label="Option" onchange="moveItem(${t.id}, 'option', this.value)" style="margin:6px 0 2px; max-width:100%;${itemOption(x) ? '' : ' border-color:#E0482D;'}"><option value="">${esc(tr('Choose an option'))}</option>${tourOpts(t).map(o => `<option value="${esc(o.name)}"${itemOption(x) && itemOption(x).name === o.name ? ' selected' : ''}>${esc(o.name)}${o.price != null ? ' — ' + yen(o.price) : ''}</option>`).join('')}</select>` : ''}
-              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = <b>${yen(itemTotal(x, guests))}</b>` : ''}</div>
+              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${itemOption(x) && itemOption(x).per_group ? `${yen(itemPrice(x))} ${tr(itemOption(x).unit === 'room' ? 'per room' : 'per group')} · 👥 ${guests}` : `${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = <b>${yen(itemTotal(x, guests))}</b>`}` : ''}</div>
             </div>
             <div class="trip-ctrl">
               <select aria-label="Day" onchange="moveItem(${t.id}, 'day', this.value)">${dayOpts}</select>
@@ -353,7 +354,7 @@
               <h4>${esc(itemTitle(x))}</h4>
               <p>${esc(desc.length > 320 ? desc.slice(0, 320) + '…' : desc)}</p>
               ${t.meeting_point || t.location ? `<p class="ps-meet">📍 ${esc(t.meeting_point || t.location)}</p>` : ''}
-              ${showPrices ? `<p class="ps-price">${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = ${yen(itemTotal(x, guests))}</p>` : ''}
+              ${showPrices ? `<p class="ps-price">${itemOption(x) && itemOption(x).per_group ? `${yen(itemPrice(x))} ${tr(itemOption(x).unit === 'room' ? 'per room' : 'per group')} · 👥 ${guests}` : `${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = ${yen(itemTotal(x, guests))}`}</p>` : ''}
             </div>
           </div>`;
         }).join('')}</div>`;

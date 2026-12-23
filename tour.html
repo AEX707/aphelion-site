@@ -434,10 +434,10 @@
                   ${tour.location ? `<li>📍 ${esc(tour.location)}</li>` : ''}
                 </ul>
                 ${priceHtml(tour)}
-                ${tour.price != null ? '<div class="td-per">per person</div>' : '<div class="td-per">Net prices are shown to registered travel agencies.</div>'}
+                ${tour.price != null ? (tourOpts.length && tourOpts.every(o => o.per_group) ? `<div class="td-per">${tourOpts.every(o => o.unit === 'room') ? 'per room' : 'per group'}</div>` : '<div class="td-per">per person</div>') : '<div class="td-per">Net prices are shown to registered travel agencies.</div>'}
                 ${tourOpts.length ? `<div class="td-opts" role="radiogroup" aria-label="Options">
                   <div class="td-opts-head">${esc(window.AEX_t ? window.AEX_t('Choose an option') : 'Choose an option')}</div>
-                  ${tourOpts.map((o, i) => `<label class="td-opt"><input type="radio" name="tourOpt" value="${esc(o.name)}" onchange="chooseOption(${i})"${(window.AEX_SELECTED_OPT || {})[tour.id] === o.name ? ' checked' : ''}><span class="td-opt-name">${esc(o.name)}</span>${o.price != null ? `<span class="td-opt-price">${esc(yenTxt(publicPrice(o.price)))}${o.child_price != null ? `<small>${esc(window.AEX_t ? window.AEX_t('Child') : 'Child')} ${esc(yenTxt(publicPrice(o.child_price)))}</small>` : ''}</span>` : ''}</label>`).join('')}
+                  ${tourOpts.map((o, i) => `<label class="td-opt"><input type="radio" name="tourOpt" value="${esc(o.name)}" onchange="chooseOption(${i})"${(window.AEX_SELECTED_OPT || {})[tour.id] === o.name ? ' checked' : ''}><span class="td-opt-name">${esc(o.name)}</span>${o.price != null ? `<span class="td-opt-price">${esc(yenTxt(publicPrice(o.price)))}${o.per_group ? `<small>${esc(window.AEX_t ? window.AEX_t(o.unit === 'room' ? 'per room' : 'per group') : (o.unit === 'room' ? 'per room' : 'per group'))}${o.max_guests ? ' · 👥 ' + Number(o.max_guests) : ''}</small>` : (o.child_price != null && Number(o.child_price) !== Number(o.price) ? `<small>${esc(window.AEX_t ? window.AEX_t('Child') : 'Child')} ${esc(yenTxt(publicPrice(o.child_price)))}</small>` : '')}</span>` : ''}</label>`).join('')}
                 </div>` : ''}
                 ${priceOptions.length ? `<ul class="td-prices">${priceOptions.map(o => `<li><span>${esc(o.label)}</span><strong>${esc(o.value)}</strong></li>`).join('')}</ul>` : ''}
                 <a href="booking.html?id=${tour.id}" class="btn btn-primary td-book-btn" onclick="openBooking(event)">Request This Tour</a>
