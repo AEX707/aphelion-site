@@ -50,6 +50,17 @@ function pricesVisible(list) {
   return (list || _toursCache || []).some(t => t.price != null);
 }
 
+// Partner-written text is shown on pages: escape it, so it can never become code.
+function safeText(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// Photo address for style="background-image:url('...')": web addresses only, no quotes or brackets.
+function safeImageUrl(u) {
+  const s = String(u || '');
+  if (!/^https?:\/\//i.test(s)) return '';
+  return safeText(s.replace(/['"()\\<>\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')));
+}
+
 // Price block for tour cards: the price, or "sign in to see net prices".
 function priceHtml(t) {
   if (t.price == null) {
