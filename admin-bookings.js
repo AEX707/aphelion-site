@@ -94,10 +94,11 @@
 
   function payoutCard(p) {
     const inv = D.partnerInvoices[p.id];
+    const bank = inv && inv.status === 'sent' ? inv.bank_details : D.banks[p.partner_id];
     return `<div class="bk-card"><div class="bk-top"><span class="bk-pill ${p.status === 'paid' ? 'confirmed' : 'accepted'}">${p.status === 'paid' ? 'Paid' : 'To pay'}</span>${p.is_test ? '<span class="bk-pill test">TEST</span>' : ''}<span>${esc(p.month.slice(0, 7))}</span></div>
       <h4>${esc(D.partners[p.partner_id] || 'partner')} · ${yen(p.amount)}</h4>
       <div class="bk-facts"><span>Bookings <b>${yen(p.gross)}</b></span><span>Our commission <b>${yen(p.commission)}</b></span><span>${p.status === 'paid' ? 'Paid on' : 'Pay by'} <b>${esc(day(p.status === 'paid' ? p.paid_on : p.due_on))}</b></span></div>
-      <div class="bk-note">🏦 ${D.banks[p.partner_id] ? esc(D.banks[p.partner_id]) : 'No bank account yet. The partner can add it in the dashboard, tab “Bookings”.'}</div>
+      <div class="bk-note">🏦 ${bank ? esc(bank) : 'No bank account yet. The partner writes it on the invoice or adds it in the dashboard, tab “Bookings”.'}</div>
       <table class="bk-table"><tbody>${p.lines.map(l => `<tr><td>${ref(l.booking_id)}</td><td>${esc(l.date)}</td><td>${esc(l.tour)}</td><td class="r">${yen(l.gross)}</td><td class="r"><b>${yen(l.amount)}</b></td></tr>`).join('')}</tbody></table>
       <div class="bk-note">🧾 ${!inv ? 'The partner has not sent an invoice yet.' : inv.status === 'sent' ? `Invoice <b>${esc(inv.number)}</b> received ${esc(moment(inv.sent_at))}${inv.registration_no ? ' · ' + esc(inv.registration_no) : ' · no registration number'}` : `Invoice sent back: ${esc(inv.return_reason)}`}</div>
       <div class="bk-buttons">${inv && inv.status === 'sent' ? `<a href="partner-invoice.html?payout=${Number(p.id)}">Partner invoice</a><button type="button" data-do="returnInvoice" data-payout="${p.id}">Send back for correction</button>` : ''}${p.status === 'open' ? `<button type="button" class="go" data-do="payout" data-payout="${p.id}">Payout sent</button>` : ''}</div></div>`;

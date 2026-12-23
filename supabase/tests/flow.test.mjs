@@ -399,7 +399,7 @@ test('partner invoice: one button per statement, figures from the statement, rig
   assert.deepEqual([f.taxed, f.tax, f.untaxed, f.commission, f.amount], [30000, 2727, 40000, 10500, 59500]);
   assert.equal(f.taxed + f.untaxed - f.commission, f.amount); assert.equal(f.lines.reduce((s, l) => s + l.amount, 0), p.gross);
   assert.equal(d.status, 'draft');
-  const send = (u, o = {}) => { const x = { n: 'A-1', name: 'Test KK', addr: 'Tokyo', reg: 'Ｔ１２３４-5678 90123', bank: 'Bank 123', ...o }; return call(u, 'partner_invoice_send', p.id, x.n, x.name, x.addr, x.reg, x.bank); };
+  const send = (u, o = {}) => { const x = { n: 'A-1', name: 'Test KK', addr: 'Tokyo', reg: 'Ｔ１２３４-5678 90123', bank: 'Bank 123', save: true, ...o }; return call(u, 'partner_invoice_send', p.id, x.n, x.name, x.addr, x.reg, x.bank, x.save); };
   assert.equal(await call(P2, 'partner_invoice', p.id), null); assert.equal(await call(AG1, 'partner_invoice', p.id), null);
   for (const u of [P2, AG1, ADMIN]) await assert.rejects(send(u), /not found/);
   await assert.rejects(call(null, 'partner_invoice', p.id), /permission denied/);
@@ -412,5 +412,11 @@ test('partner invoice: one button per statement, figures from the statement, rig
   await call(ADMIN, 'partner_invoice_return', p.id, 'Wrong address'); assert.equal((await call(P1, 'partner_invoice', p.id)).return_reason, 'Wrong address');
   await send(P1, { reg: null, addr: 'Kyoto' }); const again = await call(P1, 'partner_invoice', p.id);
   assert.deepEqual([again.status, again.registration_no, again.issuer_address, again.return_reason], ['sent', null, 'Kyoto', null]);
-  assert.deepEqual((await root(`select audience from booking_events where kind like 'partner_invoice%' order by id`)).map(x => x.audience), ['team', 'partner', 'team']);
+  // the partner decides whether the details are kept
+  const kept = () => root('select details, invoice_address from partner_bank_accounts where partner_id = $1', [P1]);
+  assert.equal(d.save, true); assert.deepEqual(await kept(), [{ details: 'Bank 123', invoice_address: 'Kyoto' }]); assert.equal(again.save, true);
+  await call(ADMIN, 'partner_invoice_return', p.id, 'Once more'); await send(P1, { addr: 'Osaka', save: false });
+  const last = await call(P1, 'partner_invoice', p.id);
+  assert.deepEqual([await kept(), last.save, last.issuer_address, last.bank_details], [[], false, 'Osaka', 'Bank 123']);
+  assert.deepEqual((await root(`select audience from booking_events where kind like 'partner_invoice%' order by id`)).map(x => x.audience), ['team', 'partner', 'team', 'partner', 'team']);
 });

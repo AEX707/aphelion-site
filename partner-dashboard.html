@@ -616,6 +616,7 @@
     if (error || !profile) {
       document.getElementById('companyNameOut').textContent = session.user.email;
       document.getElementById('statusOut').textContent = 'No profile found';
+      document.getElementById('partnerBookings').textContent = 'This login has no partner profile. Please log out and sign in with the partner account.';
       return;
     }
     // Invited partner? Link the listings Aphelion prepared for them.

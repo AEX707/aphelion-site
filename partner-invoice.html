@@ -22,6 +22,7 @@
   .inv h1 { letter-spacing:6px; } .inv small { color:#6B7280; font-weight:400; }
   .pi-form { max-width:800px; margin:24px auto 0; background:#fff; border-radius:14px; padding:26px 30px; } .pi-form h2 { margin:0 0 6px; font-size:22px; color:#15213D; } .pi-form p { font-size:14px; color:#4B5563; }
   .pi-form label { display:block; margin-top:14px; font-size:13px; font-weight:600; text-transform:none; letter-spacing:0; color:#374151; } .pi-form input, .pi-form textarea { width:100%; margin-top:6px; } .pi-form small { font-weight:400; color:#6B7280; }
+  .pi-form .pi-save { display:flex; gap:10px; align-items:flex-start; margin-top:20px; } .pi-form .pi-save input { width:20px; height:20px; margin:0; flex:none; } .pi-save small { display:block; margin-top:4px; }
   .pi-form .btn { margin-top:20px; } .pi-msg { max-width:800px; margin:20px auto 0; padding:14px 18px; border-radius:10px; font-size:14px; background:#DCFCE7; color:#14532D; } .pi-msg.err { background:#FEE2E2; color:#7F1D1D; } .pi-msg:empty { display:none; }
   @media (max-width:860px) { .pi-form, .pi-msg { margin-left:16px; margin-right:16px; } } @media print { .pi-form, .pi-msg { display:none; } }
 </style>
@@ -37,6 +38,7 @@
   <label>登録番号（適格請求書発行事業者の方のみ） / Registration number (only if registered)<input name="registration_no" placeholder="T1234567890123" maxlength="30"><small>登録がない場合は空欄のままで結構です。 / Leave empty if you are not registered.</small></label>
   <label>お振込先 / Bank account<textarea name="bank_details" rows="3" maxlength="1000" required></textarea><small>銀行名、支店名、口座種別、口座番号、口座名義（カタカナ） / Bank, branch, account type, number, holder</small></label>
   <label>請求書番号 / Invoice number<input name="number" maxlength="40" required></label>
+  <label class="pi-save"><input type="checkbox" name="save"> <span>この内容を保存し、次回から自動で入力する / Save my details for the next invoice<small>チェックを外すと、名前・住所・登録番号・お振込先は保存されず、保存済みの内容も削除されます。 / Untick: your name, address, registration number and bank account are not kept, and saved details are deleted.</small></span></label>
   <button type="submit" class="btn btn-primary" id="send">Aphelionに送信 / Send to Aphelion</button>
 </form>
 <div class="inv" id="inv">Loading…</div>
@@ -83,12 +85,13 @@
     form.style.display = '';
     const names = ['issuer_name', 'issuer_address', 'registration_no', 'bank_details', 'number'];
     names.forEach(n => { form.elements[n].value = v[n] || ''; });
+    form.elements.save.checked = v.save;
     form.addEventListener('input', () => { names.forEach(n => { v[n] = form.elements[n].value.trim(); }); show(); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const btn = document.getElementById('send'); btn.disabled = true;
       try {
-        await rpc('partner_invoice_send', { p_payout: id, p_number: v.number, p_name: v.issuer_name, p_address: v.issuer_address, p_registration_no: v.registration_no || null, p_bank: v.bank_details });
+        await rpc('partner_invoice_send', { p_payout: id, p_number: v.number, p_name: v.issuer_name, p_address: v.issuer_address, p_registration_no: v.registration_no || null, p_bank: v.bank_details, p_save: form.elements.save.checked });
         v = await rpc('partner_invoice', { p_payout: id }); show(); form.style.display = 'none';
         say('送信しました。ありがとうございます。 / Sent. Thank you!');
       } catch (err) { say(window.BK.t(err.message), true); }
