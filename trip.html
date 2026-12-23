@@ -64,8 +64,12 @@
               <input type="date" id="tStart">
             </div>
             <div class="form-group">
-              <label for="tGuests">Number of guests</label>
+              <label for="tGuests">Number of guests (with children)</label>
               <input type="number" id="tGuests" min="1" value="2">
+            </div>
+            <div class="form-group">
+              <label for="tChildren">of these, children</label>
+              <input type="number" id="tChildren" min="0" value="0">
             </div>
           </div>
         </div>
@@ -113,7 +117,7 @@
             <textarea id="tNotes" rows="3" placeholder="Dietary needs, mobility, language, hotel area…"></textarea>
           </div>
           <button type="button" class="btn btn-primary trip-wide" id="tSend" onclick="sendTrip()">Send request for the whole trip</button>
-          <p class="trip-hint">Each partner confirms their part; you receive one confirmation for the trip.</p>
+          <p class="trip-hint">Each partner confirms their part; you receive one invoice for the whole trip.</p>
           <p class="trip-hint">By sending a request you accept the <a href="booking-terms.html" target="_blank" rel="noopener" style="text-decoration:underline;">Booking Terms</a>.</p>
         </div>
       </aside>
@@ -177,8 +181,8 @@
     t.fields = Object.assign({}, t.fields, { [name]: value });
     saveTrip(t);
   }
-  ['tStart', 'tGuests', 'tBrand', 'tCompany', 'tEmail', 'tNotes'].forEach(id => {
-    document.getElementById(id).addEventListener('input', e => { saveField(id, e.target.value); if (id === 'tStart' || id === 'tGuests') render(); });
+  ['tStart', 'tGuests', 'tChildren', 'tBrand', 'tCompany', 'tEmail', 'tNotes'].forEach(id => {
+    document.getElementById(id).addEventListener('input', e => { saveField(id, e.target.value); if (['tStart', 'tGuests', 'tChildren'].includes(id)) render(); });
   });
   document.getElementById('tShowPrices').addEventListener('change', e => saveField('tShowPrices', e.target.checked));
 
@@ -219,6 +223,14 @@
     const o = itemOption(x);
     const p = o && o.price != null ? o.price : TOURS[x.id].price;
     return p == null ? null : Number(p);
+  }
+  const tripChildren = guests => Math.min(guests, Math.max(0, Number(document.getElementById('tChildren').value) || 0));
+  // Price of one stop for the whole group, children at their own price where the listing has one.
+  function itemTotal(x, guests) {
+    const adult = itemPrice(x), o = itemOption(x), c = tripChildren(guests);
+    if (adult == null) return 0;
+    const kid = o ? o.child_price : (tourOpts(TOURS[x.id]).length ? null : TOURS[x.id].child_price);
+    return adult * (guests - c) + (kid != null ? Number(kid) : adult) * c;
   }
   function itemTitle(x) {
     const o = itemOption(x);
@@ -293,7 +305,7 @@
               <div class="trip-meta"><span class="tour-code">${tourCode(t)}</span>${esc(t.location || '')}</div>
               <a href="tour.html?id=${t.id}" class="trip-title">${esc(t.title)}</a>
               ${tourOpts(t).length ? `<select class="trip-option" aria-label="Option" onchange="moveItem(${t.id}, 'option', this.value)" style="margin:6px 0 2px; max-width:100%;${itemOption(x) ? '' : ' border-color:#E0482D;'}"><option value="">${esc(tr('Choose an option'))}</option>${tourOpts(t).map(o => `<option value="${esc(o.name)}"${itemOption(x) && itemOption(x).name === o.name ? ' selected' : ''}>${esc(o.name)}${o.price != null ? ' — ' + yen(o.price) : ''}</option>`).join('')}</select>` : ''}
-              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${yen(itemPrice(x))} × ${guests} = <b>${yen(itemPrice(x) * guests)}</b>` : ''}</div>
+              <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = <b>${yen(itemTotal(x, guests))}</b>` : ''}</div>
             </div>
             <div class="trip-ctrl">
               <select aria-label="Day" onchange="moveItem(${t.id}, 'day', this.value)">${dayOpts}</select>
@@ -307,7 +319,7 @@
     document.getElementById('tripDays').innerHTML = html;
     document.getElementById('routeMap').innerHTML = renderRouteMap(stops);
 
-    const total = items.reduce((s, x) => s + (itemPrice(x) || 0) * guests, 0);
+    const total = items.reduce((s, x) => s + itemTotal(x, guests), 0);
     const regions = [...new Set(stops.map(s => s.region).filter(Boolean))].map(k => AEX_REGIONS.find(r => r.key === k)).map(r => r.no + ' ' + tr(r.name));
     document.getElementById('tripSum').innerHTML = `
       <div><span>${tr('Experiences')}</span><b>${items.length}</b></div>
@@ -341,12 +353,12 @@
               <h4>${esc(itemTitle(x))}</h4>
               <p>${esc(desc.length > 320 ? desc.slice(0, 320) + '…' : desc)}</p>
               ${t.meeting_point || t.location ? `<p class="ps-meet">📍 ${esc(t.meeting_point || t.location)}</p>` : ''}
-              ${showPrices ? `<p class="ps-price">${yen(itemPrice(x))} × ${guests} = ${yen(itemPrice(x) * guests)}</p>` : ''}
+              ${showPrices ? `<p class="ps-price">${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = ${yen(itemTotal(x, guests))}</p>` : ''}
             </div>
           </div>`;
         }).join('')}</div>`;
     }
-    const total = items.reduce((s, x) => s + (itemPrice(x) || 0) * guests, 0);
+    const total = items.reduce((s, x) => s + itemTotal(x, guests), 0);
     document.getElementById('printSheet').innerHTML = `
       <div class="ps-head">
         <div class="ps-brand">${esc(brand)}</div>
@@ -377,6 +389,12 @@
     if (noOption.length) missing.push(tr('Choose an option') + ' (' + noOption.join(', ') + ')');
     if (missing.length) { err.textContent = tr('Please fill in: ') + missing.join(', '); err.style.display = 'block'; return; }
 
+    const token = await currentAccessToken();
+    if (!token || !pricesVisible(Object.values(TOURS))) {
+      err.innerHTML = esc(tr('Please sign in with your approved travel agency account to send the request. Your trip stays saved.')) + ' <a href="login.html?next=trip.html" style="text-decoration:underline;">' + esc(tr('Sign in as agency')) + '</a>';
+      err.style.display = 'block'; return;
+    }
+
     const items = orderedItems();
     const ref = 'T-' + Date.now().toString(36).slice(-5).toUpperCase();
     btn.disabled = true; btn.textContent = tr('Sending…');
@@ -390,17 +408,19 @@
           company, email,
           requested_date: isoDate(x.day),
           travelers: guests,
+          children: tripChildren(guests),
+          trip_ref: ref,
           details: `Trip ${ref} · stop ${i + 1} of ${items.length} · Day ${x.day} (${AEX_SLOT_LABELS[x.slot]})` + (notes ? ' · ' + notes : ''),
           status: 'pending'
         };
       });
       const res = await fetch(`${SUPABASE_URL}/rest/v1/bookings`, {
         method: 'POST',
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify(rows)
       });
-      if (!res.ok) throw new Error('Status ' + res.status);
-      ok.innerHTML = tr('Thank you! Your trip request has been received.') + ' <b>' + ref + '</b>';
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || 'Status ' + res.status);
+      ok.innerHTML = tr('Thank you! Your trip request has been received.') + ' <b>' + ref + '</b> · <a href="my-bookings.html" style="text-decoration:underline;">' + esc(tr('My bookings')) + '</a>';
       ok.style.display = 'block';
     } catch (e) {
       err.textContent = tr('Could not send your request. Please try again or email us directly.') + ' (' + e.message + ')';
@@ -412,7 +432,7 @@
 
   (async () => {
     const f = tripFields();
-    ['tStart', 'tGuests', 'tBrand', 'tCompany', 'tEmail', 'tNotes'].forEach(id => { if (f[id] != null) document.getElementById(id).value = f[id]; });
+    ['tStart', 'tGuests', 'tChildren', 'tBrand', 'tCompany', 'tEmail', 'tNotes'].forEach(id => { if (f[id] != null) document.getElementById(id).value = f[id]; });
     document.getElementById('tShowPrices').checked = !!f.tShowPrices;
     const list = await getTours();
     list.forEach(t => { TOURS[t.id] = t; });

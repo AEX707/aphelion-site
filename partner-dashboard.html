@@ -45,6 +45,7 @@
   .dash-tabs { display:flex; gap:6px; border-bottom:1px solid var(--border-soft); margin-bottom:28px; overflow-x:auto; }
   .dash-tab { background:none; border:0; border-bottom:2px solid transparent; padding:12px 18px; font:600 13px var(--sans); letter-spacing:.4px; text-transform:uppercase; color:var(--muted); cursor:pointer; white-space:nowrap; }
   .dash-tab.active { color:var(--wood); border-bottom-color:var(--gold); }
+  .bk-badge { align-self:center; margin-left:-12px; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#dc2626; color:#fff; font:800 11px/20px var(--sans); text-align:center; }
   .dash-pane { display:none; padding:0; }
   .dash-pane.active { display:block; }
 
@@ -227,6 +228,7 @@
 
     <div class="dash-tabs" role="tablist">
       <button class="dash-tab active" data-tab="overview" onclick="showTab('overview')">Overview</button>
+      <button class="dash-tab" data-tab="bookings" onclick="showTab('bookings')">Bookings</button><span id="bkBadge" class="bk-badge" style="display:none;" aria-label="Requests to answer"></span>
       <button class="dash-tab" data-tab="tours" onclick="showTab('tours')">My Tours</button>
       <button class="dash-tab" data-tab="account" onclick="showTab('account')">Account</button>
     </div>
@@ -280,6 +282,13 @@
         <p class="sub">Based on your tours right now</p>
         <ul class="tips" id="tipsList"></ul>
       </div>
+    </section>
+
+    <!-- ===== BOOKINGS (partner-bookings.js) ===== -->
+    <section class="dash-pane" id="pane-bookings">
+      <h2 style="font-size:26px;">Bookings</h2>
+      <div id="bkMsg" class="status-msg"></div>
+      <div id="partnerBookings"><p class="empty">Loading…</p></div>
     </section>
 
     <!-- ===== MY TOURS ===== -->
@@ -523,6 +532,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
 <script src="terms-version.js"></script>
+<script src="bookings-common.js"></script>
+<script src="partner-bookings.js"></script>
 <script>
   let currentUserId = null;
   let myTours = [];
@@ -600,7 +611,7 @@
     document.getElementById('loadingMsg').style.display = 'none';
     document.getElementById('dashContent').style.display = 'block';
     const startTab = (location.hash || '').replace('#', '');
-    if (['overview', 'tours', 'account'].includes(startTab)) showTab(startTab);
+    if (['overview', 'bookings', 'tours', 'account'].includes(startTab)) showTab(startTab);
 
     if (error || !profile) {
       document.getElementById('companyNameOut').textContent = session.user.email;
@@ -642,6 +653,7 @@
 
     await loadMyTours();
     loadStats();
+    loadPartnerBookings();
     loadBuyerAccess(profile);
   })();
 
@@ -787,10 +799,9 @@
     setText('kConf', s.bookings_confirmed || 0);
     setText('kConfSub', (s.bookings_pending || 0) + ' ' + tr('waiting for confirmation'));
     setText('kGuests', (s.guests_confirmed || 0).toLocaleString());
-    // Prices are agency prices with the 15% commission inside, so the
-    // partner's earnings are 85% of them.
-    setText('kEarn', yen(payoutOf(s.earnings_confirmed)));
-    setText('kEarnSub', tr('already paid') + ': ' + yen(payoutOf(s.earnings_paid)));
+    // Already the partner's own share, for the chosen options and after cancellations.
+    setText('kEarn', yen(s.payout_confirmed));
+    setText('kEarnSub', tr('already paid') + ': ' + yen(s.payout_paid));
     if (s.reviews_count) {
       setText('kRating', '★ ' + Number(s.rating_avg).toFixed(1));
       setText('kRatingSub', s.reviews_count + ' ' + tr('reviews'));

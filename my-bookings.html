@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>My Bookings — Aphelion Expeditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-content">
+    <span>For travel partners &amp; tour operators worldwide</span>
+    <span>partners@aphelionexpeditions.com</span>
+  </div>
+</div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo"><img src="logo-full-transparent.png" alt="Aphelion Expeditions" class="logo-full-img"></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="tours.html">Tours</a>
+      <a href="index.html#benefits">Why Us</a>
+    </nav>
+    <div class="navbar-right">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="partner.html" class="btn btn-primary">Become a Partner</a>
+    </div>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">For travel agencies</div>
+    <h1>My bookings</h1>
+    <p>Status, invoices, changes and cancellations in one place.</p>
+  </div>
+</section>
+
+<section class="form-page-section">
+  <div class="container" style="max-width:860px;">
+    <div class="success-message" id="mbOk"></div>
+    <div class="error-message" id="mbErr"></div>
+    <div id="mbList"><p style="color:var(--muted);">Loading…</p></div>
+    <p style="margin-top:28px;"><button type="button" class="btn btn-outline" id="mbLogout" style="display:none;">Log out</button></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><img src="logo-full-transparent.png" alt="Aphelion Expeditions" class="footer-logo-full-img"></div>
+        <p>Curated journeys for travel partners worldwide — beyond the horizon, beyond the ordinary.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="tours.html">All Tours</a>
+        <a href="index.html#benefits">Why Us</a>
+      </div>
+      <div>
+        <h3>Partners</h3>
+        <a href="partner.html">Become a Partner</a>
+        <a href="login.html">Partner Login</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="mailto:partners@aphelionexpeditions.com">partners@aphelionexpeditions.com</a>
+        <a href="mailto:info@aphelionexpeditions.com">info@aphelionexpeditions.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">© 2026 Aphelion Expeditions. All rights reserved.</div>
+      <div class="footer-legal"><a href="partner-terms.html">Partner Terms</a><a href="booking-terms.html">Booking Terms</a><a href="privacy-policy.html">Privacy Policy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="cancellation.js"></script>
+<script src="bookings-common.js"></script>
+<script>
+  const { t, esc, yen, ref, day, moment, pill, rpc, ask } = window.BK;
+  let D = null;
+  function say(text, ok) {
+    const a = document.getElementById('mbOk'), b = document.getElementById('mbErr');
+    a.style.display = b.style.display = 'none';
+    const el = ok ? a : b; el.textContent = text; el.style.display = 'block';
+  }
+  const guests = b => b.guests + ' ' + t(b.guests === 1 ? 'guest' : 'guests') + (b.children ? ' (' + t('children') + ': ' + b.children + ')' : '');
+
+  async function load() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) { location.href = 'login.html?next=my-bookings.html'; return; }
+    document.getElementById('mbLogout').style.display = '';
+    try { D = await rpc('my_bookings'); render(); }
+    catch (e) { document.getElementById('mbList').innerHTML = ''; say(t('Could not load your bookings.') + ' ' + e.message, false); }
+  }
+
+  function next(b, inv) {
+    const open = inv.find(v => v.status === 'open');
+    if (b.status === 'pending' && b.change_from) return t('We are asking the host about your change. Until then your booking stays valid:') + ' ' + day(b.change_from.requested_date) + ', ' + b.change_from.travelers + ' ' + t('guests');
+    if (b.status === 'pending') return t('The host answers by') + ' ' + moment(b.partner_due_at) + '.';
+    if (b.status === 'accepted' && open) return t('Available! Please pay by') + ' ' + day(open.due_on) + '. ' + t('The booking is confirmed when the payment arrives.');
+    if (b.status === 'accepted') return t('The host has accepted. We send one invoice when all hosts of your trip have answered.');
+    if (b.status === 'confirmed' && open) return t('Balance to pay by') + ' ' + day(open.due_on) + ': ' + yen(open.amount - open.paid_amount);
+    if (Number(b.refund_due) > 0) return t('Refund on its way:') + ' ' + yen(b.refund_due);
+    if (b.status === 'confirmed' && !b.guest_info) return t('Please add the names of your guests and a phone number for the day.');
+    return '';
+  }
+
+  function card(b) {
+    const inv = D.invoices.filter(v => (v.bookings || []).includes(b.id)), n = next(b, inv);
+    const can = ['pending', 'accepted', 'confirmed'].includes(b.status);
+    return `<div class="bk-card"><div class="bk-top">${pill(b.status)}${b.is_test ? '<span class="bk-pill test">TEST</span>' : ''}<span>${ref(b.id)}</span>${b.trip_ref ? `<span>· ${esc(b.trip_ref)}</span>` : ''}</div>
+      <h4>${esc(b.tour)}</h4>
+      <div class="bk-facts"><span>📅 <b>${esc(day(b.date))}</b>${b.start_time ? ' ' + esc(b.start_time) : ''}</span><span>👥 <b>${esc(guests(b))}</b></span><span>${esc(t('Price'))}: <b>${yen(b.total)}</b></span>${Number(b.paid) > 0 ? `<span>${esc(t('Paid'))}: <b>${yen(b.paid)}</b></span>` : ''}${Number(b.refunded) > 0 ? `<span>${esc(t('Refunded'))}: <b>${yen(b.refunded)}</b></span>` : ''}</div>
+      ${b.meeting_point ? `<div class="bk-note">📍 ${esc(b.meeting_point)}</div>` : ''}
+      ${b.guest_info ? `<div class="bk-note">🪪 ${esc(b.guest_info)}</div>` : ''}
+      ${n ? `<div class="bk-next">${esc(n)}</div>` : ''}
+      <div class="bk-buttons">
+        ${inv.map(v => `<a href="invoice.html?id=${v.id}"${v.status === 'open' ? ' class="go"' : ''}>${esc(t('Invoice'))} ${esc(v.number)}</a>`).join('')}
+        ${can ? `<button data-do="guests" data-id="${b.id}">${esc(t('Guest names'))}</button>` : ''}
+        ${b.status === 'accepted' || b.status === 'confirmed' ? `<button data-do="change" data-id="${b.id}">${esc(t('Change date or guests'))}</button>` : ''}
+        ${can ? `<button class="stop" data-do="cancel" data-id="${b.id}">${esc(t('Cancel booking'))}</button>` : ''}
+      </div></div>`;
+  }
+
+  function render() {
+    const open = D.bookings.filter(b => ['pending', 'accepted', 'confirmed'].includes(b.status)), past = D.bookings.filter(b => !open.includes(b));
+    open.sort((a, b) => a.date < b.date ? -1 : 1);
+    document.getElementById('mbList').innerHTML = (open.map(card).join('') || `<p style="color:var(--muted);">${esc(t('No open bookings.'))} <a href="tours.html" style="text-decoration:underline;">${esc(t('View all tours'))}</a></p>`) +
+      (past.length ? `<h3 style="margin:30px 0 12px;">${esc(t('Past and closed'))}</h3>${past.map(card).join('')}` : '');
+  }
+
+  const money = q => `<p>${esc(t('Refund'))}: <b>${yen(q.refund)}</b>${Number(q.fee) > 0 ? `<br>${esc(t('Not refundable under the cancellation policy'))}: <b>${yen(q.fee)}</b>` : ''}</p>`;
+  const DO = {
+    async guests(b) {
+      const v = await ask({ title: t('Guest names'), html: `<p>${esc(t('Names of the participants and the phone number of the group leader. The host sees them only after the booking is confirmed.'))}</p>`, fields: [{ name: 'x', label: t('Names and phone'), type: 'textarea', value: b.guest_info || '' }], ok: t('Save') });
+      if (!v) return;
+      await rpc('booking_guest_info', { p_id: b.id, p_text: v.x });
+      return t('Saved.');
+    },
+    async change(b) {
+      const v = await ask({ title: t('Change date or guests'), html: `<p>${esc(t('Fewer guests: changed at once, under the cancellation policy. A new date, time or more guests: we ask the host first, the present booking stays valid meanwhile.'))}</p>`,
+        fields: [{ name: 'date', label: t('Date'), type: 'date', value: b.date, required: true }, { name: 'time', label: t('Start time'), type: 'time', value: b.start_time && b.start_time.padStart(5, '0') || '' },
+          { name: 'guests', label: t('Number of guests (with children)'), type: 'number', min: 1, value: b.guests, required: true }, { name: 'children', label: t('of these, children'), type: 'number', min: 0, value: b.children }], ok: t('Send') });
+      if (!v) return;
+      const time = v.time && v.time !== (b.start_time || '').padStart(5, '0') ? v.time : null;
+      const r = await rpc('booking_change', { p_id: b.id, p_date: v.date, p_start_time: time, p_guests: Number(v.guests), p_children: Number(v.children || 0) });
+      return r === 'updated' ? t('The number of guests has been changed.') : t('Sent. We are asking the host.');
+    },
+    async cancel(b) {
+      const q = await rpc('booking_cancel_quote', { p_id: b.id });
+      const v = await ask({ title: t('Cancel this booking?'), html: `<p><b>${esc(b.tour)}</b><br>${esc(day(b.date))}</p>` + (Number(b.paid) > 0 ? money(q) : `<p>${esc(t('Nothing has been paid, so cancelling is free.'))}</p>`) +
+        `<ul style="padding-left:18px; font-size:13px; color:#6B7280;">${window.AEX_CANCEL.get(b.policy).lines.map(x => `<li>${esc(t(x))}</li>`).join('')}</ul>`,
+        fields: [{ name: 'why', label: t('Reason (optional)'), type: 'textarea' }], ok: t('Cancel booking'), cancel: t('Keep booking'), danger: true });
+      if (!v) return;
+      const r = await rpc('booking_cancel', { p_id: b.id, p_reason: v.why || null });
+      return t('The booking is cancelled.') + (Number(r.refund) > 0 ? ' ' + t('Refund') + ': ' + yen(r.refund) : '');
+    }
+  };
+  document.getElementById('mbList').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-do]');
+    if (!btn) return;
+    try { const done = await DO[btn.dataset.do](D.bookings.find(x => x.id === Number(btn.dataset.id))); if (done) { say(done, true); await load(); } }
+    catch (err) { say(err.message, false); }
+  });
+  document.getElementById('mbLogout').addEventListener('click', async () => { await supabaseClient.auth.signOut(); try { localStorage.removeItem('aex_agency'); } catch (e) {} location.href = 'index.html'; });
+  window.addEventListener('aex:languagechange', () => { if (D) render(); });
+  load();
+</script>
+<script src="mobile-nav.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
