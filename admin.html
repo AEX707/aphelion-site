@@ -663,18 +663,18 @@
     }
     list.innerHTML = shown.map(t => `
       <div class="admin-row">
-        <img src="${t.image || ''}" onerror="this.style.opacity=0.2">
+        <img src="${esc(t.image || '')}" onerror="this.style.opacity=0.2">
         <div class="info">
-          <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}&from=admin" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${t.title} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${t.status || 'approved'}">${t.status || 'approved'}</span>`} <span class="status-pill" title="Cancellation policy">↩ ${window.AEX_CANCEL.get(t.cancellation_policy).label}</span></h4>
-          <span>${t.location} · ${Array.isArray(t.options) && t.options.length ? 'options: ' + t.options.map(o => esc(o.name) + ' ¥' + Number(o.price).toLocaleString('ja-JP')).join(' / ') + ' · from ' : ''}¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${t.category}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
+          <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}&from=admin" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${esc(t.title)} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${esc(t.status || 'approved')}">${esc(t.status || 'approved')}</span>`} <span class="status-pill" title="Cancellation policy">↩ ${window.AEX_CANCEL.get(t.cancellation_policy).label}</span></h4>
+          <span>${esc(t.location)} · ${Array.isArray(t.options) && t.options.length ? 'options: ' + t.options.map(o => esc(o.name) + ' ¥' + Number(o.price).toLocaleString('ja-JP')).join(' / ') + ' · from ' : ''}¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${esc(t.category)}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
         </div>
         <div class="actions">
-          ${t.awaiting_partner ? '' : `<button class="btn-go${(t.status || 'approved') === 'approved' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'approved', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Approve</button>
-          <button class="btn-wait${t.status === 'pending' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'pending', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Pending</button>
-          <button class="btn-stop${t.status === 'rejected' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'rejected', ${t.partner_id ? `'${t.partner_id}'` : 'null'}, '${(t.title || '').replace(/'/g, "\\'")}')">Reject</button>`}
+          ${t.awaiting_partner ? '' : `<button class="btn-go${(t.status || 'approved') === 'approved' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'approved', ${t.partner_id ? jsArg(t.partner_id) : 'null'}, ${jsArg(t.title)})">Approve</button>
+          <button class="btn-wait${t.status === 'pending' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'pending', ${t.partner_id ? jsArg(t.partner_id) : 'null'}, ${jsArg(t.title)})">Pending</button>
+          <button class="btn-stop${t.status === 'rejected' ? ' is-current' : ''}" onclick="setTourStatus(${t.id}, 'rejected', ${t.partner_id ? jsArg(t.partner_id) : 'null'}, ${jsArg(t.title)})">Reject</button>`}
           ${t.partner_id ? `<button class="btn-edit" style="border-color:#C9A961; color:#8a6d2b;" onclick="openChangesDialog(${t.id})">✉ Request changes</button>` : ''}
-          <button class="btn-edit" onclick='editTour(${JSON.stringify(t).replace(/'/g, "&apos;")})'>Edit</button>
-          <button class="btn-delete" onclick="deleteTour(${t.id}, '${(t.title || '').replace(/'/g, "\\'")}')">Delete</button>
+          <button class="btn-edit" onclick="editTour(${esc(JSON.stringify(t))})">Edit</button>
+          <button class="btn-delete" onclick="deleteTour(${t.id}, ${jsArg(t.title)})">Delete</button>
         </div>
       </div>
     `).join('');
@@ -755,7 +755,7 @@
     const el = document.getElementById('f_photos_preview');
     el.innerHTML = editingImages.map((url, i) => `
       <div class="photo-thumb">
-        <img src="${url}" onerror="this.style.opacity=0.2" onclick="makeCover(${i})" title="${i === 0 ? 'Cover photo' : 'Click to make this the cover'}" style="cursor:pointer;${i === 0 ? ' outline:3px solid var(--gold); outline-offset:-3px;' : ''}">
+        <img src="${esc(url)}" onerror="this.style.opacity=0.2" onclick="makeCover(${i})" title="${i === 0 ? 'Cover photo' : 'Click to make this the cover'}" style="cursor:pointer;${i === 0 ? ' outline:3px solid var(--gold); outline-offset:-3px;' : ''}">
         <button type="button" onclick="removeEditingImage(${i})">&times;</button>
       </div>
     `).join('');
@@ -978,7 +978,7 @@
       const d = p.terms_accepted_at ? new Date(p.terms_accepted_at).toLocaleDateString('en-GB') : '';
       return `<span style="color:#5BB98C;">✓ Terms v${cur} accepted${d ? ' ' + d : ''}</span>`;
     }
-    const was = p.terms_version ? 'v' + p.terms_version : 'none';
+    const was = p.terms_version ? 'v' + esc(p.terms_version) : 'none';
     const mailed = p.terms_notified_version === cur ? ' · email sent' : '';
     return `<span style="color:#E0A82D;">⚠ Terms v${cur} not accepted yet (has ${was})${mailed}</span>`;
   }
@@ -994,7 +994,7 @@
     const todo = partners.filter(p => p.email && p.terms_version !== cur && p.terms_notified_version !== cur);
     const items = (PARTNER_TERMS_SUMMARY || []).map(x => `<li>${x}</li>`).join('');
     for (const p of todo) {
-      const html = `<p>Dear ${p.contact_person || p.company_name || 'Partner'},</p>
+      const html = `<p>Dear ${esc(p.contact_person || p.company_name || 'Partner')},</p>
         <p>We have updated the Aphelion Expeditions Partner Terms (version ${cur}). What changed:</p>
         <ul>${items}</ul>
         <p>Please log in to your partner dashboard and click <b>"I accept"</b> to confirm. You can read the full terms here: <a href="https://aphelionexpeditions.com/partner-terms.html">aphelionexpeditions.com/partner-terms.html</a></p>
@@ -1030,17 +1030,17 @@
       list.innerHTML = partners.map(p => `
         <div class="admin-row">
           <div class="info" style="cursor:pointer;" onclick="togglePartnerDetails('${p.id}')" title="Click to see partner details">
-            <h4>${p.company_name} <span class="status-pill ${p.status}">${p.status}</span></h4>
-            <span>${p.contact_person || ''} · ${p.email} · ${p.country || ''} · <span style="color:var(--gold-soft);">Details ▾</span></span>
+            <h4>${esc(p.company_name)} <span class="status-pill ${esc(p.status)}">${esc(p.status)}</span></h4>
+            <span>${esc(p.contact_person || '')} · ${esc(p.email)} · ${esc(p.country || '')} · <span style="color:var(--gold-soft);">Details ▾</span></span>
             <span style="display:block; margin-top:4px; font-size:12px;">${termsBadge(p)}</span>
             <span class="doc-badge" data-acc="${p.id}"></span>
           </div>
           <div class="actions">
-            <button class="btn-go${p.status === 'approved' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'approved', '${(p.email || '').replace(/'/g, "\\'")}', '${(p.company_name || '').replace(/'/g, "\\'")}')">Approve</button>
-            <button class="btn-wait${p.status === 'pending' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'pending', '${(p.email || '').replace(/'/g, "\\'")}', '${(p.company_name || '').replace(/'/g, "\\'")}')">Pending</button>
-            <button class="btn-stop${p.status === 'rejected' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'rejected', '${(p.email || '').replace(/'/g, "\\'")}', '${(p.company_name || '').replace(/'/g, "\\'")}')">Reject</button>
-            <button class="btn-edit" onclick="openDocRequest('${p.id}', 'partner', '${(p.email || '').replace(/'/g, "\\'")}', '${(p.company_name || '').replace(/'/g, "\\'")}')">Docs</button>
-            <button class="btn-delete" onclick="deletePartner('${p.id}', '${(p.company_name || '').replace(/'/g, "\\'")}')">Delete</button>
+            <button class="btn-go${p.status === 'approved' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'approved', ${jsArg(p.email)}, ${jsArg(p.company_name)})">Approve</button>
+            <button class="btn-wait${p.status === 'pending' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'pending', ${jsArg(p.email)}, ${jsArg(p.company_name)})">Pending</button>
+            <button class="btn-stop${p.status === 'rejected' ? ' is-current' : ''}" onclick="setPartnerStatus('${p.id}', 'rejected', ${jsArg(p.email)}, ${jsArg(p.company_name)})">Reject</button>
+            <button class="btn-edit" onclick="openDocRequest('${p.id}', 'partner', ${jsArg(p.email)}, ${jsArg(p.company_name)})">Docs</button>
+            <button class="btn-delete" onclick="deletePartner('${p.id}', ${jsArg(p.company_name)})">Delete</button>
           </div>
           <div class="partner-details" id="pd-${p.id}" style="display:none; flex-basis:100%; width:100%; margin-top:14px; padding:16px 18px; border:1px solid var(--border-soft); border-radius:var(--radius); background:rgba(245,243,236,.03); font-size:13px; line-height:1.7;"></div>
         </div>
@@ -1050,7 +1050,7 @@
       markInactivePartners(partners);
       if (typeof decorateDocBadges === 'function') decorateDocBadges();
     } catch (err) {
-      list.innerHTML = '<p style="color:#f19a9a;">Could not load partners: ' + err.message + '</p>';
+      list.innerHTML = '<p style="color:#f19a9a;">Could not load partners: ' + esc(err.message) + '</p>';
     }
   }
 
@@ -1117,6 +1117,9 @@
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+  // A value placed inside onclick="fn(${jsArg(x)})": quoted for JavaScript first, then
+  // escaped for HTML, so text typed by a visitor can never become code.
+  function jsArg(v) { return esc(JSON.stringify(v == null ? '' : String(v))); }
   function fmtDate(v) {
     if (!v) return '—';
     const d = new Date(v);
@@ -1167,7 +1170,7 @@
       }
       html += `<h5 style="margin:18px 0 6px; color:var(--gold-soft); font-size:13px; letter-spacing:.5px;">BOOKINGS FOR THEIR TOURS (${bookings.length})</h5>`;
       html += bookings.length
-        ? bookings.map(b => `<div>• ${fmtDate(b.created_at)} — ${esc(b.tour_name)} · ${esc(b.company || '')} · ${b.travelers || '?'} travelers · ${esc(b.status)}${b.payment_status === 'paid' ? ' · paid' : ''}</div>`).join('')
+        ? bookings.map(b => `<div>• ${fmtDate(b.created_at)} — ${esc(b.tour_name)} · ${esc(b.company || '')} · ${esc(b.travelers || '?')} travelers · ${esc(b.status)}${b.payment_status === 'paid' ? ' · paid' : ''}</div>`).join('')
         : '<div style="color:var(--muted);">No bookings yet.</div>';
     } catch (e) {
       html += '<div style="color:#f19a9a; margin-top:10px;">Could not load tours/bookings: ' + esc(e.message) + '</div>';
@@ -1275,7 +1278,7 @@
           </div>
         </div>`).join('');
     } catch (err) {
-      list.innerHTML = '<p style="color:#f19a9a;">Could not load reviews: ' + err.message + '</p>';
+      list.innerHTML = '<p style="color:#f19a9a;">Could not load reviews: ' + esc(err.message) + '</p>';
     }
   }
 
@@ -1315,7 +1318,6 @@
       const rows = await res.json();
       window._agencyRows = rows;
       if (!rows.length) { list.innerHTML = '<p style="color:var(--muted);">No agencies registered yet.</p>'; return; }
-      const q = v => String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
       list.innerHTML = rows.map(a => `
         <div class="admin-row">
           <div class="info">
@@ -1324,11 +1326,11 @@
             <span class="doc-badge" data-acc="${a.id}"></span>
           </div>
           <div class="actions">
-            <button class="btn-go${a.status === 'approved' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'approved', '${q(a.email)}', '${q(a.company_name)}')">Approve</button>
-            <button class="btn-wait${a.status === 'pending' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'pending', '${q(a.email)}', '${q(a.company_name)}')">Pending</button>
-            <button class="btn-stop${a.status === 'rejected' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'rejected', '${q(a.email)}', '${q(a.company_name)}')">Reject</button>
-            <button class="btn-edit" onclick="openDocRequest('${a.id}', 'agency', '${q(a.email)}', '${q(a.company_name)}')">Docs</button>
-            <button class="btn-delete" onclick="deleteAgency('${a.id}', '${q(a.company_name)}')">Delete</button>
+            <button class="btn-go${a.status === 'approved' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'approved', ${jsArg(a.email)}, ${jsArg(a.company_name)})">Approve</button>
+            <button class="btn-wait${a.status === 'pending' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'pending', ${jsArg(a.email)}, ${jsArg(a.company_name)})">Pending</button>
+            <button class="btn-stop${a.status === 'rejected' ? ' is-current' : ''}" onclick="setAgencyStatus('${a.id}', 'rejected', ${jsArg(a.email)}, ${jsArg(a.company_name)})">Reject</button>
+            <button class="btn-edit" onclick="openDocRequest('${a.id}', 'agency', ${jsArg(a.email)}, ${jsArg(a.company_name)})">Docs</button>
+            <button class="btn-delete" onclick="deleteAgency('${a.id}', ${jsArg(a.company_name)})">Delete</button>
           </div>
         </div>`).join('');
       if (typeof decorateDocBadges === 'function') decorateDocBadges();
@@ -1417,21 +1419,21 @@
       list.innerHTML = bookings.map(b => `
         <div class="admin-row">
           <div class="info">
-            <h4>${b.tour_name} <span class="status-pill ${b.status}">${b.status}</span>${b.payment_status === 'paid' ? ' <span class="status-pill paid">paid</span>' : (b.payment_link_url ? ' <span class="status-pill awaiting">awaiting payment</span>' : '')}</h4>
-            <span>${b.company || ''} · ${b.email} · ${b.requested_date || 'no date'} · ${b.travelers || '?'} travelers${providerOf(b)}${b.charge_amount ? ' · ¥' + Number(b.charge_amount).toLocaleString('ja-JP') : ''}${/^Trip T-/.test(b.details || '') ? ` · <b style="color:var(--gold);">${String(b.details).split(' · ').slice(0, 2).join(' · ')}</b>` : ''}</span>
-            ${b.payment_link_url ? `<div style="margin-top:6px;"><a href="${b.payment_link_url}" target="_blank" style="color:var(--gold-soft); font-size:12px;">Payment link ↗</a></div>` : ''}
+            <h4>${esc(b.tour_name)} <span class="status-pill ${esc(b.status)}">${esc(b.status)}</span>${b.payment_status === 'paid' ? ' <span class="status-pill paid">paid</span>' : (b.payment_link_url ? ' <span class="status-pill awaiting">awaiting payment</span>' : '')}</h4>
+            <span>${esc(b.company || '')} · ${esc(b.email)} · ${esc(b.requested_date || 'no date')} · ${esc(b.travelers || '?')} travelers${providerOf(b)}${b.charge_amount ? ' · ¥' + Number(b.charge_amount).toLocaleString('ja-JP') : ''}${/^Trip T-/.test(b.details || '') ? ` · <b style="color:var(--gold);">${esc(String(b.details).split(' · ').slice(0, 2).join(' · '))}</b>` : ''}</span>
+            ${b.payment_link_url ? `<div style="margin-top:6px;"><a href="${/^https:\/\//.test(b.payment_link_url) ? esc(b.payment_link_url) : '#'}" target="_blank" rel="noopener" style="color:var(--gold-soft); font-size:12px;">Payment link ↗</a></div>` : ''}
           </div>
           <div class="actions">
-            <button class="btn-go${b.status === 'confirmed' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'confirmed', '${(b.email || '').replace(/'/g, "\\'")}', '${(b.tour_name || '').replace(/'/g, "\\'")}', ${b.tour_id || 'null'}, ${b.travelers || 1})">Confirm</button>
-            <button class="btn-wait${b.status === 'pending' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'pending', '${(b.email || '').replace(/'/g, "\\'")}', '${(b.tour_name || '').replace(/'/g, "\\'")}')">Pending</button>
-            <button class="btn-stop${b.status === 'declined' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'declined', '${(b.email || '').replace(/'/g, "\\'")}', '${(b.tour_name || '').replace(/'/g, "\\'")}')">Decline</button>
+            <button class="btn-go${b.status === 'confirmed' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'confirmed', ${jsArg(b.email)}, ${jsArg(b.tour_name)}, ${Number(b.tour_id) || 'null'}, ${Math.max(1, parseInt(b.travelers, 10) || 1)})">Confirm</button>
+            <button class="btn-wait${b.status === 'pending' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'pending', ${jsArg(b.email)}, ${jsArg(b.tour_name)})">Pending</button>
+            <button class="btn-stop${b.status === 'declined' ? ' is-current' : ''}" onclick="setBookingStatus(${b.id}, 'declined', ${jsArg(b.email)}, ${jsArg(b.tour_name)})">Decline</button>
             ${b.payment_status !== 'paid' ? `<button class="btn-paid" onclick="markBookingPaid(${b.id})">Mark Paid</button>` : ''}
-            <button class="btn-delete" onclick="deleteBooking(${b.id}, '${(b.tour_name || '').replace(/'/g, "\\'")}')">Delete</button>
+            <button class="btn-delete" onclick="deleteBooking(${b.id}, ${jsArg(b.tour_name)})">Delete</button>
           </div>
         </div>
       `).join('');
     } catch (err) {
-      list.innerHTML = '<p style="color:#f19a9a;">Could not load bookings: ' + err.message + '</p>';
+      list.innerHTML = '<p style="color:#f19a9a;">Could not load bookings: ' + esc(err.message) + '</p>';
     }
   }
 

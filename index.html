@@ -382,13 +382,13 @@
     const grid = document.getElementById('featuredGrid');
     grid.innerHTML = tours.slice(0, 3).map(t => `
       <div class="tour-card" role="link" tabindex="0" style="cursor:pointer;" onclick="openTour(${t.id})" onkeydown="if(event.key==='Enter')openTour(${t.id})">
-        <div class="tour-image" style="background-image:url('${t.image}')">
-          <span class="tour-tag">${t.tag}</span>
+        <div class="tour-image" style="background-image:url('${safeImageUrl(t.image)}')">
+          <span class="tour-tag">${safeText(t.tag)}</span>
         </div>
         <div class="tour-body">
-          <div class="tour-location"><span class="tour-code">${tourCode(t)}</span>${t.location}</div>
-          <h3>${t.title}</h3>
-          <div class="tour-meta"><span>⏱ ${t.duration}</span><span>👥 ${t.group}</span>${window.AEX_CANCEL ? `<span><span aria-hidden="true">↩</span> ${window.AEX_CANCEL.get(t.cancellation_policy).card}</span>` : ''}</div>
+          <div class="tour-location"><span class="tour-code">${tourCode(t)}</span>${safeText(t.location)}</div>
+          <h3>${safeText(t.title)}</h3>
+          <div class="tour-meta"><span>⏱ ${safeText(t.duration)}</span><span>👥 ${safeText(t.group)}</span>${window.AEX_CANCEL ? `<span><span aria-hidden="true">↩</span> ${window.AEX_CANCEL.get(t.cancellation_policy).card}</span>` : ''}</div>
           <div class="tour-footer">
             ${priceHtml(t)}
             <div class="tour-actions">${tripButtonHtml(t)}<a href="tour.html?id=${t.id}" class="btn btn-outline" target="_blank" rel="noopener" onclick="event.stopPropagation()">View Details</a></div>
