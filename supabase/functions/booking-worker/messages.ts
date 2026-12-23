@@ -165,8 +165,11 @@ export function partnerMail(e: any): Mail {
       return mail(paid ? "PAID ・ お振込済み" : "STATEMENT ・ お支払明細", paid ? "お振込みのお知らせ" : `${month(p.month, "ja-JP")}分のお支払明細`, paid ? "Payout sent" : `Payout statement, ${month(p.month)}`,
         paid ? `<b>${yen(p.amount)}</b>をお振込みしました。` : `<b>${yen(p.amount)}</b>を${day(p.due_on, "ja-JP")}までにお振込みします。誤りがある場合は、30日以内にご連絡ください。${e.has_bank ? "" : "<br><b>お振込先が未登録です。管理画面でご登録ください。</b>"}`,
         paid ? `We have sent ${yen(p.amount)} to your bank account.` : `We will transfer ${yen(p.amount)} by ${day(p.due_on)}. Please report any error within 30 days.${e.has_bank ? "" : " <b>Your bank account is missing: please add it in your dashboard.</b>"}`,
-        lines + dash("bookings", "明細を見る", "OPEN STATEMENT"));
+        lines + (paid ? "" : "<p>管理画面の「請求書を作成」から、この明細をもとに請求書をお送りください。<br>Please send us your invoice for this statement: press “Create invoice” in your dashboard.</p>") + dash("bookings", "明細を見る", "OPEN STATEMENT"));
     }
+    case "partner_invoice_returned": return mail("INVOICE ・ 請求書", "請求書の修正をお願いします", "Please correct your invoice",
+      `${month(p.month, "ja-JP")}分の請求書について、修正をお願いいたします。管理画面で修正のうえ、再度お送りください。`, `Please correct your invoice for ${month(p.month)} in your dashboard and send it again.`,
+      table(row("修正内容 / What to correct", nl(d.reason))) + dash("bookings", "請求書を修正", "OPEN INVOICE"));
   }
   throw new Error("No partner text for " + e.kind);
 }
@@ -210,6 +213,8 @@ export function teamText(e: any): Team {
     case "plan_b": return make(COLOURS.booking, "Погода: переходим на план Б", facts);
     case "refund_sent": return make(COLOURS.refund, `Возврат агентству ${yen(d.amount)}`, facts);
     case "refund_late": return act(`Возврат ${yen(b.refund_due)} ещё не отправлен`, [...facts, "Осталось меньше 4 дней."]);
+    case "partner_invoice": return make(COLOURS.payout, `Партнёр прислал ${d.again ? "исправленный " : ""}счёт на ${yen(p.amount)}`, [`Партнёр: ${partner}`, `За месяц: ${month(p.month, "ru-RU")}`, `Счёт №: ${d.number}`,
+      d.registered ? "Номер 登録番号 есть" : "Без номера 登録番号", p.status === "paid" ? "Эта выплата уже отправлена" : `Перевести до: ${day(p.due_on, "ru-RU")}`], true);
     case "payout_ready": case "payout_due": case "payout_paid": {
       const lines = [`Партнёр: ${partner}`, `За месяц: ${month(p.month, "ru-RU")}`, `Броней: ${(p.lines || []).length}`, `Оборот: ${yen(p.gross)}, наша доля: ${yen(p.commission)}`, `Перевести до: ${day(p.due_on, "ru-RU")}`, e.has_bank || e.kind === "payout_paid" ? "" : "⚠️ Партнёр ещё не указал банковский счёт"];
       return make(COLOURS.payout, e.kind === "payout_paid" ? `Выплачено партнёру ${yen(p.amount)}` : e.kind === "payout_due" ? `Скоро срок: переведи партнёру ${yen(p.amount)}` : `К выплате партнёру ${yen(p.amount)}`, lines, e.kind !== "payout_paid");

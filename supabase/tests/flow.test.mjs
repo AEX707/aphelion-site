@@ -385,3 +385,32 @@ test('two partners answer at the same second: still one invoice', async () => {
     assert.equal(inv.length, 1); assert.equal((await root('select count(*) c from booking_invoice_items where invoice_id = $1', [inv[0].invoice_id]))[0].c, 2);
   }
 });
+test('partner invoice: one button per statement, figures from the statement, right owner, correction', async () => {
+  await root('delete from bookings'); await root('delete from booking_payouts');
+  at('2027-01-01T10:00');
+  const ids = []; for (const g of [3, 3, 2]) ids.push(await book(AG1, FOOD, '2027-02-10', g));
+  // 1 = delivered, 2 = no-show, 3 = cancelled 48 hours before (half is kept)
+  await root(`update bookings set status = 'confirmed', paid_amount = total_amount where id = any($1)`, [ids]);
+  at('2027-02-08T18:30'); await call(AG1, 'booking_cancel', ids[2]);
+  at('2027-02-11T01:00'); await tick(); await call(ADMIN, 'booking_no_show', ids[1]);
+  at('2027-03-01T09:00'); await tick();
+  const p = (await root('select * from booking_payouts'))[0];
+  const d = await call(P1, 'partner_invoice', p.id), f = d.figures;
+  assert.deepEqual([f.taxed, f.tax, f.untaxed, f.commission, f.amount], [30000, 2727, 40000, 10500, 59500]);
+  assert.equal(f.taxed + f.untaxed - f.commission, f.amount); assert.equal(f.lines.reduce((s, l) => s + l.amount, 0), p.gross);
+  assert.equal(d.status, 'draft');
+  const send = (u, o = {}) => { const x = { n: 'A-1', name: 'Test KK', addr: 'Tokyo', reg: 'Ｔ１２３４-5678 90123', bank: 'Bank 123', ...o }; return call(u, 'partner_invoice_send', p.id, x.n, x.name, x.addr, x.reg, x.bank); };
+  assert.equal(await call(P2, 'partner_invoice', p.id), null); assert.equal(await call(AG1, 'partner_invoice', p.id), null);
+  for (const u of [P2, AG1, ADMIN]) await assert.rejects(send(u), /not found/);
+  await assert.rejects(call(null, 'partner_invoice', p.id), /permission denied/);
+  await assert.rejects(send(P1, { reg: 'T123' }), /13 digits/); await assert.rejects(send(P1, { addr: ' ' }), /fill in/); await assert.rejects(send(P1, { bank: '' }), /bank/);
+  await send(P1); await assert.rejects(send(P1), /already been sent/);
+  assert.equal((await call(P1, 'partner_invoice', p.id)).registration_no, 'T1234567890123');
+  assert.equal((await call(P1, 'partner_bookings')).payouts[0].invoice, 'sent');
+  assert.deepEqual(await as(P1, 'select * from partner_invoices'), []);
+  await assert.rejects(call(P1, 'partner_invoice_return', p.id, 'x'), /not allowed/); await assert.rejects(call(ADMIN, 'partner_invoice_return', p.id, ''), /correct/);
+  await call(ADMIN, 'partner_invoice_return', p.id, 'Wrong address'); assert.equal((await call(P1, 'partner_invoice', p.id)).return_reason, 'Wrong address');
+  await send(P1, { reg: null, addr: 'Kyoto' }); const again = await call(P1, 'partner_invoice', p.id);
+  assert.deepEqual([again.status, again.registration_no, again.issuer_address, again.return_reason], ['sent', null, 'Kyoto', null]);
+  assert.deepEqual((await root(`select audience from booking_events where kind like 'partner_invoice%' order by id`)).map(x => x.audience), ['team', 'partner', 'team']);
+});
