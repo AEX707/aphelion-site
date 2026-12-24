@@ -34,6 +34,16 @@
         'No refund if cancelled less than 24 hours before the start, or no-show'
       ]
     },
+    long_notice: {
+      card: 'Free cancellation 15 days',
+      label: 'Long notice',
+      badge: 'Free cancellation up to 15 days before',
+      lines: [
+        'Full refund if cancelled at least 15 days before the start',
+        '50% refund if cancelled 4–14 days before the start',
+        'No refund if cancelled 3 days or less before the start, or no-show'
+      ]
+    },
     non_refundable: {
       card: 'Non-refundable',
       label: 'Non-refundable',
@@ -43,7 +53,7 @@
       ]
     }
   };
-  const ORDER = ['flexible', 'standard', 'strict', 'non_refundable'];
+  const ORDER = ['flexible', 'standard', 'strict', 'long_notice', 'non_refundable'];
   function get(key) { return P[key] || P.standard; }
   window.AEX_CANCEL = { policies: P, order: ORDER, get: get };
 })();
