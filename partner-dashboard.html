@@ -1105,9 +1105,11 @@
       .filter(p => p.activity);
   }
   // ---------- Options (versions of the experience with their own price) ----------
-  function addOptionRow(name = '', price = '', child = '') {
+  function addOptionRow(name = '', price = '', child = '', extra = null) {
     const row = document.createElement('div');
     row.className = 'option-row';
+    // keep settings set by our team (per-room price, guest limits) when the partner saves
+    row._extra = extra || {};
     row.innerHTML = `<input type="text" class="o-name" placeholder="${esc(tr('Option name (e.g. Tin cup)'))}"><input type="number" class="o-price" min="1" step="1" placeholder="${esc(tr('Adult price ¥'))}"><input type="number" class="o-child" min="0" step="1" placeholder="${esc(tr('Child price ¥ (optional)'))}"><button type="button" aria-label="Remove option" title="Remove">×</button>`;
     row.querySelector('.o-name').value = name;
     row.querySelector('.o-price').value = price == null ? '' : price;
@@ -1118,11 +1120,12 @@
   }
   function setOptions(list) {
     document.getElementById('optionList').innerHTML = '';
-    (Array.isArray(list) ? list : []).forEach(o => addOptionRow(o.name || '', o.price, o.child_price));
+    (Array.isArray(list) ? list : []).forEach(o => addOptionRow(o.name || '', o.price, o.child_price, { per_group: o.per_group, unit: o.unit, min_guests: o.min_guests, max_guests: o.max_guests }));
     updateOptionPrice();
   }
   function getOptionRows() {
     return Array.from(document.querySelectorAll('#optionList .option-row')).map(r => ({
+      ...Object.fromEntries(Object.entries(r._extra || {}).filter(([, v]) => v != null)),
       name: r.querySelector('.o-name').value.trim(),
       price: r.querySelector('.o-price').value === '' ? null : Math.round(Number(r.querySelector('.o-price').value)),
       child_price: r.querySelector('.o-child').value === '' ? null : Math.round(Number(r.querySelector('.o-child').value))
