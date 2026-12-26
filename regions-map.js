@@ -43,12 +43,11 @@ function regionNo(key) {
   return r ? r.no : 0;
 }
 
-// Short code for a tour, e.g. "3-012" = region 3 (Kanto), tour no. 12.
-// Made automatically from the region and the tour's database id, so it never
-// changes and needs no upkeep. Unknown region -> "0-012".
+// Short code for a tour, e.g. "03-02" = partner no. 3, that partner's tour no. 2.
+// Set by the database when the tour gets its partner, and never changes.
 function tourCode(t) {
-  if (!t || t.id == null) return '';
-  return regionNo(regionOfTour(t)) + '-' + String(t.id).padStart(3, '0');
+  if (!t) return '';
+  return t.tour_code || '';
 }
 
 // Latin place names must match a whole word ("Uji" must not match "Fuji");

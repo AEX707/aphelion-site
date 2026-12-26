@@ -891,7 +891,7 @@
       [program >= 2, 'a day program'],
       [!!(t.highlights || '').trim(), 'highlights'],
       [!!(t.included || '').trim(), "what's included"],
-      [!!(t.meeting_point || '').trim(), 'a meeting point'],
+      [!!(t.meeting_area || t.meeting_point || '').trim(), 'a meeting point'],
       [Array.isArray(t.seasons) && t.seasons.length > 0, 'seasons'],
       [!!(t.plan_b || '').trim(), 'a Plan B'],
       [!!t.max_travelers, 'group size']
@@ -1332,7 +1332,10 @@
     setVal('t_highlights', t.highlights);
     setVal('t_included', t.included);
     setVal('t_not_included', t.not_included);
-    setVal('t_meeting_point', t.meeting_point);
+    setVal('t_meeting_point', '');
+    // The exact address is kept privately (only you and our team can read it).
+    if (t.id) supabaseClient.from('tour_private').select('meeting_point').eq('tour_id', t.id).maybeSingle()
+      .then(({ data }) => { if (data && data.meeting_point) setVal('t_meeting_point', data.meeting_point); });
     setVal('t_meeting_area', t.meeting_area);
     setVal('t_agency_notes', t.agency_notes);
     setVal('t_plan_b', t.plan_b);

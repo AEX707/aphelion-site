@@ -230,7 +230,7 @@
         <h3>Top tours</h3>
         <p class="an-note">What agencies book most</p>
         ${byTour.length ? `<div class="an-scroll"><table class="an-table"><thead><tr><th>Code</th><th>Tour</th><th>Partner</th><th class="r">Requests</th><th class="r">Confirmed</th><th class="r">Guests</th><th class="r">Turnover</th></tr></thead><tbody>
-          ${byTour.slice(0, 10).map(g => { const t = g.rows[0].t; return `<tr><td><span class="tour-code">${tourCode(t)}</span></td><td><a href="tour.html?id=${t.id}&from=admin">${e(g.label)}</a></td><td>${e(g.rows[0].p ? g.rows[0].p.company_name : 'Aphelion')}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : empty}
+          ${byTour.slice(0, 10).map(g => { const t = g.rows[0].t; return `<tr><td>${tourCode(t) ? `<span class="tour-code">${tourCode(t)}</span>` : ''}</td><td><a href="tour.html?id=${t.id}&from=admin">${e(g.label)}</a></td><td>${e(g.rows[0].p ? g.rows[0].p.company_name : 'Aphelion')}</td><td class="r">${g.requests}</td><td class="r">${g.confirmed}</td><td class="r">${g.guests}</td><td class="r">${yen(g.amount)}</td></tr>`; }).join('')}</tbody></table></div>` : empty}
       </div>
 
       <div class="an-card">

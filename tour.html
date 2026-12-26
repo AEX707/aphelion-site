@@ -368,7 +368,7 @@
             <div class="td-head">
               ${tour.tag ? `<span class="td-tag">${esc(tour.tag)}</span>` : ''}
               <h1>${esc(tour.title)}</h1>
-              ${`<div class="td-meta"><span class="tour-code">${tourCode(tour)}</span>${tour.tour_format ? `<span>☀ ${esc(FORMAT_LABELS[tour.tour_format] || tour.tour_format)}</span>` : ''}${tour.start_time ? `<span>🕒 ${esc(tour.start_time)}</span>` : ''}${tour.duration ? `<span>⏱ ${esc(tour.duration)}</span>` : ''}${tour.location ? `<span>📍 ${esc(tour.location)}</span>` : ''}</div>`}
+              ${`<div class="td-meta">${tourCode(tour) ? `<span class="tour-code">${tourCode(tour)}</span>` : ''}${tour.tour_format ? `<span>☀ ${esc(FORMAT_LABELS[tour.tour_format] || tour.tour_format)}</span>` : ''}${tour.start_time ? `<span>🕒 ${esc(tour.start_time)}</span>` : ''}${tour.duration ? `<span>⏱ ${esc(tour.duration)}</span>` : ''}${tour.location ? `<span>📍 ${esc(tour.location)}</span>` : ''}</div>`}
             </div>
           </div>
         </section>

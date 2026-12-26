@@ -259,7 +259,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>Meeting point (shown on a map)</label>
+        <label>Exact meeting address (private — sent only after booking)</label>
         <input type="text" id="f_meeting_point" placeholder="Shinjuku Station, East Exit, Tokyo">
       </div>
       <div class="form-group">
@@ -661,7 +661,7 @@
       <div class="admin-row">
         <img src="${esc(t.image || '')}" onerror="this.style.opacity=0.2">
         <div class="info">
-          <h4><span class="tour-code">${tourCode(t)}</span><a href="tour.html?id=${t.id}&from=admin" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${esc(t.title)} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${esc(t.status || 'approved')}">${esc(t.status || 'approved')}</span>`} <span class="status-pill" title="Cancellation policy">↩ ${window.AEX_CANCEL.get(t.cancellation_policy).label}</span></h4>
+          <h4>${tourCode(t) ? `<span class="tour-code">${tourCode(t)}</span>` : ''}<a href="tour.html?id=${t.id}&from=admin" style="color:inherit; text-decoration:none; border-bottom:1px dashed rgba(201,169,97,.6);">${esc(t.title)} ↗</a> ${(Array.isArray(t.images) ? t.images.length : 0) < 4 ? `<span class="status-pill rejected" title="At least 4 photos are required to go live">📷 ${Array.isArray(t.images) ? t.images.length : 0}/4 photos</span> ` : ''}${t.awaiting_partner ? '<span class="status-pill awaiting">waiting for partner</span>' : `<span class="status-pill ${esc(t.status || 'approved')}">${esc(t.status || 'approved')}</span>`} <span class="status-pill" title="Cancellation policy">↩ ${window.AEX_CANCEL.get(t.cancellation_policy).label}</span></h4>
           <span>${esc(t.location)} · ${Array.isArray(t.options) && t.options.length ? 'options: ' + t.options.map(o => esc(o.name) + ' ¥' + Number(o.price).toLocaleString('ja-JP')).join(' / ') + ' · from ' : ''}¥${Number(t.price).toLocaleString('ja-JP')} (AEX ¥${(Number(t.price) - partnerPayout(t.price)).toLocaleString('ja-JP')}) · ${esc(t.category)}${byWhom(t)}${t.edited_at ? ` · <span style="color:#E0482D; font-weight:600;">✏ edited by partner ${new Date(t.edited_at).toLocaleDateString('en-GB')} — check &amp; Approve</span>` : ''}<span class="tr-state">${translationState(t)}</span></span>${msgLine(t)}
         </div>
         <div class="actions">
@@ -863,7 +863,9 @@
     document.getElementById('f_highlights').value = t.highlights == null ? '' : t.highlights;
     document.getElementById('f_included').value = t.included == null ? '' : t.included;
     document.getElementById('f_not_included').value = t.not_included == null ? '' : t.not_included;
-    document.getElementById('f_meeting_point').value = t.meeting_point == null ? '' : t.meeting_point;
+    document.getElementById('f_meeting_point').value = '';
+    if (t.id) supabaseClient.from('tour_private').select('meeting_point').eq('tour_id', t.id).maybeSingle()
+      .then(({ data }) => { if (data && data.meeting_point) document.getElementById('f_meeting_point').value = data.meeting_point; });
     document.getElementById('f_agency_notes').value = t.agency_notes == null ? '' : t.agency_notes;
     editingImages = Array.isArray(t.images) && t.images.length ? [...t.images] : (t.image ? [t.image] : []);
     renderPhotoPreview();

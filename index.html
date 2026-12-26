@@ -386,7 +386,7 @@
           <span class="tour-tag">${safeText(t.tag)}</span>
         </div>
         <div class="tour-body">
-          <div class="tour-location"><span class="tour-code">${tourCode(t)}</span>${safeText(t.location)}</div>
+          <div class="tour-location">${tourCode(t) ? `<span class="tour-code">${tourCode(t)}</span>` : ''}${safeText(t.location)}</div>
           <h3>${safeText(t.title)}</h3>
           <div class="tour-meta"><span>⏱ ${safeText(t.duration)}</span><span>👥 ${safeText(t.group)}</span>${window.AEX_CANCEL ? `<span><span aria-hidden="true">↩</span> ${window.AEX_CANCEL.get(t.cancellation_policy).card}</span>` : ''}</div>
           <div class="tour-footer">

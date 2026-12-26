@@ -303,7 +303,7 @@
             <span class="trip-stop">${stopNo}</span>
             <img src="${esc(t.image || '')}" alt="" onerror="this.style.visibility='hidden'">
             <div class="trip-info">
-              <div class="trip-meta"><span class="tour-code">${tourCode(t)}</span>${esc(t.location || '')}</div>
+              <div class="trip-meta">${tourCode(t) ? `<span class="tour-code">${tourCode(t)}</span>` : ''}${esc(t.location || '')}</div>
               <a href="tour.html?id=${t.id}" class="trip-title">${esc(t.title)}</a>
               ${tourOpts(t).length ? `<select class="trip-option" aria-label="Option" onchange="moveItem(${t.id}, 'option', this.value)" style="margin:6px 0 2px; max-width:100%;${itemOption(x) ? '' : ' border-color:#E0482D;'}"><option value="">${esc(tr('Choose an option'))}</option>${tourOpts(t).map(o => `<option value="${esc(o.name)}"${itemOption(x) && itemOption(x).name === o.name ? ' selected' : ''}>${esc(o.name)}${o.price != null ? ' — ' + yen(o.price) : ''}</option>`).join('')}</select>` : ''}
               <div class="trip-sub">${t.duration ? '⏱ ' + esc(t.duration) + (itemPrice(x) != null ? ' · ' : '') : ''}${itemPrice(x) != null ? `${tourOpts(t).length && !itemOption(x) ? tr('From') + ' ' : ''}${itemOption(x) && itemOption(x).per_group ? `${yen(itemPrice(x))} ${tr(itemOption(x).unit === 'room' ? 'per room' : 'per group')} · 👥 ${guests}` : `${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = <b>${yen(itemTotal(x, guests))}</b>`}` : ''}</div>
