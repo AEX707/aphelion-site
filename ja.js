@@ -703,6 +703,7 @@ window.AEX_I18N["ja"] = {
  "Non-refundable": "返金不可",
  "Free cancellation 24h": "24時間前まで無料キャンセル",
  "Free cancellation 72h": "72時間前まで無料キャンセル",
+ "The exact address and map are sent with the booking confirmation.": "正確な住所と地図は、予約確定時にお送りします。",
  "Long notice": "長期型",
  "Free cancellation 15 days": "15日前まで無料キャンセル",
  "Free cancellation up to 15 days before": "開始15日前まで無料キャンセル",

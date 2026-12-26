@@ -470,8 +470,12 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Meeting point (shown on a map)</label>
-            <input type="text" id="t_meeting_point" placeholder="Shinjuku Station, East Exit, Tokyo">
+            <label>Area shown on the listing (before booking)</label>
+            <input type="text" id="t_meeting_area" placeholder="Asakusa, Tokyo — 2 minutes from Asakusa Station">
+          </div>
+          <div class="form-group">
+            <label>Exact meeting address (sent only after booking)</label>
+            <input type="text" id="t_meeting_point" placeholder="Building name, floor, street address, Tokyo">
           </div>
           <div class="form-group">
             <label>Notes for agencies (anything they should know)</label>
@@ -1329,6 +1333,7 @@
     setVal('t_included', t.included);
     setVal('t_not_included', t.not_included);
     setVal('t_meeting_point', t.meeting_point);
+    setVal('t_meeting_area', t.meeting_area);
     setVal('t_agency_notes', t.agency_notes);
     setVal('t_plan_b', t.plan_b);
     { const r = document.querySelector(`input[name="t_cancel"][value="${t.cancellation_policy || 'standard'}"]`); if (r) r.checked = true; }
@@ -1400,6 +1405,7 @@
         included: document.getElementById('t_included').value,
         not_included: document.getElementById('t_not_included').value,
         meeting_point: document.getElementById('t_meeting_point').value,
+        meeting_area: document.getElementById('t_meeting_area').value,
         agency_notes: document.getElementById('t_agency_notes').value,
         partner_id: currentUserId,
         status: 'pending'

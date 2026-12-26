@@ -436,6 +436,7 @@ window.AEX_I18N["zh-TW"] = {
  "Non-refundable": "不可退款",
  "Free cancellation 24h": "24小時前免費取消",
  "Free cancellation 72h": "72小時前免費取消",
+ "The exact address and map are sent with the booking confirmation.": "確切地址與地圖將隨預訂確認一併寄送。",
  "Long notice": "長期型",
  "Free cancellation 15 days": "提前15天免費取消",
  "Free cancellation up to 15 days before": "開始前15天內可免費取消",

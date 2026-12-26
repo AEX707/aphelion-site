@@ -436,6 +436,7 @@ window.AEX_I18N["ko"] = {
  "Non-refundable": "환불 불가",
  "Free cancellation 24h": "24시간 전까지 무료 취소",
  "Free cancellation 72h": "72시간 전까지 무료 취소",
+ "The exact address and map are sent with the booking confirmation.": "정확한 주소와 지도는 예약 확정 시 보내드립니다.",
  "Long notice": "장기형",
  "Free cancellation 15 days": "15일 전까지 무료 취소",
  "Free cancellation up to 15 days before": "시작 15일 전까지 무료 취소",

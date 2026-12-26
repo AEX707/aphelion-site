@@ -436,6 +436,7 @@ window.AEX_I18N["de"] = {
  "Non-refundable": "Nicht erstattbar",
  "Free cancellation 24h": "Kostenlose Stornierung 24 Std.",
  "Free cancellation 72h": "Kostenlose Stornierung 72 Std.",
+ "The exact address and map are sent with the booking confirmation.": "Die genaue Adresse und die Karte erhalten Sie mit der Buchungsbestätigung.",
  "Long notice": "Lange Frist",
  "Free cancellation 15 days": "Kostenlose Stornierung 15 Tage",
  "Free cancellation up to 15 days before": "Kostenlose Stornierung bis 15 Tage vorher",

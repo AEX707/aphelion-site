@@ -65,7 +65,8 @@
   .td-time { min-width: 56px; text-align: center; background: var(--wood, #15213D); color: #fff; border-radius: 999px; padding: 3px 0; font-size: 13px; font-weight: 600; position: relative; z-index: 1; }
   .td-dot { min-width: 56px; display: flex; justify-content: center; position: relative; z-index: 1; padding-top: 6px; }
   .td-dot::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--void); }
-  .td-meet { font-size: 15px; margin-bottom: 14px; color: var(--white); }
+  .td-meet { font-size: 15px; margin-bottom: 6px; color: var(--white); }
+  .td-meet-note { font-size: 13px; margin-bottom: 14px; opacity: .7; }
   .td-map { border-radius: 16px; overflow: hidden; height: 300px; background: #e9e6df; }
   .td-map iframe { width: 100%; height: 100%; border: 0; display: block; }
   .td-maplink { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold); font-weight: 600; }
@@ -343,7 +344,9 @@
         tour.accessibility && { label: 'Accessibility', value: tour.accessibility },
         { label: 'White label', value: 'Can be sold under your agency brand' }
       ].filter(Boolean);
-      const mapQuery = encodeURIComponent(tour.meeting_point || tour.location || '');
+      // The exact address is sent with the booking confirmation; the page shows only the area.
+      const meetArea = (tour.meeting_area || '').trim();
+      const mapQuery = encodeURIComponent((meetArea.split(' — ')[0] || tour.location || '') + (tour.destination && !/japan/i.test(meetArea) ? ', Japan' : ''));
       const FORMAT_LABELS = { half_day: 'Half-day', full_day: 'Full-day', evening: 'Evening', flexible: 'Flexible' };
       const SEASON_LABELS = { all_year: 'All year', spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
       const program = (Array.isArray(tour.day_program) ? tour.day_program : []).filter(p => p && p.activity);
@@ -400,8 +403,9 @@
                 ${notIncluded.length ? `<ul class="td-list td-cross">${notIncluded.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
               </div></div>` : ''}
 
-              ${tour.meeting_point || tour.location ? `<div class="td-block"><h2>Meeting point</h2>
-                ${tour.meeting_point ? `<p class="td-meet">📍 ${esc(T('meeting_point'))}</p>` : ''}
+              ${meetArea || tour.meeting_point || tour.location ? `<div class="td-block"><h2>Meeting point</h2>
+                ${meetArea ? `<p class="td-meet">📍 ${esc(T('meeting_area'))}</p>` : ''}
+                <p class="td-meet-note">${esc(window.AEX_t ? window.AEX_t('The exact address and map are sent with the booking confirmation.') : 'The exact address and map are sent with the booking confirmation.')}</p>
                 <div class="td-map"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${mapQuery}&output=embed"></iframe></div>
                 <a class="td-maplink" href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
               </div>` : ''}

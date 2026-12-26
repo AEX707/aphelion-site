@@ -353,7 +353,7 @@
               <div class="ps-when"><b>${n}</b> ${tr(AEX_SLOT_LABELS[x.slot])}${t.start_time ? ' · ' + esc(t.start_time) : ''}${t.duration ? ' · ' + esc(t.duration) : ''}</div>
               <h4>${esc(itemTitle(x))}</h4>
               <p>${esc(desc.length > 320 ? desc.slice(0, 320) + '…' : desc)}</p>
-              ${t.meeting_point || t.location ? `<p class="ps-meet">📍 ${esc(t.meeting_point || t.location)}</p>` : ''}
+              ${t.meeting_area || t.location ? `<p class="ps-meet">📍 ${esc(t.meeting_area || t.location)}</p>` : ''}
               ${showPrices ? `<p class="ps-price">${itemOption(x) && itemOption(x).per_group ? `${yen(itemPrice(x))} ${tr(itemOption(x).unit === 'room' ? 'per room' : 'per group')} · 👥 ${guests}` : `${yen(itemPrice(x))} × ${guests}${itemTotal(x, guests) !== itemPrice(x) * guests ? ' (' + tr('child price included') + ')' : ''} = ${yen(itemTotal(x, guests))}`}</p>` : ''}
             </div>
           </div>`;

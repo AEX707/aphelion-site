@@ -167,7 +167,7 @@ function projectLatLon(lat, lon, isOkinawa) {
 function tourPoint(t) {
   const norm = v => String(v == null ? '' : v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const region = regionOfTour(t);
-  for (const field of [t.meeting_point, t.location, t.title, t.destination]) {
+  for (const field of [t.meeting_area, t.meeting_point, t.location, t.title, t.destination]) {
     const text = norm(field);
     if (!text) continue;
     let best = null;
